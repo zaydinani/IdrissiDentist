@@ -1,0 +1,71 @@
+@use "abstracts" as *;
+
+.careUrgentCard {
+  display: grid;
+  gap: space(6);
+  margin-block-start: space(8);
+  padding: space(6);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+
+  @include mq(md) {
+    grid-template-columns: rem(170) 1fr;
+    align-items: center;
+    padding: space(8);
+  }
+
+  @include mq(lg) {
+    grid-template-columns: rem(170) minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: space(10);
+  }
+}
+
+// A deeper clay than the card, as in the design (the ink tone reads as shadow here).
+.careUrgentCardArch {
+  max-inline-size: rem(140);
+  background-color: color(surface);
+
+  @include mq(md) {
+    max-inline-size: none;
+  }
+}
+
+.careUrgentCardIcon {
+  @include flex(row, center, center);
+}
+
+.careUrgentCardBody {
+  @include flex(column, flex-start, flex-start, space(2));
+}
+
+.careUrgentCardEyebrow {
+  @include text(eyebrow);
+}
+
+.careUrgentCardName {
+  @include text(h2);
+}
+
+.careUrgentCardText {
+  @include text(body);
+  max-inline-size: 44ch;
+  color: color(textMuted);
+}
+
+.careUrgentCardActions {
+  @include flex(column, flex-start, flex-start, space(3));
+
+  @include mq(md) {
+    grid-column: 2;
+  }
+
+  @include mq(lg) {
+    grid-column: auto;
+  }
+}
+
+.careUrgentCardMore {
+  @include flex(row, center, flex-start, space(1));
+  @include text(small);
+}

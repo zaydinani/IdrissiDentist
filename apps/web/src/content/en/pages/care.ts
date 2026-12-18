@@ -170,6 +170,7 @@ const checkUps: PagesContent["treatment"]["items"]["check-ups"] = {
   },
   dentistId: "salma-idrissi",
   bookService: "check-ups",
+  book: "Book a check-up",
   oftenNext: ["fillings", "children", "orthodontics"],
   band: {
     headline: { before: "Book a ", accent: "check-up", after: "" },
@@ -275,6 +276,7 @@ const fillings: PagesContent["treatment"]["items"]["fillings"] = {
   },
   dentistId: "salma-idrissi",
   bookService: "fillings",
+  book: "Book a visit",
   oftenNext: ["check-ups", "crowns-implants", "children"],
   band: {
     headline: { before: "Book a ", accent: "visit", after: "" },
@@ -380,6 +382,7 @@ const children: PagesContent["treatment"]["items"]["children"] = {
   },
   dentistId: "salma-idrissi",
   bookService: "children",
+  book: "Book a child's visit",
   oftenNext: ["check-ups", "orthodontics", "fillings"],
   band: {
     headline: { before: "Book a ", accent: "child's visit", after: "" },
@@ -480,6 +483,7 @@ const orthodontics: PagesContent["treatment"]["items"]["orthodontics"] = {
   },
   dentistId: "youssef-bennani",
   bookService: "orthodontics",
+  book: "Book a consultation",
   oftenNext: ["check-ups", "children", "crowns-implants"],
   band: {
     headline: { before: "Book a ", accent: "consultation", after: "" },
@@ -579,6 +583,7 @@ const crowns: PagesContent["treatment"]["items"]["crowns-implants"] = {
   },
   dentistId: "salma-idrissi",
   bookService: "crowns-implants",
+  book: "Book a consultation",
   oftenNext: ["fillings", "check-ups", "orthodontics"],
   band: {
     headline: { before: "Book a ", accent: "consultation", after: "" },

@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+.durationTable {
+  inline-size: 100%;
+  border-collapse: collapse;
+  @include text(small);
+}
+
+.durationTableCaption {
+  @include text(eyebrow);
+  padding-block-end: space(3);
+  color: color(textMuted);
+  text-align: start;
+}
+
+.durationTableHead,
+.durationTableHeadNum {
+  padding-block: space(2);
+  border-block-end: rem(1.5) solid color(text, 0.7);
+  color: color(textMuted);
+  font-weight: 500;
+  text-align: start;
+}
+
+.durationTableHeadNum,
+.durationTableNum {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.durationTableRow {
+  border-block-end: rem(1) solid color(border);
+}
+
+.durationTableLabel {
+  padding-block: space(3);
+  padding-inline-end: space(4);
+  font-weight: 500;
+  text-align: start;
+}
+
+.durationTableNum {
+  padding-block: space(3);
+  padding-inline-start: space(4);
+  font-variant-numeric: tabular-nums;
+}

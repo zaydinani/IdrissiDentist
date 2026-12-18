@@ -1,0 +1,71 @@
+@use "abstracts" as *;
+
+.careHero {
+  padding-block: space(8) space(10);
+
+  @include mq(lg) {
+    padding-block: space(10) space(12);
+  }
+}
+
+.careHeroInner {
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.careHeroGrid {
+  display: grid;
+  gap: space(8);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: space(12);
+  }
+}
+
+.careHeroTitle {
+  font-family: font(display);
+  font-size: fluid(96, 200);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+// The smile line sits under the whole word, so the word is the positioning box.
+.careHeroWord {
+  position: relative;
+  display: inline-block;
+  padding-block-end: 0.12em;
+}
+
+.careHeroDot {
+  color: color(accent);
+}
+
+.careHeroAside {
+  @include flex(column, flex-start, flex-start, space(4));
+}
+
+.careHeroLead {
+  font-weight: 400;
+}
+
+.careHeroText {
+  @include text(body);
+  max-inline-size: 48ch;
+  color: color(textMuted);
+}
+
+.careList {
+  padding-block-end: space(16);
+}
+
+.carePromise {
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.carePromiseEyebrow {
+  padding-block-end: space(6);
+  border-block-end: rem(1.5) solid color(text, 0.7);
+  margin-block-end: space(-8);
+}

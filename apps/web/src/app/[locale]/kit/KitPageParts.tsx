@@ -9,7 +9,9 @@ import { shortName } from "@/lib/utils/people";
 import { telHref, whatsappHref } from "@/lib/utils/phone";
 import { Section } from "@/components/layout/Section/Section";
 import { CallCard } from "@/components/sections/CallCard/CallCard";
+import { CareLinkCards } from "@/components/sections/CareLinkCards/CareLinkCards";
 import { CtaBand } from "@/components/sections/CtaBand/CtaBand";
+import { DentistCard } from "@/components/sections/DentistCard/DentistCard";
 import { FaqList } from "@/components/sections/FaqList/FaqList";
 import { HoursTable } from "@/components/sections/HoursTable/HoursTable";
 import { InfoColumns } from "@/components/sections/InfoColumns/InfoColumns";
@@ -17,9 +19,11 @@ import { MapBlock } from "@/components/sections/MapBlock/MapBlock";
 import { NextTimesBand } from "@/components/sections/NextTimesBand/NextTimesBand";
 import { PageHero } from "@/components/sections/PageHero/PageHero";
 import { PersonCard } from "@/components/sections/PersonCard/PersonCard";
+import { AlertBox } from "@/components/ui/AlertBox/AlertBox";
 import { Button } from "@/components/ui/Button/Button";
 import { CheckList } from "@/components/ui/CheckList/CheckList";
 import { DateBadge } from "@/components/ui/DateBadge/DateBadge";
+import { DurationTable } from "@/components/ui/DurationTable/DurationTable";
 import { FactGrid } from "@/components/ui/FactGrid/FactGrid";
 import { NumberedList } from "@/components/ui/NumberedList/NumberedList";
 import { StatGrid } from "@/components/ui/StatGrid/StatGrid";
@@ -127,6 +131,30 @@ export async function KitPageParts({ locale }: { locale: Locale }) {
               call={call}
             />
           </div>
+          <AlertBox lead={c.emergencies.redFlag.lead}>{c.emergencies.redFlag.text}</AlertBox>
+          <div className={styles.kitGrid}>
+            {salma ? (
+              <DentistCard
+                eyebrow={c.treatment.whoDoesIt}
+                name={salma.name}
+                details={salma.role}
+                photo={salma.photo}
+                link={{ href: "/team", label: c.treatment.meetTeam }}
+              />
+            ) : null}
+            <DurationTable
+              caption={c.treatment.durationsCaption}
+              columns={c.treatment.durationColumns}
+              rows={c.treatment.items.fillings.durations}
+            />
+          </div>
+          <CareLinkCards
+            items={checkUps.oftenNext.map((slug) => ({
+              href: `/care/${slug}`,
+              eyebrow: c.care.filters[c.treatment.items[slug].category],
+              name: c.treatment.items[slug].name,
+            }))}
+          />
         </div>
       </Section>
 

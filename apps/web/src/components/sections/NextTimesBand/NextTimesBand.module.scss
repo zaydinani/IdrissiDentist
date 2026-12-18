@@ -53,7 +53,7 @@
 .nextTimesSlot {
   @include flex(column, flex-start, flex-start, space(1));
   min-block-size: rem(64);
-  padding: space(3) space(4);
+  padding: space(3);
   border-radius: radius(sm);
   // Light chips on the clay band: the sand scheme gives them their own readable palette.
   background-color: color(page);
@@ -74,9 +74,16 @@
   color: color(accent);
 }
 
+.nextTimesSlot {
+  @include mq(sm) {
+    padding-inline: space(4);
+  }
+}
+
 .nextTimesTime {
   font-family: font(display);
-  font-size: rem(26);
+  // Three slots must fit side by side on the smallest phones.
+  font-size: fluid(20, 26);
   font-weight: 500;
   line-height: 1;
 }

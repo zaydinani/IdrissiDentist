@@ -1,0 +1,27 @@
+@use "abstracts" as *;
+
+$care-categories: everyday, children, straightening, rebuilding, urgent;
+
+.careFilter {
+  @include flex(column, stretch);
+}
+
+.careFilterBar {
+  @include flex(row, center, space-between, space(4), wrap);
+  padding-block-end: space(4);
+  border-block-end: rem(1.5) solid color(text, 0.7);
+}
+
+.careFilterCount {
+  @include text(small);
+  color: color(textMuted);
+}
+
+// One rule per category: rows of other categories step out while a filter is on.
+.careFilterList {
+  @each $cat in $care-categories {
+    &[data-filter="#{$cat}"] [data-category]:not([data-category="#{$cat}"]) {
+      display: none;
+    }
+  }
+}

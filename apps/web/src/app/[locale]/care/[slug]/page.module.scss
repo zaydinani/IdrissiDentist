@@ -1,0 +1,98 @@
+@use "abstracts" as *;
+
+.treatmentHero {
+  padding-block-end: space(14);
+}
+
+.treatmentFacts {
+  @include flex(row, center, flex-start, space(2), wrap);
+}
+
+.treatmentFact {
+  padding-block: space(1.5);
+  padding-inline: space(3.5);
+  border-radius: radius(pill);
+  background-color: color(surfaceSoft);
+  color: color(text);
+  @include text(caption);
+}
+
+.treatmentActions {
+  @include flex(row, center, flex-start, space(3), wrap);
+}
+
+.treatmentWhat {
+  display: grid;
+  gap: space(5);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 8fr);
+    gap: space(10);
+  }
+}
+
+.treatmentWhatBody {
+  @include flex(column, flex-start, flex-start, space(8));
+}
+
+.treatmentWhatLead {
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.treatmentWhatText {
+  @include text(body);
+  max-inline-size: 60ch;
+  color: color(textMuted);
+}
+
+.treatmentSteps {
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.treatmentStepsHead {
+  @include flex(row, flex-end, space-between, space(3) space(8), wrap);
+}
+
+.treatmentStepsTotal {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.treatmentDurations {
+  max-inline-size: rem(560);
+  margin-block-start: space(4);
+}
+
+.treatmentFaq {
+  display: grid;
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: space(14);
+  }
+}
+
+.treatmentFaqList {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.treatmentNext {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.treatmentNextHead {
+  @include flex(row, flex-end, space-between, space(3) space(8), wrap);
+}
+
+.treatmentNextAll {
+  @include flex(row, center, flex-start, space(1));
+  @include text(small);
+  font-weight: 600;
+}
+
+.treatmentBand {
+  padding-block-end: space(20);
+}

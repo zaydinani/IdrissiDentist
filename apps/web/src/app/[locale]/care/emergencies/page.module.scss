@@ -1,0 +1,172 @@
+@use "abstracts" as *;
+
+.emergencyHero {
+  position: relative;
+  overflow: hidden;
+  padding-block: space(8) space(14);
+  background-color: color(page);
+  color: color(text);
+
+  @include mq(lg) {
+    padding-block: space(10) space(16);
+  }
+}
+
+.emergencyHeroSwoosh {
+  position: absolute;
+  inset-inline: 40% space(-20);
+  inset-block-end: space(4);
+  opacity: 0.25;
+}
+
+.emergencyHeroInner {
+  position: relative;
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.emergencyHeroGrid {
+  display: grid;
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: end;
+  }
+}
+
+.emergencyHeroMain {
+  @include flex(column, flex-start, flex-start, space(6));
+}
+
+.emergencyHeroTitle {
+  // Two short lines: a little more air than display-xl so "p" never touches "C".
+  line-height: 0.98;
+}
+
+.emergencyHeroIntro {
+  @include text(lead);
+  max-inline-size: 44ch;
+  color: color(textMuted);
+}
+
+.emergencyHeroActions {
+  @include flex(column, stretch, flex-start, space(3));
+}
+
+// The biggest target on the page: the phone number itself.
+.emergencyCall {
+  @include flex(row, center, space-between, space(4));
+  min-block-size: rem(76);
+  padding-block: space(4);
+  padding-inline: space(7);
+  border-radius: radius(pill);
+  // On clay, "text" is the cream white and "onAccent" the deep clay that reads on it.
+  background-color: color(text);
+  color: color(onAccent);
+  text-decoration: none;
+  box-shadow: shadow(soft);
+
+  @include motion-ok {
+    transition: transform duration(fast) ease(soft);
+  }
+
+  @include on-hover {
+    transform: translateY(rem(-2));
+  }
+
+  @include focus-ring;
+}
+
+.emergencyCallText {
+  @include flex(column, flex-start, center, space(0.5));
+}
+
+.emergencyCallLabel {
+  @include text(eyebrow);
+}
+
+.emergencyCallNumber {
+  font-family: font(display);
+  font-size: fluid(22, 28);
+  font-weight: 500;
+}
+
+.emergencyWhatsapp {
+  @include flex(row, center, center, space(2));
+  @include text(button);
+  min-block-size: rem(56);
+  padding-inline: space(6);
+  border: rem(1.5) solid currentcolor;
+  border-radius: radius(pill);
+  color: color(text);
+  text-decoration: none;
+
+  @include on-hover {
+    background-color: color(text);
+    color: color(page);
+  }
+
+  @include focus-ring;
+}
+
+.emergencyAlert {
+  padding-block-start: space(10);
+}
+
+.emergencyPick {
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.emergencyPickHead {
+  @include flex(row, flex-end, space-between, space(3) space(10), wrap);
+}
+
+.emergencyPickIntro {
+  @include text(body);
+  max-inline-size: 42ch;
+  color: color(textMuted);
+}
+
+.emergencyDisclaimer {
+  @include text(caption);
+  padding-inline: space(2);
+  color: color(textMuted);
+}
+
+.emergencyHours {
+  display: grid;
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: space(16);
+  }
+}
+
+.emergencyHoursText {
+  @include flex(column, flex-start, flex-start, space(4));
+}
+
+.emergencyHoursLead {
+  @include text(body);
+  max-inline-size: 36ch;
+  color: color(textMuted);
+}
+
+.emergencyHoursTable {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.emergencyNight {
+  @include flex(column, stretch, flex-start, space(1));
+  padding: space(5) space(6);
+  border-radius: radius(md);
+  background-color: color(page);
+  color: color(text);
+  @include text(body);
+}
+
+.emergencyNightLabel {
+  @include text(eyebrow);
+  color: color(sageDeep);
+}

@@ -41,12 +41,20 @@
   aspect-ratio: 1;
 }
 
+.archRatio43 {
+  aspect-ratio: 4 / 3;
+}
+
 .archRatio23 {
   aspect-ratio: 2 / 3;
 }
 
 .archToneSand {
   background-color: color(accentSoft);
+}
+
+.archToneTan {
+  background-color: color(page);
 }
 
 .archToneSage {

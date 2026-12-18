@@ -1,0 +1,63 @@
+@use "abstracts" as *;
+
+.emergencyPicker {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.emergencyPickerGrid {
+  display: grid;
+  gap: space(5);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.emergencyPickerPanel {
+  @include flex(column, stretch, flex-start, space(5));
+  padding: space(6);
+  border-radius: radius(lg);
+  background-color: color(surface);
+
+  @include mq(md) {
+    padding: space(8);
+  }
+}
+
+.emergencyPickerHead {
+  @include flex(row, center, space-between, space(3), wrap);
+  padding-block-end: space(4);
+  border-block-end: rem(1) solid color(border);
+}
+
+.emergencyPickerTitle {
+  @include text(h3);
+}
+
+.emergencyPickerUrgency {
+  padding-block: space(1.5);
+  padding-inline: space(3);
+  border-radius: radius(pill);
+  background-color: color(surfaceSoft);
+  color: color(sageDeep);
+  @include text(caption);
+  font-weight: 600;
+}
+
+.emergencyPickerAvoid {
+  @include flex(column, stretch, flex-start, space(1));
+  padding: space(4) space(5);
+  border-radius: radius(md);
+  background-color: color(page);
+  @include text(body);
+}
+
+.emergencyPickerAvoidLabel {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.emergencyPickerAside {
+  @include flex(column, stretch, flex-start, space(4));
+}

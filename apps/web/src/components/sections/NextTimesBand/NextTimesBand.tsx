@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button/Button";
 import { Heading } from "@/components/ui/Heading/Heading";
 import { Icon } from "@/components/ui/Icon/Icon";
 import { SmileLine } from "@/components/ui/SmileLine/SmileLine";
+import { VisuallyHidden } from "@/components/ui/VisuallyHidden/VisuallyHidden";
 import styles from "./NextTimesBand.module.scss";
 
 export interface NextTime {
@@ -56,14 +57,13 @@ export function NextTimesBand({
               <ul className={styles.nextTimesList}>
                 {times.map((t) => (
                   <li key={t.key}>
-                    <Link
-                      href={t.href}
-                      className={styles.nextTimesSlot}
-                      aria-label={t.label}
-                      data-scheme="sand"
-                    >
-                      <span className={styles.nextTimesDay}>{t.day}</span>
-                      <span className={styles.nextTimesTime} dir="ltr">
+                    <Link href={t.href} className={styles.nextTimesSlot} data-scheme="sand">
+                      {/* Screen readers hear the full date; sighted users see the short form. */}
+                      <VisuallyHidden>{t.label}</VisuallyHidden>
+                      <span className={styles.nextTimesDay} aria-hidden="true">
+                        {t.day}
+                      </span>
+                      <span className={styles.nextTimesTime} dir="ltr" aria-hidden="true">
                         {t.time}
                       </span>
                     </Link>

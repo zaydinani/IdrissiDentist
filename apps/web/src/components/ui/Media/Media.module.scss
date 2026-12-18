@@ -38,6 +38,11 @@
   background-color: color(accentSoft);
 }
 
+.mediaFill.mediaPending {
+  // Inside an arch or tile, the frame's own tone shows through.
+  background-color: transparent;
+}
+
 .mediaPendingLabel {
   @include text(caption);
   max-inline-size: 24ch;

@@ -1,0 +1,38 @@
+@use "abstracts" as *;
+
+.alertBox {
+  @include flex(row, flex-start, flex-start, space(4));
+  padding: space(5) space(6);
+  border-radius: radius(md);
+  background-color: color(page);
+  color: color(textMuted);
+
+  @include mq(md) {
+    align-items: center;
+    padding-inline: space(7) space(10);
+    gap: space(8);
+  }
+}
+
+.alertBoxMark {
+  @include flex(row, center, center);
+  flex-shrink: 0;
+  inline-size: rem(40);
+  block-size: rem(40);
+  border-radius: 50%;
+  // The mark carries the clay scheme: solid clay disc, white "!".
+  background-color: color(page);
+  color: color(text);
+  font-family: font(display);
+  font-size: rem(20);
+  font-weight: 700;
+}
+
+.alertBoxText {
+  @include text(body);
+}
+
+.alertBoxLead {
+  color: color(text);
+  font-weight: 600;
+}

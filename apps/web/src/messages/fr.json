@@ -185,7 +185,8 @@
     "opensTomorrow": "closed now, opens tomorrow at {time}",
     "opensOn": "closed now, opens {day} at {time}",
     "openNow": "Open now",
-    "closedNow": "Closed now"
+    "closedNow": "Closed now",
+    "until": "jusqu’à {time}"
   },
   "header": {
     "home": "{name}, home",

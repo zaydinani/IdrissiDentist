@@ -59,6 +59,12 @@
   .numberedListNumber {
     font-size: rem(40);
   }
+
+  .numberedListItem + .numberedListItem {
+    @include mq(md) {
+      border-inline-start: rem(1) solid color(border);
+    }
+  }
 }
 
 .numberedListSteps {

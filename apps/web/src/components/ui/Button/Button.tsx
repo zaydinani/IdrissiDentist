@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { Link } from "@/lib/i18n/navigation";
 import styles from "./Button.module.scss";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "quiet";
+export type ButtonVariant = "primary" | "strong" | "secondary" | "ghost" | "quiet";
 export type ButtonSize = "md" | "lg";
 
 interface CommonProps {
@@ -27,6 +27,7 @@ export type ButtonProps = CommonProps &
 
 const variantClass: Record<ButtonVariant, string | undefined> = {
   primary: styles.buttonPrimary,
+  strong: styles.buttonStrong,
   secondary: styles.buttonSecondary,
   ghost: styles.buttonGhost,
   quiet: styles.buttonQuiet,

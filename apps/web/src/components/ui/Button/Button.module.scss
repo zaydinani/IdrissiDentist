@@ -52,6 +52,16 @@
   }
 }
 
+.buttonStrong {
+  background-color: color(text);
+  color: color(page);
+
+  @include on-hover {
+    background-color: color(accent);
+    color: color(onAccent);
+  }
+}
+
 .buttonSecondary {
   border-color: currentcolor;
   color: color(text);

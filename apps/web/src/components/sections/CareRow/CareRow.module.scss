@@ -1,0 +1,97 @@
+@use "abstracts" as *;
+
+.careRow {
+  display: grid;
+  gap: space(5);
+  padding-block: space(8);
+  border-block-end: rem(1) solid color(border);
+
+  @include mq(md) {
+    grid-template-columns: rem(200) 1fr;
+    column-gap: space(10);
+    align-items: center;
+  }
+
+  @include mq(lg) {
+    grid-template-columns: rem(220) minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+
+.careRowPhoto {
+  max-inline-size: rem(220);
+
+  @include mq(md) {
+    max-inline-size: none;
+  }
+}
+
+.careRowBody {
+  @include flex(column, flex-start, flex-start, space(2));
+}
+
+.careRowEyebrow {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.careRowEyebrowSage {
+  color: color(sageDeep);
+}
+
+.careRowName {
+  @include text(h3);
+  font-size: fluid(28, 38);
+}
+
+.careRowSummary {
+  @include text(body);
+  max-inline-size: 46ch;
+  color: color(textMuted);
+}
+
+.careRowMeta {
+  @include flex(row, center, flex-start, space(1) space(5));
+  flex-wrap: wrap;
+  @include text(small);
+  color: color(textMuted);
+}
+
+.careRowMetaItem:first-child {
+  font-weight: 600;
+  color: color(text);
+}
+
+.careRowActions {
+  @include flex(column, flex-start, flex-start, space(4));
+
+  @include mq(md) {
+    grid-column: 2;
+  }
+
+  @include mq(lg) {
+    grid-column: auto;
+  }
+}
+
+.careRowTags {
+  @include flex(row, center, flex-start, space(2));
+  flex-wrap: wrap;
+}
+
+.careRowTag {
+  padding-block: space(1);
+  padding-inline: space(3);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+  background-color: color(surface);
+  @include text(caption);
+}
+
+.careRowButtons {
+  @include flex(row, center, flex-start, space(3) space(6));
+  flex-wrap: wrap;
+}
+
+.careRowHidden {
+  @include visually-hidden;
+}

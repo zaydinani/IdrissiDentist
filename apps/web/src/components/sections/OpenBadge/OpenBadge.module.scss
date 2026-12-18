@@ -17,3 +17,21 @@
 .openBadgeIsOpen {
   color: color(sageDeep);
 }
+
+// On the clay emergency hero: a soft capsule, the text stays the band's own colour.
+.openBadgePill {
+  padding-block: space(1.5);
+  padding-inline: space(3);
+  border-radius: radius(pill);
+  // The band's deeper clay keeps white text above 4.5:1.
+  background-color: color(surface);
+  color: color(text);
+  @include text(small);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+
+  &.openBadgeIsOpen {
+    color: color(text);
+  }
+}

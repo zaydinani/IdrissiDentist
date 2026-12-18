@@ -95,6 +95,8 @@ const treatmentSchema = z.object({
   /** Service booked from the band at the bottom. */
   bookService: serviceIdSchema.exclude(["emergencies"]),
   oftenNext: z.array(treatmentSlugSchema).length(3),
+  /** Main button in the hero ("Book a check-up"). */
+  book: text,
   band: ctaBandSchema,
 });
 export type TreatmentContent = z.infer<typeof treatmentSchema>;

@@ -1,8 +1,9 @@
 import clsx from "clsx";
 import styles from "./Arch.module.scss";
 
-export type ArchRatio = "4:5" | "3:4" | "1:1" | "2:3";
-export type ArchTone = "sand" | "sage" | "clay" | "ink" | "none";
+export type ArchRatio = "4:5" | "3:4" | "1:1" | "2:3" | "4:3";
+/** sand: soft blush (home). tan: the warm sand of the inner-page photo frames. */
+export type ArchTone = "sand" | "tan" | "sage" | "clay" | "ink" | "none";
 
 export interface ArchProps {
   ratio?: ArchRatio;
@@ -17,11 +18,13 @@ const ratioClass: Record<ArchRatio, string | undefined> = {
   "4:5": styles.archRatio45,
   "3:4": styles.archRatio34,
   "1:1": styles.archRatio11,
+  "4:3": styles.archRatio43,
   "2:3": styles.archRatio23,
 };
 
 const toneClass: Record<ArchTone, string | undefined> = {
   sand: styles.archToneSand,
+  tan: styles.archToneTan,
   sage: styles.archToneSage,
   clay: styles.archToneClay,
   ink: styles.archToneInk,
@@ -51,6 +54,8 @@ export function Arch({
         bottomClass[bottom],
         className,
       )}
+      // Tan borrows the sand scheme's page colour, so dark mode gets its matching tone.
+      {...(tone === "tan" ? { "data-scheme": "sand" } : {})}
     >
       {children}
     </div>

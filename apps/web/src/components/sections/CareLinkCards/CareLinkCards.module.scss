@@ -1,0 +1,44 @@
+@use "abstracts" as *;
+
+.careLinkCards {
+  display: grid;
+  gap: space(4);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.careLinkCardsCard {
+  @include flex(column, stretch, space-between, space(10));
+  min-block-size: rem(200);
+  padding: space(6);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+  text-decoration: none;
+
+  @include motion-ok {
+    transition: transform duration(base) ease(soft);
+  }
+
+  @include on-hover {
+    transform: translateY(rem(-4));
+  }
+
+  @include focus-ring;
+}
+
+.careLinkCardsEyebrow {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.careLinkCardsName {
+  @include flex(row, center, space-between, space(3));
+  @include text(h3);
+}
+
+.careLinkCardsArrow {
+  flex-shrink: 0;
+}
