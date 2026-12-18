@@ -75,7 +75,7 @@ apps/web/
 - `brand.config.ts` holds template contact details; `npm run leaks` lists them until replaced.
 - No photos yet: image slots show tinted frames.
 - Nav links point to pages built in later steps (they 404 for now).
-- Home JS is 203 KB gzip against a 150 KB target; see D-17 (OPEN).
+- JS budget: our client code ≤50 KB gzip per route on top of the framework (D-17).
 
 ## Licence
 

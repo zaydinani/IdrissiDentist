@@ -157,7 +157,7 @@ Images: free licence only (Unsplash, Pexels), WebP 640/960/1440/1920, q 78–82,
 `placeholder: true`. Ask before downloading.
 
 Quality targets: axe 0 serious; Lighthouse mobile Perf/A11y/BP ≥95, SEO 100; LCP <2s, INP
-<200ms, CLS <0.05; home JS <150KB gzip; every page checked at 360/768/1440, light + dark,
+<200ms, CLS <0.05; our client JS ≤50KB gzip per route on top of the framework (D-17); every page checked at 360/768/1440, light + dark,
 LTR + RTL. `npm run leaks` fails on assistant names, lorem ipsum, example.com, template phones.
 
 ## Pages (plan in `roadmap/00-code-plan.md` §3)

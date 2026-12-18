@@ -4,31 +4,13 @@ Newest first. **OPEN** items wait for the owner (Zayd); nothing OPEN is decided 
 
 ## OPEN
 
-### D-17 · Home JS budget of 150 KB gzip (2026-12-18)
-
-**Measured** (production build, /en holding page with the full layout): 203 KB gzip in total.
-
-- About 160 KB is the framework itself: react-dom, the Next 16 app router and its runtime.
-  It is there before any template code.
-- 14 KB is next-intl's message formatter, used by the client leaves.
-- 12.5 KB is all of our layout code: menu, intro loader, cookie banner, nav, language switch,
-  sticky bar.
-- Already removed: about 30 KB of zod that reached the browser through `brand.config`.
-
-The 150 KB target can't be met with the locked stack, so I need the owner to choose.
-
-**Options:**
-
-- **A. Budget our code only (my pick):** at most 50 KB gzip on top of the framework, checked
-  per route. This is how Lighthouse and the Next team treat framework cost.
-- **B. Raise the total to 220 KB** and keep it as one number.
-- **C. Cut next-intl from client leaves** (pass strings as props): saves about 14 KB and
-  stays near 190 KB. Still over 150 KB.
+None.
 
 ## Closed
 
 | #    | Date       | Decision                                                                                                                                                                                              | Why                                                                                                                              |
 | ---- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| D-17 | 2026-12-18 | JS budget = our own client code ≤50 KB gzip per route, on top of the framework (Next 16 + React 19 ≈160 KB). Size is watched, not chased                                                              | Owner chose option A; the 150 KB total was below the framework's own cost                                                        |
 | D-16 | 2026-12-18 | Admin dashboard UI stays SHOULD (built on demoRepo after the public site)                                                                                                                             | Owner delegated; it sells the template but the public site comes first                                                           |
 | D-15 | 2026-12-18 | Stay on ESLint 9.39.5 until `eslint-config-next` supports ESLint 10; the install deprecation warning is accepted                                                                                      | Owner delegated; no working alternative today                                                                                    |
 | D-14 | 2026-12-18 | Fonts: committed Fraunces files verified byte-identical to the official Google Fonts build with SOFT 0–100, opsz, wght. Readex Pro (Arabic subset, OFL) added, loaded on /ar only, not preloaded      | Owner approved the download                                                                                                      |
