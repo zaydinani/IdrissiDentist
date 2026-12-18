@@ -1,0 +1,50 @@
+@use "abstracts" as *;
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.skeleton {
+  display: block;
+  background-color: color(border);
+
+  @include motion-ok {
+    animation: pulse duration(pulse) ease(inOut) infinite;
+  }
+}
+
+.skeletonText {
+  block-size: 0.9em;
+  border-radius: radius(xs);
+  margin-block: 0.35em;
+
+  &:last-child {
+    inline-size: 70%;
+  }
+}
+
+.skeletonTitle {
+  block-size: 1.6em;
+  inline-size: 60%;
+  border-radius: radius(xs);
+}
+
+.skeletonPill {
+  display: inline-block;
+  block-size: rem(44);
+  inline-size: rem(84);
+  border-radius: radius(pill);
+}
+
+.skeletonBlock {
+  block-size: rem(160);
+  border-radius: radius(md);
+}
+
+.skeletonCircle {
+  inline-size: rem(44);
+  block-size: rem(44);
+  border-radius: 50%;
+}

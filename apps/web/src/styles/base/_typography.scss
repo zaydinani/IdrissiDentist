@@ -1,0 +1,55 @@
+@use "../abstracts" as *;
+
+// Font families come from next/font variables set on <html>.
+:root {
+  --font-display: var(--font-display-latin), Georgia, serif;
+  --font-text: var(--font-text-latin), system-ui, sans-serif;
+  --font-arabic: "Readex Pro", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+}
+
+html {
+  font-family: font(text);
+  color: color(text);
+  background-color: color(page);
+  scroll-padding-block-start: space(24);
+}
+
+body {
+  @include text(body);
+  color: color(text);
+  background-color: color(page);
+}
+
+// Fraunces soft axis on everywhere it is used (brand: soft, round terminals).
+h1,
+h2,
+h3,
+h4 {
+  font-family: font(display);
+  font-variation-settings: "SOFT" 100;
+  font-weight: 500;
+}
+
+em {
+  font-style: italic;
+}
+
+::selection {
+  background-color: color(accent);
+  color: color(onAccent);
+}
+
+:focus-visible {
+  outline: rem(2) solid color(focus);
+  outline-offset: rem(3);
+}
+
+// Arabic: Readex Pro replaces both families; italics don't exist in Arabic script.
+:lang(ar) {
+  --font-display: var(--font-arabic), var(--font-display-latin);
+  --font-text: var(--font-arabic), var(--font-text-latin);
+
+  em {
+    font-style: normal;
+  }
+}

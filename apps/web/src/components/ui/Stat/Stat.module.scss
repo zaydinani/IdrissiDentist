@@ -1,0 +1,22 @@
+@use "abstracts" as *;
+
+.stat {
+  @include flex(column, flex-start, flex-start, space(3));
+}
+
+.statValue {
+  @include text(number);
+  color: color(text);
+}
+
+.statUnit {
+  font-size: 0.5em;
+  font-style: italic;
+  color: color(accent);
+}
+
+.statCaption {
+  @include text(small);
+  max-inline-size: 22ch;
+  color: color(textMuted);
+}

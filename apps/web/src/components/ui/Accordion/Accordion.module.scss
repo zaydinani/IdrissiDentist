@@ -1,0 +1,54 @@
+@use "abstracts" as *;
+
+.accordion {
+  @include flex(column, stretch, flex-start);
+}
+
+.accordionItem {
+  border-block-end: rem(1) solid color(border);
+
+  &[open] .accordionIcon {
+    background-color: color(accent);
+    color: color(onAccent);
+    transform: rotate(45deg);
+  }
+}
+
+.accordionSummary {
+  @include flex(row, center, space-between, space(4));
+  min-block-size: rem(64);
+  padding-block: space(4);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  @include focus-ring(2);
+}
+
+.accordionQuestion {
+  @include text(lead);
+  font-weight: 500;
+}
+
+.accordionIcon {
+  @include flex(row, center, center);
+  flex: none;
+  inline-size: rem(36);
+  block-size: rem(36);
+  border-radius: 50%;
+  border: rem(1.5) solid color(border);
+
+  @include motion-ok {
+    transition: transform duration(base) ease(soft);
+  }
+}
+
+.accordionAnswer {
+  @include text(body);
+  max-inline-size: 64ch;
+  padding-block-end: space(6);
+  color: color(textMuted);
+}

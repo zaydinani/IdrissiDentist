@@ -1,0 +1,78 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:list";
+@use "sass:meta";
+@use "tokens" as t;
+
+/// px number → rem. rem(16) = 1rem.
+@function rem($px) {
+  @if meta.type-of($px) == "number" and not math.is-unitless($px) {
+    $px: math.div($px, $px * 0 + 1);
+  }
+  @return math.div($px, 16) * 1rem;
+}
+
+/// Colour token → custom property. color(accent) = var(--color-accent).
+@function color($name, $alpha: null) {
+  @if not list.index(t.$color-names, $name) {
+    @error "Unknown colour token `#{$name}`.";
+  }
+  @if $alpha {
+    @return color-mix(in srgb, var(--color-#{$name}) #{$alpha * 100%}, transparent);
+  }
+  @return var(--color-#{$name});
+}
+
+/// Spacing on a 4px grid. space(4) = 1rem. Negative values allowed.
+@function space($n) {
+  @return rem($n * t.$space-unit);
+}
+
+@function radius($name) {
+  @if not map.has-key(t.$radii, $name) {
+    @error "Unknown radius `#{$name}`.";
+  }
+  @return rem(map.get(t.$radii, $name));
+}
+
+@function shadow($name) {
+  @if not map.has-key(t.$shadows, $name) {
+    @error "Unknown shadow `#{$name}`.";
+  }
+  @return var(--shadow-#{$name});
+}
+
+@function z($layer) {
+  @if not map.has-key(t.$z-layers, $layer) {
+    @error "Unknown z layer `#{$layer}`.";
+  }
+  @return map.get(t.$z-layers, $layer);
+}
+
+@function duration($name) {
+  @if not map.has-key(t.$durations, $name) {
+    @error "Unknown duration `#{$name}`.";
+  }
+  @return map.get(t.$durations, $name);
+}
+
+@function ease($name) {
+  @if not map.has-key(t.$easings, $name) {
+    @error "Unknown easing `#{$name}`.";
+  }
+  @return map.get(t.$easings, $name);
+}
+
+@function font($name) {
+  @if not map.has-key(t.$fonts, $name) {
+    @error "Unknown font `#{$name}`.";
+  }
+  @return map.get(t.$fonts, $name);
+}
+
+/// Fluid size between two px values across the 360 → 1280 viewport range.
+@function fluid($min-px, $max-px, $from: 360, $to: 1280) {
+  $slope: math.div($max-px - $min-px, $to - $from);
+  $base: $min-px - $slope * $from;
+  @return clamp(#{rem($min-px)}, #{rem($base)} + #{$slope * 100vw}, #{rem($max-px)});
+}

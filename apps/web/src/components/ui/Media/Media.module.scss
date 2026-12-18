@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+.media {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+  background-color: color(accentSoft);
+}
+
+.mediaFill {
+  block-size: 100%;
+}
+
+.mediaRatio45 {
+  aspect-ratio: 4 / 5;
+}
+
+.mediaRatio34 {
+  aspect-ratio: 3 / 4;
+}
+
+.mediaRatio11 {
+  aspect-ratio: 1;
+}
+
+.mediaRatio169 {
+  aspect-ratio: 16 / 9;
+}
+
+.mediaRatio43 {
+  aspect-ratio: 4 / 3;
+}
+
+.mediaPending {
+  @include flex(row, center, center);
+  padding: space(4);
+  background-color: color(accentSoft);
+}
+
+.mediaPendingLabel {
+  @include text(caption);
+  max-inline-size: 24ch;
+  color: color(textMuted);
+  text-align: center;
+}

@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to `template-dental`. Format: [Keep a Changelog](https://keepachangelog.com),
+versions follow semantic versioning.
+
+## [Unreleased]
+
+### Added
+
+- Planning: code plan (`roadmap/00-code-plan.md`), front-end backlog (`docs/finalFE.md`),
+  decisions log (`docs/decisions.md`), source briefs and the approved home design.
+- npm workspaces with `apps/web` on Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3 strict.
+- Tooling: ESLint flat config, Prettier, vitest + Testing Library, Playwright + axe, custom
+  SCSS rule checker, i18n parity check, placeholder check, leak check.
+- Scripts: `setup`, `dev`, `build`, `check`, `e2e`, `leaks`, `images`, `credits`,
+  `build:release`, `package`.
+- Zod-validated environment (`src/env.ts`), demo runs with zero secrets.
+- Security headers: CSP (interim policy, see D-12), HSTS in production, Referrer-Policy,
+  Permissions-Policy, X-Frame-Options, no `x-powered-by`; SRI on all script files.
+- `brand.config.ts` with feature switches (`showBeforeAfter`, `showTestimonials`,
+  `introLoader`).
+- Design tokens in SCSS (light, dark, ink, clay, sage, sand schemes) with helpers and mixins;
+  no-flash theme script.
+- Self-hosted Fraunces and Figtree via `next/font/local`.
+- next-intl routing for `/en`, `/fr`, `/ar` (RTL) with typed messages.
+- Data layer: repository interface, shared zod schemas, availability engine, deterministic
+  demo repository with atomic booking, Casablanca time helpers.
+- Shared kit: Button, TextLink, Icon, Heading, Eyebrow, SmileLine, Wordmark, Monogram, Arch,
+  Media, Badge, Chip, RoundBadge, Card, Stat, StatusPill, Skeleton, Accordion, TimeBar,
+  BeforeAfter, Toast, Field, Input, Textarea, Checkbox, Toggle, Select, Reveal, SkipLink,
+  VisuallyHidden, Container, Section, ThemeToggle; hidden `/kit` page.
+- Holding home page, localized 404 and error pages, favicon.
+- Handoff docs: `CLAUDE.md`, `CONTRIBUTING.md`, `README.md`.

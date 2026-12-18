@@ -1,0 +1,19 @@
+@use "abstracts" as *;
+
+.skipLink {
+  @include text(button);
+  position: fixed;
+  inset-block-start: space(3);
+  inset-inline-start: space(3);
+  z-index: z(toast);
+  padding: space(3) space(5);
+  border-radius: radius(pill);
+  background-color: color(accent);
+  color: color(onAccent);
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}

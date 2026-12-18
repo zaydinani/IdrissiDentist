@@ -1,0 +1,165 @@
+{
+  "_meta": {
+    "locale": "ar",
+    "needsTranslation": true
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "bookVisit": "Book a visit",
+    "callClinic": "Call the clinic",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "close": "Close",
+    "open": "Open",
+    "menu": "Menu",
+    "back": "Back",
+    "next": "Next",
+    "loading": "Loading",
+    "learnMore": "Learn more",
+    "placeholderImage": "Placeholder photo"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "care": "Care",
+    "team": "Team",
+    "firstVisit": "First visit",
+    "clinic": "Clinic",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "legal": "Legal",
+    "privacy": "Privacy"
+  },
+  "theme": {
+    "toggle": "Switch theme",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "form": {
+    "required": "Required",
+    "optional": "optional",
+    "errorSummary": "Please check the fields marked below.",
+    "charsLeft": "{count, plural, one {# character left} other {# characters left}}",
+    "invalidPhone": "Enter a phone number we can call, for example 06 12 34 56 78.",
+    "invalidEmail": "Enter an email like name@domain.ma, or leave it empty.",
+    "tooLong": "Keep it under {max} characters."
+  },
+  "toast": {
+    "success": "Done",
+    "error": "Something went wrong. Please try again or call us."
+  },
+  "status": {
+    "pending": "Waiting confirmation",
+    "confirmed": "Confirmed",
+    "active": "In the chair",
+    "completed": "Done",
+    "cancelled": "Cancelled",
+    "no_show": "Did not come",
+    "free": "Free",
+    "full": "Full",
+    "closed": "Closed"
+  },
+  "kit": {
+    "title": "Component kit",
+    "intro": "Every shared component in every state. Hidden from search and from release builds.",
+    "sections": {
+      "tokens": "Colours",
+      "type": "Type",
+      "buttons": "Buttons",
+      "links": "Links",
+      "badges": "Badges and chips",
+      "status": "Status",
+      "cards": "Cards and tones",
+      "motif": "Smile line",
+      "frames": "Arches and media",
+      "numbers": "Numbers and time",
+      "slider": "Before and after",
+      "accordion": "Accordion",
+      "forms": "Form fields",
+      "feedback": "Loading and toasts",
+      "ink": "On a dark band"
+    },
+    "demo": {
+      "primary": "Book a visit",
+      "secondary": "Call the clinic",
+      "ghost": "WhatsApp",
+      "quiet": "All treatments",
+      "loading": "Sending",
+      "disabled": "Unavailable",
+      "link": "Read about your first visit",
+      "chipA": "Check-up",
+      "chipB": "Cleaning",
+      "chipC": "Children",
+      "chipFull": "10:30",
+      "badgeOpen": "Open now",
+      "badgeNo": "No. 01",
+      "cardTitle": "Clear plans",
+      "cardBody": "Every treatment starts with a plan in plain words, including the cost, before anything begins.",
+      "headline": {
+        "before": "What a few visits ",
+        "accent": "can",
+        "after": " change"
+      },
+      "statValue": "30",
+      "statUnit": "min",
+      "statCaption": "For a first visit, with time to talk",
+      "ticks": ["0 min", "10", "20", "30 min"],
+      "timeLabel": "A first visit takes about 30 minutes",
+      "nextFree": "Next free day",
+      "nextFreeValue": "Tue 22",
+      "nextFreeDetail": "4 times left",
+      "before": "Before",
+      "after": "After",
+      "handle": "Drag to compare",
+      "q1": "Do you take my insurance?",
+      "a1": "Yes. We accept AMO/CNSS, CNOPS and most private mutuelles, and we fill in the forms with you.",
+      "q2": "How much will my visit cost?",
+      "a2": "We explain the cost in person before anything starts.",
+      "nameLabel": "Full name",
+      "nameHint": "As on your ID card",
+      "phoneLabel": "Phone",
+      "phoneError": "Enter a phone number we can call, for example 06 12 34 56 78.",
+      "emailLabel": "Email",
+      "noteLabel": "Note for the clinic",
+      "noteHint": "Please don’t share medical details here.",
+      "reasonLabel": "What is it for?",
+      "childToggle": "Booking for a child?",
+      "consent": "I agree that the clinic stores these details to manage my appointment.",
+      "toastSuccess": "Show a success message",
+      "toastError": "Show an error message",
+      "toastSuccessText": "Your message was sent. We reply within one working day.",
+      "toastErrorText": "We couldn’t send this. Please try again or call us.",
+      "inkBody": "Thirty unhurried minutes in three parts. We explain as we go.",
+      "displayHeadline": {
+        "before": "What we ",
+        "accent": "do",
+        "after": "."
+      },
+      "inkHeadline": {
+        "before": "Your first visit, ",
+        "accent": "step by step",
+        "after": "."
+      }
+    }
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "body": "The link may be old. These pages can help.",
+    "home": "Home"
+  },
+  "error": {
+    "title": "Something went wrong on our side",
+    "body": "Please try again in a moment. You can still call or message the clinic.",
+    "retry": "Try again"
+  },
+  "home": {
+    "placeholderNote": "The home page is built in step 5. Open the component kit to review the shared pieces.",
+    "kitLink": "Open the component kit"
+  }
+}

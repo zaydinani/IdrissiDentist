@@ -1,0 +1,59 @@
+@use "abstracts" as *;
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(space(4));
+  }
+}
+
+.toastRegion {
+  @include flex(column, stretch, flex-end, space(2));
+  position: fixed;
+  inset-block-end: space(24);
+  inset-inline: space(4);
+  z-index: z(toast);
+  pointer-events: none;
+
+  @include mq(md) {
+    inset-block-end: space(6);
+    inset-inline: auto space(6);
+    inline-size: rem(380);
+  }
+}
+
+.toast {
+  @include flex(row, flex-start, flex-start, space(3));
+  padding: space(4);
+  border-radius: radius(sm);
+  background-color: color(surface);
+  color: color(text);
+  box-shadow: shadow(raised);
+  pointer-events: auto;
+
+  @include motion-ok {
+    animation: toast-in duration(base) ease(out);
+  }
+}
+
+.toastSuccess {
+  border-inline-start: rem(4) solid color(success);
+}
+
+.toastError {
+  border-inline-start: rem(4) solid color(danger);
+}
+
+.toastMessage {
+  @include text(small);
+  flex: 1;
+}
+
+.toastClose {
+  @include flex(row, center, center);
+  @include touch-target;
+  margin: space(-3);
+  color: color(textMuted);
+
+  @include focus-ring(0);
+}

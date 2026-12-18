@@ -1,0 +1,12 @@
+@use "abstracts" as *;
+
+.icon {
+  flex: none;
+  display: inline-block;
+}
+
+.iconFlipInRtl {
+  &:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}

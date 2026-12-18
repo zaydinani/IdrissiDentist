@@ -1,0 +1,89 @@
+@use "abstracts" as *;
+
+.kitHeader {
+  @include flex(row, flex-start, space-between, space(6));
+}
+
+.kitTitle {
+  @include text(display);
+  margin-block-start: space(6);
+}
+
+.kitIntro {
+  @include text(lead);
+  margin-block-start: space(3);
+  color: color(textMuted);
+}
+
+.kitSectionTitle {
+  @include text(eyebrow);
+  margin-block: space(8) space(5);
+  color: color(textMuted);
+}
+
+.kitStack {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.kitRow {
+  @include flex(row, center, flex-start, space(3), wrap);
+}
+
+.kitGrid {
+  display: grid;
+  gap: space(5);
+  margin-block-end: space(6);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.kitCenter {
+  @include flex(row, center, center);
+}
+
+.kitBody {
+  @include text(body);
+  max-inline-size: 60ch;
+  margin-block: space(3);
+  color: color(textMuted);
+}
+
+.kitSwatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(140), 1fr));
+  gap: space(4);
+}
+
+.kitSwatch {
+  @include flex(column, flex-start, flex-start, space(2));
+  @include text(caption);
+}
+
+.kitSwatchChip {
+  inline-size: 100%;
+  block-size: rem(64);
+  border-radius: radius(sm);
+  box-shadow: shadow(soft);
+}
+
+.kitSlider {
+  max-inline-size: rem(560);
+}
+
+.kitForm {
+  @include flex(column, stretch, flex-start, space(5));
+  max-inline-size: rem(520);
+}
+
+.kitFieldset {
+  border: 0;
+  padding: 0;
+}
+
+.kitLegend {
+  @include text(small);
+  margin-block-end: space(3);
+  font-weight: 600;
+}

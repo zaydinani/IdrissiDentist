@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+release/
+
+# env files (only the example is committed)
+.env
+.env.*
+!.env.example
+
+# databases
+*.db
+*.sqlite
+*.sqlite3
+apps/api/prisma/*.db*
+
+# uploads and private originals
+uploads/
+apps/web/assets/originals/
+apps/api/uploads/
+
+# tests
+coverage/
+test-results/
+playwright-report/
+blob-report/
+apps/web/tests/e2e/.screens/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*

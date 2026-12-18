@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+build
+dist
+release
+coverage
+test-results
+playwright-report
+package-lock.json
+design/
+roadmap/
+*.woff2
+*.webp
+next-env.d.ts

@@ -1,0 +1,42 @@
+@use "abstracts" as *;
+
+.wordmark {
+  @include flex(row, baseline, flex-start, space(3), wrap);
+  color: color(text);
+  line-height: 1;
+}
+
+.wordmarkName {
+  font-family: var(--font-display-latin), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "SOFT" 100;
+  letter-spacing: -0.01em;
+}
+
+.wordmarkSmile {
+  position: relative;
+  display: inline-block;
+}
+
+.wordmarkTagline {
+  @include text(eyebrow);
+  font-family: var(--font-text-latin), system-ui, sans-serif;
+  color: color(textMuted);
+  letter-spacing: 0.18em;
+}
+
+.wordmarkSm .wordmarkName {
+  font-size: rem(22);
+}
+
+.wordmarkMd .wordmarkName {
+  font-size: rem(28);
+}
+
+.wordmarkXl {
+  .wordmarkName {
+    font-size: fluid(96, 280);
+    line-height: 0.9;
+  }
+}

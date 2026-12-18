@@ -1,0 +1,18 @@
+# Credits
+
+Every third-party asset in this template, with its licence. Regenerate the image list
+with `npm run credits` after adding entries to `assets/credits.json`.
+
+## Fonts
+
+- Fraunces, by Undercase Type (Phaedra Charles, Flavia Zimbardi). SIL Open Font License 1.1. https://github.com/undercasetype/Fraunces
+- Figtree, by Erik Kennedy. SIL Open Font License 1.1. https://github.com/erikdkennedy/figtree
+- Readex Pro (Arabic, /ar only), by Thomas Jockin and Nadine Chahine. SIL Open Font License 1.1. https://github.com/ThomasJockin/readexpro (file to be added)
+
+## Icons
+
+- Lucide, ISC License. https://lucide.dev
+
+## Images
+
+- None yet. Demo slots show tinted frames until photos are added.

@@ -1,0 +1,32 @@
+@use "abstracts" as *;
+
+.chip {
+  @include text(small);
+  @include touch-target;
+  @include flex(row, center, center, space(2));
+  display: inline-flex;
+  padding-inline: space(4);
+  border: rem(1.5) solid color(border);
+  border-radius: radius(pill);
+  background-color: color(surface);
+  color: color(text);
+  font-weight: 600;
+
+  @include on-hover {
+    border-color: color(accent);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  @include focus-ring;
+}
+
+.chipIsSelected {
+  border-color: color(text);
+  background-color: color(text);
+  color: color(page);
+}

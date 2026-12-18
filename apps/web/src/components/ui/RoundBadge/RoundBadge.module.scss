@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+.roundBadge {
+  @include flex(column, center, center, space(1));
+  inline-size: rem(128);
+  aspect-ratio: 1;
+  padding: space(4);
+  border-radius: 50%;
+  background-color: color(page);
+  color: color(text);
+  text-align: center;
+  box-shadow: shadow(lift);
+  transform: rotate(-8deg);
+
+  &:dir(rtl) {
+    transform: rotate(8deg);
+  }
+}
+
+.roundBadgeLabel {
+  @include text(eyebrow);
+  font-size: rem(10);
+  color: color(accent);
+}
+
+.roundBadgeValue {
+  font-family: font(display);
+  font-size: rem(30);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.roundBadgeDetail {
+  @include text(caption);
+  font-size: rem(11);
+  color: color(textMuted);
+}

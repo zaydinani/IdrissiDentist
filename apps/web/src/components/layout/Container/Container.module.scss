@@ -1,0 +1,13 @@
+@use "abstracts" as *;
+
+.container {
+  @include container;
+}
+
+.containerWide {
+  max-inline-size: rem($container-max);
+}
+
+.containerNarrow {
+  max-inline-size: rem($container-narrow);
+}

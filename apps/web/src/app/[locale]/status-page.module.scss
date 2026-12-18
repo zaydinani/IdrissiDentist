@@ -1,0 +1,26 @@
+@use "abstracts" as *;
+
+.statusPage {
+  @include flex(column, center, flex-start, space(5));
+  max-inline-size: rem(560);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.statusPageCode {
+  @include text(display-hero);
+  color: color(accentSoft);
+}
+
+.statusPageTitle {
+  @include text(h1);
+}
+
+.statusPageBody {
+  @include text(lead);
+  color: color(textMuted);
+}
+
+.statusPageActions {
+  @include flex(row, center, center, space(3), wrap);
+}

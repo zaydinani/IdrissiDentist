@@ -1,0 +1,13 @@
+@use "abstracts" as *;
+
+.eyebrow {
+  @include text(eyebrow);
+}
+
+.eyebrowAccent {
+  color: color(accent);
+}
+
+.eyebrowMuted {
+  color: color(textMuted);
+}

@@ -1,0 +1,14 @@
+@use "abstracts" as *;
+
+.themeToggle {
+  @include flex(row, center, center);
+  @include touch-target;
+  border-radius: 50%;
+  color: color(text);
+
+  @include on-hover {
+    background-color: color(surfaceSoft);
+  }
+
+  @include focus-ring(0);
+}

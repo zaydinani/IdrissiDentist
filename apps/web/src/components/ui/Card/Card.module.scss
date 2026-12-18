@@ -1,0 +1,40 @@
+@use "abstracts" as *;
+
+.card {
+  position: relative;
+  border-radius: radius(md);
+  color: color(text);
+
+  @include mq(md) {
+    border-radius: radius(lg);
+  }
+}
+
+.cardSurface {
+  background-color: color(surface);
+  box-shadow: shadow(soft);
+}
+
+.cardSoft {
+  background-color: color(surfaceSoft);
+}
+
+.cardScheme {
+  background-color: color(page);
+}
+
+.cardPaddingSm {
+  padding: space(4);
+}
+
+.cardPaddingMd {
+  padding: space(6);
+}
+
+.cardPaddingLg {
+  padding: space(7);
+
+  @include mq(md) {
+    padding: space(10);
+  }
+}

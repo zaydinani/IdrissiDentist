@@ -1,0 +1,41 @@
+@use "abstracts" as *;
+
+.heading {
+  color: color(text);
+}
+
+.headingCenter {
+  text-align: center;
+}
+
+.headingAccent {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  font-weight: 400;
+  color: color(accent);
+}
+
+.headingDisplayXl {
+  @include text(display-xl);
+}
+
+.headingDisplay {
+  @include text(display);
+}
+
+.headingH1 {
+  @include text(h1);
+}
+
+.headingH2 {
+  @include text(h2);
+}
+
+.headingH3 {
+  @include text(h3);
+}
+
+.headingH4 {
+  @include text(h4);
+}

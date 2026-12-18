@@ -1,0 +1,47 @@
+@use "abstracts" as *;
+
+.textLink {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+
+  // The smile line, as a mask so it takes the text colour; scales in on hover.
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: rem(-7);
+    block-size: rem(8);
+    background-color: currentcolor;
+    mask: url("/brand/smile-line.svg") no-repeat center / 100% 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  &:dir(rtl)::after {
+    transform-origin: right center;
+  }
+
+  @include motion-ok {
+    &::after {
+      transition: transform duration(base) ease(out);
+    }
+  }
+
+  @include on-hover {
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @include focus-ring(2);
+}
+
+.textLinkAccent {
+  color: color(accent);
+}

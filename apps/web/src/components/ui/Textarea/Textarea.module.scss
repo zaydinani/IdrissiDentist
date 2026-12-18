@@ -1,0 +1,38 @@
+@use "abstracts" as *;
+
+.textareaWrap {
+  @include flex(column, stretch, flex-start, space(1));
+}
+
+.textarea {
+  @include text(body);
+  inline-size: 100%;
+  min-block-size: rem(120);
+  padding: space(3) space(4);
+  border: rem(1.5) solid color(border);
+  border-radius: radius(sm);
+  background-color: color(surface);
+  color: color(text);
+  resize: vertical;
+
+  &:focus-visible {
+    outline: rem(2) solid color(focus);
+    outline-offset: rem(1);
+    border-color: color(focus);
+  }
+}
+
+.textareaIsInvalid {
+  border-color: color(danger);
+}
+
+.textareaCounter {
+  @include text(caption);
+  align-self: flex-end;
+  color: color(textMuted);
+  font-variant-numeric: tabular-nums;
+}
+
+.textareaCounterIsLow {
+  color: color(accent);
+}

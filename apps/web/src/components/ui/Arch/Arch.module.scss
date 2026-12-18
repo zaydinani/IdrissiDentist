@@ -1,0 +1,62 @@
+@use "abstracts" as *;
+
+.arch {
+  position: relative;
+  inline-size: 100%;
+  overflow: hidden;
+  border-start-start-radius: rem(999);
+  border-start-end-radius: rem(999);
+  isolation: isolate;
+
+  > * {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.archBottomNone {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.archBottomMd {
+  border-end-start-radius: radius(md);
+  border-end-end-radius: radius(md);
+}
+
+.archBottomLg {
+  border-end-start-radius: radius(lg);
+  border-end-end-radius: radius(lg);
+}
+
+.archRatio45 {
+  aspect-ratio: 4 / 5;
+}
+
+.archRatio34 {
+  aspect-ratio: 3 / 4;
+}
+
+.archRatio11 {
+  aspect-ratio: 1;
+}
+
+.archRatio23 {
+  aspect-ratio: 2 / 3;
+}
+
+.archToneSand {
+  background-color: color(accentSoft);
+}
+
+.archToneSage {
+  background-color: color(surfaceSoft);
+}
+
+.archToneClay {
+  background-color: color(accent);
+}
+
+.archToneInk {
+  background-color: color(surfaceRaised);
+}

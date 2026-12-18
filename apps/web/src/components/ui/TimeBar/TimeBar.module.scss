@@ -1,0 +1,47 @@
+@use "abstracts" as *;
+
+.timeBar {
+  @include flex(column, stretch, flex-start, space(3));
+}
+
+.timeBarTrack {
+  position: relative;
+  block-size: rem(6);
+  border-radius: radius(pill);
+  background-color: color(border);
+  overflow: hidden;
+}
+
+.timeBarFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: color(accent);
+  transform-origin: left center;
+
+  &:dir(rtl) {
+    transform-origin: right center;
+  }
+}
+
+@include motion-ok {
+  .timeBarFill[data-reveal="grow"] {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+
+  .timeBarFill[data-reveal="grow"][data-inview="true"] {
+    transition: transform duration(loader) ease(out);
+    transform: scaleX(1);
+  }
+}
+
+.timeBarTicks {
+  @include flex(row, center, space-between);
+  @include text(caption);
+  color: color(textMuted);
+}
+
+.timeBarTick {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,93 @@
+// Shared keyframes. Elements opt in through the Reveal component (data-reveal) or
+// their own module. Only transform and opacity animate.
+@use "../abstracts" as *;
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(space(6));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+// The smile line "draws" by sliding a cover off it (transform only, no stroke animation).
+@keyframes uncover-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes uncover-x-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-101%);
+  }
+}
+
+@include motion-ok {
+  [data-reveal] {
+    opacity: 0;
+  }
+
+  [data-reveal][data-inview="true"] {
+    animation-duration: duration(slow);
+    animation-timing-function: ease(out);
+    animation-fill-mode: both;
+    animation-delay: calc(var(--reveal-index, 0) * 80ms);
+  }
+
+  [data-reveal="rise"][data-inview="true"] {
+    animation-name: rise;
+  }
+
+  [data-reveal="settle"][data-inview="true"] {
+    animation-name: settle;
+    animation-duration: duration(draw);
+  }
+
+  [data-reveal="fade"][data-inview="true"] {
+    animation-name: fade;
+  }
+}
+
+// Without JS the observer never runs: never leave content hidden.
+html:not([data-js]) [data-reveal] {
+  opacity: 1;
+}

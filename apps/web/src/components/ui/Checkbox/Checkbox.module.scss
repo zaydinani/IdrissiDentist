@@ -1,0 +1,28 @@
+@use "abstracts" as *;
+
+.checkbox {
+  @include flex(row, flex-start, flex-start, space(3));
+  min-block-size: rem(44);
+  padding-block: space(2);
+  cursor: pointer;
+}
+
+.checkboxInput {
+  flex: none;
+  inline-size: rem(22);
+  block-size: rem(22);
+  margin-block-start: rem(1);
+  accent-color: color(accent);
+  cursor: pointer;
+
+  @include focus-ring(2);
+}
+
+.checkboxLabel {
+  @include text(small);
+  color: color(text);
+}
+
+.checkboxIsInvalid .checkboxLabel {
+  color: color(danger);
+}

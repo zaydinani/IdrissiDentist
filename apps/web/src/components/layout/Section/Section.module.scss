@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+.section {
+  position: relative;
+  color: color(text);
+}
+
+.sectionPage {
+  background-color: color(page);
+}
+
+.sectionSurface {
+  background-color: color(surface);
+}
+
+.sectionSoft {
+  background-color: color(surfaceSoft);
+}
+
+.sectionInk {
+  background-color: color(page);
+}
+
+.sectionSpacingSm {
+  padding-block: space(10);
+
+  @include mq(md) {
+    padding-block: space(14);
+  }
+}
+
+.sectionSpacingMd {
+  padding-block: space(16);
+
+  @include mq(md) {
+    padding-block: space(24);
+  }
+}
+
+.sectionSpacingLg {
+  padding-block: space(20);
+
+  @include mq(md) {
+    padding-block: space(30);
+  }
+}

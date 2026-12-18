@@ -1,0 +1,31 @@
+@use "abstracts" as *;
+
+.badge {
+  @include text(eyebrow);
+  @include flex(row, center, flex-start, space(1.5));
+  display: inline-flex;
+  padding-block: space(1.5);
+  padding-inline: space(3);
+  border-radius: radius(pill);
+  letter-spacing: 0.1em;
+}
+
+.badgeNeutral {
+  background-color: color(surface);
+  color: color(text);
+}
+
+.badgeAccent {
+  background-color: color(accent);
+  color: color(onAccent);
+}
+
+.badgeSage {
+  background-color: color(statusFreeBg);
+  color: color(statusFreeFg);
+}
+
+.badgeOnDark {
+  background-color: color(surfaceRaised);
+  color: color(text);
+}

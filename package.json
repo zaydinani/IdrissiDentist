@@ -1,0 +1,29 @@
+{
+  "name": "template-dental",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cabinet Dentaire Dr. Idrissi: three-language dental clinic template with online booking and a reception dashboard.",
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w apps/web",
+    "check": "npm run check -w apps/web",
+    "test": "npm run test -w apps/web",
+    "e2e": "npm run e2e -w apps/web",
+    "leaks": "npm run leaks -w apps/web",
+    "build:release": "npm run build:release -w apps/web",
+    "package": "npm run package -w apps/web",
+    "setup": "node scripts/setup.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

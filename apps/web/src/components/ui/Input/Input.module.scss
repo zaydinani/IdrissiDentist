@@ -1,0 +1,42 @@
+@use "abstracts" as *;
+
+.input {
+  @include text(body);
+  inline-size: 100%;
+  min-block-size: rem(48);
+  padding-block: space(3);
+  padding-inline: space(4);
+  border: rem(1.5) solid color(border);
+  border-radius: radius(sm);
+  background-color: color(surface);
+  color: color(text);
+
+  &::placeholder {
+    color: color(textMuted);
+  }
+
+  &:focus-visible {
+    outline: rem(2) solid color(focus);
+    outline-offset: rem(1);
+    border-color: color(focus);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  // Numbers and emails read left to right even on Arabic pages.
+  &[type="tel"],
+  &[type="email"] {
+    direction: ltr;
+
+    &:dir(rtl) {
+      text-align: end;
+    }
+  }
+}
+
+.inputIsInvalid {
+  border-color: color(danger);
+}

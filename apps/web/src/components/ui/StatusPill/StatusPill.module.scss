@@ -1,0 +1,32 @@
+@use "abstracts" as *;
+
+.statusPill {
+  @include text(caption);
+  @include flex(row, center, flex-start, space(1.5));
+  display: inline-flex;
+  padding-block: space(1);
+  padding-inline: space(2.5);
+  border-radius: radius(pill);
+  font-weight: 600;
+}
+
+.statusPillPending {
+  background-color: color(statusPendingBg);
+  color: color(statusPendingFg);
+}
+
+.statusPillConfirmed,
+.statusPillFree {
+  background-color: color(statusConfirmedBg);
+  color: color(statusConfirmedFg);
+}
+
+.statusPillCancelled {
+  background-color: color(statusCancelledBg);
+  color: color(statusCancelledFg);
+}
+
+.statusPillDone {
+  background-color: color(statusDoneBg);
+  color: color(statusDoneFg);
+}

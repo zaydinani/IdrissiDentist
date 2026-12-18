@@ -1,0 +1,120 @@
+@use "abstracts" as *;
+
+.smileLine {
+  display: block;
+  pointer-events: none;
+  color: color(accent);
+}
+
+.smileLineClip {
+  display: block;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.smileLineSvg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.smileLineStroke {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+}
+
+.smileLineArea {
+  fill: color(canvas);
+}
+
+// Under a headline word: the parent sets position: relative.
+.smileLineUnderline {
+  position: absolute;
+  inset-inline: -2%;
+  inset-block-end: -0.22em;
+  block-size: 0.24em;
+}
+
+.smileLineInline {
+  display: inline-block;
+  inline-size: 1.6em;
+  block-size: 0.5em;
+  vertical-align: middle;
+}
+
+.smileLineDivider {
+  inline-size: rem(140);
+  block-size: rem(18);
+  margin-inline: auto;
+}
+
+// Full-width section edge: canvas below the curve, clay stroke along it.
+.smileLineEdge {
+  inline-size: 100%;
+  block-size: fluid(36, 88);
+
+  .smileLineStroke {
+    stroke-width: 3;
+  }
+}
+
+.smileLineArt {
+  inline-size: 100%;
+  block-size: fluid(60, 180);
+  opacity: 0.12;
+
+  .smileLineStroke {
+    stroke-width: 10;
+  }
+}
+
+.smileLineIsMirrored .smileLineSvg {
+  transform: scaleY(-1);
+}
+
+// Right-to-left pages draw the line from the other side.
+.smileLine:dir(rtl) .smileLineSvg {
+  transform: scaleX(-1);
+}
+
+.smileLineIsMirrored:dir(rtl) .smileLineSvg {
+  transform: scale(-1, -1);
+}
+
+// Draw-in: the clip window slides open while the line stays put (transform only).
+@include motion-ok {
+  .smileLine[data-reveal="draw"] {
+    opacity: 1;
+
+    .smileLineClip {
+      transform: translateX(-100%);
+    }
+
+    .smileLineSvg {
+      transform: translateX(100%);
+    }
+
+    &:dir(rtl) .smileLineClip {
+      transform: translateX(100%);
+    }
+
+    &:dir(rtl) .smileLineSvg {
+      transform: translateX(-100%) scaleX(-1);
+    }
+  }
+
+  .smileLine[data-reveal="draw"][data-inview="true"] {
+    .smileLineClip,
+    .smileLineSvg {
+      transition: transform duration(draw) ease(inOut);
+      transform: none;
+    }
+
+    &:dir(rtl) .smileLineSvg {
+      transform: scaleX(-1);
+    }
+  }
+}

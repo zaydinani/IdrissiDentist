@@ -1,0 +1,235 @@
+// Single source of design values. Components never read this file directly:
+// they go through the helpers in _functions.scss, which return CSS custom properties.
+@use "sass:map";
+
+// ---------- Colour token names (values live in base/_theme.scss) ----------
+$color-names: (
+  canvas,
+  page,
+  surface,
+  surfaceSoft,
+  surfaceRaised,
+  text,
+  textMuted,
+  border,
+  accent,
+  accentHover,
+  accentSoft,
+  onAccent,
+  sageDeep,
+  focus,
+  overlay,
+  statusFreeBg,
+  statusFreeFg,
+  statusFullFg,
+  statusClosedFg,
+  statusPendingBg,
+  statusPendingFg,
+  statusConfirmedBg,
+  statusConfirmedFg,
+  statusCancelledBg,
+  statusCancelledFg,
+  statusDoneBg,
+  statusDoneFg,
+  danger,
+  dangerSoft,
+  success
+);
+
+// ---------- Palettes ----------
+// `canvas` is the theme page colour and is never overridden by a scheme, so an ink
+// section can still paint its edge in the colour of the page around it.
+// Light theme (default). Pairs checked by tests/unit/contrast.test.ts.
+$palette-light: (
+  canvas: #fbf6ef,
+  page: #fbf6ef,
+  surface: #ffffff,
+  surfaceSoft: #e9efe5,
+  surfaceRaised: #ffffff,
+  text: #2b2520,
+  textMuted: #6a5f55,
+  border: #e6dccf,
+  accent: #a64b2e,
+  accentHover: #86391f,
+  accentSoft: #f3e2d9,
+  onAccent: #ffffff,
+  sageDeep: #4e6450,
+  focus: #a64b2e,
+  overlay: rgb(36 31 27 / 0.55),
+  statusFreeBg: #e9efe5,
+  statusFreeFg: #3f5541,
+  statusFullFg: #6a5f55,
+  statusClosedFg: #6a5f55,
+  statusPendingBg: #fbecd0,
+  statusPendingFg: #6e4a06,
+  statusConfirmedBg: #e2ecdf,
+  statusConfirmedFg: #34503a,
+  statusCancelledBg: #f6dfdb,
+  statusCancelledFg: #8a2d22,
+  statusDoneBg: #ece6de,
+  statusDoneFg: #4f463e,
+  danger: #a3321f,
+  dangerSoft: #f8e3de,
+  success: #3f5541,
+);
+
+// Dark theme.
+$palette-dark: (
+  canvas: #1c1916,
+  page: #1c1916,
+  surface: #26221e,
+  surfaceSoft: #232a22,
+  surfaceRaised: #2f2924,
+  text: #f4eee6,
+  textMuted: #b5aa9e,
+  border: #3a332d,
+  accent: #e39276,
+  accentHover: #eeac94,
+  accentSoft: #3a2a23,
+  onAccent: #1c1916,
+  sageDeep: #a9bfa7,
+  focus: #e39276,
+  overlay: rgb(0 0 0 / 0.6),
+  statusFreeBg: #2c3a2c,
+  statusFreeFg: #c3d6c1,
+  statusFullFg: #b5aa9e,
+  statusClosedFg: #b5aa9e,
+  statusPendingBg: #3d3121,
+  statusPendingFg: #f0cf94,
+  statusConfirmedBg: #2c3a2c,
+  statusConfirmedFg: #c3d6c1,
+  statusCancelledBg: #42251f,
+  statusCancelledFg: #f2b2a4,
+  statusDoneBg: #322c26,
+  statusDoneFg: #d8cec3,
+  danger: #f0a090,
+  dangerSoft: #42251f,
+  success: #a9bfa7,
+);
+
+// "Ink" scheme: the dark editorial bands (hero, first visit, footer). Same values in
+// both themes so the bands look the same; in dark theme they sit slightly lighter than the page.
+$palette-ink: (
+  page: #241f1b,
+  surface: #2f2924,
+  surfaceSoft: #2f2924,
+  surfaceRaised: #3a332d,
+  text: #f4eee6,
+  textMuted: #cfc4b8,
+  border: #3f3730,
+  accent: #e39276,
+  accentHover: #eeac94,
+  accentSoft: #3a2a23,
+  onAccent: #1c1916,
+  sageDeep: #a9bfa7,
+  focus: #e39276,
+);
+
+// Fixed tones for tiles that keep their colour in any theme (e.g. the clay bento tile).
+$palette-clay: (
+  page: #a64b2e,
+  surface: #934027,
+  surfaceSoft: #934027,
+  text: #ffffff,
+  textMuted: #fff1ea,
+  border: #b8654a,
+  accent: #ffffff,
+  accentHover: #fbeae3,
+  onAccent: #86391f,
+  focus: #ffffff,
+);
+
+$palette-sage: (
+  page: #e9efe5,
+  surface: #dde6d8,
+  surfaceSoft: #dde6d8,
+  text: #2b2520,
+  textMuted: #4f5a4d,
+  border: #cdd9c7,
+  accent: #a64b2e,
+  accentHover: #86391f,
+  onAccent: #ffffff,
+  focus: #a64b2e,
+);
+
+$palette-sand: (
+  page: #efe4d6,
+  surface: #e6d8c6,
+  surfaceSoft: #e6d8c6,
+  text: #2b2520,
+  textMuted: #5e534a,
+  border: #ddcdb9,
+  accent: #a64b2e,
+  accentHover: #86391f,
+  onAccent: #ffffff,
+  focus: #a64b2e,
+);
+
+// ---------- Scales ----------
+$space-unit: 4; // px; space(n) = n × 4px
+
+$radii: (
+  xs: 8,
+  sm: 12,
+  md: 20,
+  lg: 30,
+  pill: 999,
+);
+
+$shadows: (
+  soft: (
+    0 1px 2px rgb(43 37 32 / 0.04),
+    0 8px 24px rgb(43 37 32 / 0.06),
+  ),
+  lift: (
+    0 2px 4px rgb(43 37 32 / 0.05),
+    0 18px 40px rgb(43 37 32 / 0.1),
+  ),
+  raised: (
+    0 4px 8px rgb(43 37 32 / 0.06),
+    0 28px 60px rgb(43 37 32 / 0.14),
+  ),
+  none: none,
+);
+
+$z-layers: (
+  base: 0,
+  raised: 10,
+  sticky: 100,
+  overlay: 200,
+  modal: 300,
+  toast: 400,
+  cursor: 500,
+);
+
+$durations: (
+  instant: 80ms,
+  fast: 160ms,
+  base: 320ms,
+  slow: 640ms,
+  draw: 900ms,
+  loader: 1500ms,
+  pulse: 1600ms,
+);
+
+$easings: (
+  soft: cubic-bezier(0.22, 0.61, 0.36, 1),
+  out: cubic-bezier(0.16, 1, 0.3, 1),
+  inOut: cubic-bezier(0.65, 0, 0.35, 1),
+  linear: linear,
+);
+
+$fonts: (
+  display: var(--font-display),
+  text: var(--font-text),
+);
+
+$breakpoints: (
+  sm: 640,
+  md: 768,
+  lg: 1024,
+  xl: 1280,
+);
+
+$container-max: 1280;
+$container-narrow: 760;

@@ -1,0 +1,52 @@
+{
+  "name": "@template-dental/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "check:scss": "node scripts/check-scss.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "leaks": "node scripts/check-leaks.mjs",
+    "check": "npm run typecheck && npm run lint && npm run check:scss && npm run check:i18n && npm run test && prettier --check ../.. --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
+    "images": "node scripts/optimize-images.mjs",
+    "credits": "node scripts/credits.mjs",
+    "build:release": "node scripts/build-release.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "lucide-react": "1.94.0",
+    "next": "16.5.3",
+    "next-intl": "4.17.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "jsdom": "31.3.0",
+    "sass": "2.1.0",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

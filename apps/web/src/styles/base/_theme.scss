@@ -1,0 +1,80 @@
+// Emits every token as a CSS custom property, per theme and per scheme.
+// data-theme sits on <html>; data-scheme sits on any section or tile.
+@use "sass:map";
+@use "../abstracts/tokens" as t;
+
+@mixin emit-palette($palette) {
+  @each $name, $value in $palette {
+    --color-#{$name}: #{$value};
+  }
+}
+
+@mixin emit-shadows($strength: 1) {
+  @each $name, $value in t.$shadows {
+    --shadow-#{$name}: #{$value};
+  }
+}
+
+:root,
+[data-theme="light"] {
+  @include emit-palette(t.$palette-light);
+  @include emit-shadows;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  @include emit-palette(t.$palette-dark);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 40px rgb(0 0 0 / 0.4);
+  --shadow-raised: 0 4px 8px rgb(0 0 0 / 0.35), 0 28px 60px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+[data-scheme="ink"] {
+  @include emit-palette(t.$palette-ink);
+  color-scheme: dark;
+}
+
+[data-scheme="clay"] {
+  @include emit-palette(t.$palette-clay);
+}
+
+// Sage and sand tiles stay light in the light theme and take dark equivalents in the dark theme.
+[data-scheme="sage"] {
+  @include emit-palette(t.$palette-sage);
+}
+
+[data-scheme="sand"] {
+  @include emit-palette(t.$palette-sand);
+}
+
+[data-theme="dark"] [data-scheme="sage"] {
+  --color-page: #232a22;
+  --color-surface: #2c3a2c;
+  --color-surfaceSoft: #2c3a2c;
+  --color-text: #f4eee6;
+  --color-textMuted: #c3d6c1;
+  --color-border: #3a4a3a;
+  --color-accent: #e39276;
+  --color-accentHover: #eeac94;
+  --color-onAccent: #1c1916;
+  --color-focus: #e39276;
+}
+
+[data-theme="dark"] [data-scheme="sand"] {
+  --color-page: #2f2924;
+  --color-surface: #3a332d;
+  --color-surfaceSoft: #3a332d;
+  --color-text: #f4eee6;
+  --color-textMuted: #cfc4b8;
+  --color-border: #4a4139;
+  --color-accent: #e39276;
+  --color-accentHover: #eeac94;
+  --color-onAccent: #1c1916;
+  --color-focus: #e39276;
+}
+
+// The ink scheme must win over sage/sand nested inside it.
+[data-theme="dark"] [data-scheme="ink"] {
+  @include emit-palette(t.$palette-ink);
+}

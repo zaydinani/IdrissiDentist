@@ -1,0 +1,81 @@
+@use "abstracts" as *;
+
+.beforeAfter {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: radius(md);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+  isolation: isolate;
+}
+
+.beforeAfterLayer {
+  position: absolute;
+  inset: 0;
+}
+
+// "Before" is clipped from the end edge; clip-path follows the writing direction via the inset sides.
+.beforeAfterBefore {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+
+  &:dir(rtl) {
+    clip-path: inset(0 0 0 calc(100% - var(--split)));
+  }
+}
+
+.beforeAfterDivider {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--split);
+  inline-size: rem(2);
+  background-color: color(surface);
+  transform: translateX(-50%);
+
+  &:dir(rtl) {
+    transform: translateX(50%);
+  }
+}
+
+.beforeAfterHandle {
+  @include flex(row, center, center);
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--split);
+  inline-size: rem(48);
+  block-size: rem(48);
+  border-radius: 50%;
+  background-color: color(text);
+  color: color(page);
+  box-shadow: shadow(lift);
+  transform: translate(-50%, -50%);
+
+  &:dir(rtl) {
+    transform: translate(50%, -50%);
+  }
+
+  @include focus-ring(4);
+}
+
+.beforeAfterHandleLabel {
+  @include visually-hidden;
+}
+
+.beforeAfterTag {
+  @include text(eyebrow);
+  position: absolute;
+  inset-block-start: space(3);
+  padding: space(1.5) space(3);
+  border-radius: radius(pill);
+  background-color: color(surface);
+  color: color(text);
+}
+
+.beforeAfterTagStart {
+  inset-inline-start: space(3);
+}
+
+.beforeAfterTagEnd {
+  inset-inline-end: space(3);
+}

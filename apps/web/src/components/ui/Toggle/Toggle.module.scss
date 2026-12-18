@@ -1,0 +1,58 @@
+@use "abstracts" as *;
+
+.toggle {
+  @include flex(row, center, space-between, space(4));
+  position: relative;
+  min-block-size: rem(44);
+  cursor: pointer;
+}
+
+.toggleLabel {
+  @include text(small);
+  font-weight: 600;
+}
+
+.toggleInput {
+  @include visually-hidden;
+}
+
+.toggleTrack {
+  position: relative;
+  flex: none;
+  inline-size: rem(48);
+  block-size: rem(28);
+  border-radius: radius(pill);
+  background-color: color(border);
+}
+
+.toggleThumb {
+  position: absolute;
+  inset-block-start: rem(3);
+  inset-inline-start: rem(3);
+  inline-size: rem(22);
+  block-size: rem(22);
+  border-radius: 50%;
+  background-color: color(surface);
+  box-shadow: shadow(soft);
+
+  @include motion-ok {
+    transition: transform duration(fast) ease(soft);
+  }
+}
+
+.toggleInput:checked + .toggleTrack {
+  background-color: color(accent);
+
+  .toggleThumb {
+    transform: translateX(rem(20));
+  }
+}
+
+.toggleInput:checked + .toggleTrack:dir(rtl) .toggleThumb {
+  transform: translateX(rem(-20));
+}
+
+.toggleInput:focus-visible + .toggleTrack {
+  outline: rem(2) solid color(focus);
+  outline-offset: rem(2);
+}

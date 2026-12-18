@@ -1,0 +1,96 @@
+@use "abstracts" as *;
+
+.button {
+  @include text(button);
+  @include flex(row, center, center, space(2));
+  @include touch-target;
+  position: relative;
+  padding-block: space(3);
+  padding-inline: space(5);
+  border: rem(1.5) solid transparent;
+  border-radius: radius(pill);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  @include motion-ok {
+    transition: transform duration(fast) ease(soft);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @include focus-ring;
+}
+
+.buttonMd {
+  min-block-size: rem(44);
+}
+
+.buttonLg {
+  min-block-size: rem(52);
+  padding-inline: space(7);
+}
+
+.buttonBlock {
+  inline-size: 100%;
+}
+
+.buttonPrimary {
+  background-color: color(accent);
+  color: color(onAccent);
+
+  @include on-hover {
+    background-color: color(accentHover);
+  }
+}
+
+.buttonSecondary {
+  border-color: currentcolor;
+  color: color(text);
+
+  @include on-hover {
+    background-color: color(text);
+    color: color(page);
+  }
+}
+
+.buttonGhost {
+  background-color: color(surface);
+  color: color(text);
+  box-shadow: shadow(soft);
+
+  @include on-hover {
+    color: color(accent);
+  }
+}
+
+.buttonQuiet {
+  padding-inline: space(2);
+  color: color(accent);
+  text-decoration: underline;
+  text-underline-offset: rem(4);
+
+  @include on-hover {
+    color: color(accentHover);
+  }
+}
+
+.buttonIcon {
+  @include flex(row, center, center);
+}
+
+.buttonIsLoading {
+  cursor: progress;
+
+  .buttonLabel {
+    opacity: 0.6;
+  }
+}

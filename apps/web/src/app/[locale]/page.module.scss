@@ -1,0 +1,20 @@
+@use "abstracts" as *;
+
+.homeHolding {
+  @include flex(column, flex-start, flex-start, space(6));
+  max-inline-size: rem(760);
+}
+
+.homeIntro {
+  @include text(lead);
+  color: color(textMuted);
+}
+
+.homeActions {
+  @include flex(row, center, flex-start, space(3), wrap);
+}
+
+.homeNote {
+  @include text(small);
+  color: color(textMuted);
+}
