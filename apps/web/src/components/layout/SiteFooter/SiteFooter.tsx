@@ -2,8 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
 import { getRepository } from "@/lib/data";
 import { groupWeeklyHours } from "@/lib/data/opening";
+import { formatDayRange } from "@/lib/utils/people";
 import { Link } from "@/lib/i18n/navigation";
-import { intlLocale } from "@/lib/i18n/routing";
 import { formatPhone, telHref, whatsappHref } from "@/lib/utils/phone";
 import { SmileLine } from "@/components/ui/SmileLine/SmileLine";
 import { Container } from "../Container/Container";
@@ -14,17 +14,6 @@ import styles from "./SiteFooter.module.scss";
 
 export interface SiteFooterProps {
   locale: Locale;
-}
-
-/** "Mon–Fri" / "Sat" in the page language. */
-function dayRange(days: number[], locale: Locale) {
-  const fmt = new Intl.DateTimeFormat(intlLocale[locale], { weekday: "short", timeZone: "UTC" });
-  // 2023-01-01 was a Sunday, so day n of that week is weekday n.
-  const name = (d: number) => fmt.format(new Date(Date.UTC(2023, 0, 1 + d, 12)));
-  const first = days[0];
-  const last = days.at(-1);
-  if (first === undefined || last === undefined) return "";
-  return first === last ? name(first) : `${name(first)}–${name(last)}`;
 }
 
 export async function SiteFooter({ locale }: SiteFooterProps) {
@@ -58,7 +47,7 @@ export async function SiteFooter({ locale }: SiteFooterProps) {
           <dl className={styles.siteFooterHours} aria-label={t("hours")}>
             {hours.map((group) => (
               <div key={group.days.join()} className={styles.siteFooterHoursRow}>
-                <dt>{dayRange(group.days, locale)}</dt>
+                <dt>{formatDayRange(group.days, locale)}</dt>
                 <dd className={styles.siteFooterHoursTime} dir="ltr">
                   {group.ranges.length
                     ? group.ranges.map((r) => `${r.start}–${r.end}`).join(", ")

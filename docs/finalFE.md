@@ -93,17 +93,17 @@ Status column: `todo` · `doing` · `done`
 
 | Item                                                                  | Pri  | Size | Status |
 | --------------------------------------------------------------------- | ---- | ---- | ------ |
-| Home: hero (calm., arch, round badge, smile edge)                     | MUST | L    | todo   |
-| Home: about statement + 4 stats                                       | MUST | M    | todo   |
-| Home: "What we do." bento (6 tiles)                                   | MUST | M    | todo   |
-| Home: first-visit band with time bar                                  | MUST | M    | todo   |
-| Home: before & after (2 sliders, switchable)                          | MUST | S    | todo   |
-| Home: team switcher                                                   | MUST | M    | todo   |
-| Home: testimonials (switchable)                                       | MUST | S    | todo   |
-| Home: clear plans (insurance card + durations table)                  | MUST | S    | todo   |
-| Home: visit card + booking peek (reasons, live times, toothache swap) | MUST | M    | todo   |
-| Home: FAQ preview                                                     | MUST | S    | todo   |
-| Screenshots 360/768/1440 × light/dark × LTR/RTL for home              | MUST | S    | todo   |
+| Home: hero (calm., arch, round badge, smile edge)                     | MUST | L    | done   |
+| Home: about statement + 4 stats                                       | MUST | M    | done   |
+| Home: "What we do." bento (6 tiles)                                   | MUST | M    | done   |
+| Home: first-visit band with time bar                                  | MUST | M    | done   |
+| Home: before & after (2 sliders, switchable)                          | MUST | S    | done   |
+| Home: team switcher                                                   | MUST | M    | done   |
+| Home: testimonials (switchable)                                       | MUST | S    | done   |
+| Home: clear plans (insurance card + durations table)                  | MUST | S    | done   |
+| Home: visit card + booking peek (reasons, live times, toothache swap) | MUST | M    | done   |
+| Home: FAQ preview                                                     | MUST | S    | done   |
+| Screenshots 360/768/1440 × light/dark × LTR/RTL for home              | MUST | S    | done   |
 | `/care`                                                               | MUST | M    | todo   |
 | `/care/[slug]` template (5 pages)                                     | MUST | L    | todo   |
 | `/care/emergencies` call-first                                        | MUST | M    | todo   |
@@ -177,5 +177,5 @@ Status column: `todo` · `doing` · `done`
 | axe: 0 serious on every route                  | MUST | S    | todo   |
 | Lighthouse mobile: Perf/A11y/BP ≥95, SEO 100   | MUST | M    | todo   |
 | LCP <2s, CLS <0.05, INP <200ms                 | MUST | M    | todo   |
-| Home JS <150KB gzip                            | MUST | S    | todo   |
+| Home JS <150KB gzip                            | MUST | S    | done   |
 | Visual check 360/768/1440, light/dark, LTR/RTL | MUST | M    | todo   |

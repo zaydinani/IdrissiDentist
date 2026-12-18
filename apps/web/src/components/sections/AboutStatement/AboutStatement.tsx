@@ -1,0 +1,59 @@
+import type { HomeContent } from "@/lib/data/content-schema";
+import { SMILE_PATH, SMILE_VIEWBOX } from "@/lib/brand/smile";
+import { Container } from "@/components/layout/Container/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow/Eyebrow";
+import { Stat } from "@/components/ui/Stat/Stat";
+import styles from "./AboutStatement.module.scss";
+
+export interface AboutStatementProps {
+  content: HomeContent["about"];
+  /** Real numbers: opening year, bookable dentists, languages spoken. */
+  numbers: { since: number; dentists: number; languages: number; firstVisitMinutes: number };
+}
+
+/** One large sentence with two small inline shapes (an arch, the smile), then four facts. */
+export function AboutStatement({ content, numbers }: AboutStatementProps) {
+  return (
+    <section className={styles.aboutStatement} aria-labelledby="about-title">
+      <Container className={styles.aboutStatementInner}>
+        <div className={styles.aboutStatementLead}>
+          <Eyebrow tone="muted" as="p">
+            <span id="about-title">{content.eyebrow}</span>
+          </Eyebrow>
+          <p className={styles.aboutStatementText} data-reveal="rise">
+            {content.lead}
+            <span className={styles.aboutStatementArch} aria-hidden="true">
+              <svg className={styles.aboutStatementShape} viewBox="0 0 60 36" focusable="false">
+                <path d="M8 36V20a22 22 0 0 1 44 0v16" />
+              </svg>
+            </span>
+            {content.middle}
+            <em className={styles.aboutStatementAccent}>{content.accent}</em>
+            {content.afterAccent}
+            <span className={styles.aboutStatementSmile} aria-hidden="true">
+              <svg
+                className={styles.aboutStatementShape}
+                viewBox={`0 0 ${SMILE_VIEWBOX.width} ${SMILE_VIEWBOX.height}`}
+                focusable="false"
+              >
+                <path d={SMILE_PATH} />
+              </svg>
+            </span>
+            {content.end}
+          </p>
+        </div>
+        <div className={styles.aboutStatementStats}>
+          <Stat value={String(numbers.since)} caption={content.stats.since} />
+          <Stat value={String(numbers.dentists)} caption={content.stats.dentists} />
+          <Stat value={String(numbers.languages)} caption={content.stats.languages} />
+          <Stat
+            className={styles.aboutStatementStatAccent}
+            value={String(numbers.firstVisitMinutes)}
+            unit={content.stats.minutesUnit}
+            caption={content.stats.firstVisit}
+          />
+        </div>
+      </Container>
+    </section>
+  );
+}

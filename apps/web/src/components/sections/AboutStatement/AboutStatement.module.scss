@@ -1,0 +1,100 @@
+@use "abstracts" as *;
+
+.aboutStatement {
+  padding-block: space(20) space(16);
+
+  @include mq(lg) {
+    padding-block: space(30) space(26);
+  }
+}
+
+.aboutStatementInner {
+  @include flex(column, stretch, flex-start, space(14));
+
+  @include mq(lg) {
+    gap: space(22);
+  }
+}
+
+.aboutStatementLead {
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.aboutStatementText {
+  margin: 0;
+  max-inline-size: rem(1120);
+  font-family: font(display);
+  font-size: fluid(34, 72);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+
+.aboutStatementAccent {
+  color: color(accent);
+}
+
+.aboutStatementArch,
+.aboutStatementSmile {
+  position: relative;
+  inset-block-start: -0.06em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: 0.08em;
+  vertical-align: middle;
+}
+
+.aboutStatementArch {
+  align-items: flex-end;
+  inline-size: 1.5em;
+  block-size: 0.92em;
+  border-radius: radius(pill) radius(pill) radius(sm) radius(sm);
+  background-color: color(blush);
+  color: color(accent);
+  --shape-size: 70%;
+  --shape-stroke: 3;
+}
+
+.aboutStatementSmile {
+  inline-size: 1.6em;
+  block-size: 0.8em;
+  border-radius: radius(pill);
+  background-color: color(text);
+  color: color(blush);
+  --shape-size: 62%;
+  --shape-stroke: 3.4;
+}
+
+.aboutStatementShape {
+  inline-size: var(--shape-size);
+  block-size: var(--shape-size);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--shape-stroke);
+  stroke-linecap: round;
+}
+
+.aboutStatementStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(8) 0;
+  border-block-start: rem(1) solid color(text);
+
+  > * {
+    padding-block-start: space(7);
+    padding-inline: space(4);
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    > * + * {
+      border-inline-start: rem(1) solid color(border);
+    }
+  }
+}
+
+.aboutStatementStatAccent {
+  color: color(accent);
+}

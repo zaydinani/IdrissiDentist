@@ -1,0 +1,103 @@
+@use "abstracts" as *;
+
+.homeHero {
+  position: relative;
+  overflow: hidden;
+  background-color: color(page);
+  color: color(text);
+}
+
+.homeHeroInner {
+  position: relative;
+}
+
+.homeHeroWatermark {
+  margin: 0;
+  padding-block: space(4) space(6);
+  @include text(display-hero);
+  color: color(blush);
+  text-align: center;
+  user-select: none;
+}
+
+.homeHeroRow {
+  display: grid;
+  gap: space(8);
+  padding-block-end: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: 1fr minmax(0, rem(360)) 1fr;
+    align-items: end;
+    gap: space(8);
+    padding-block-end: space(14);
+  }
+}
+
+.homeHeroText,
+.homeHeroSide {
+  @include flex(column, flex-start, flex-start, space(5));
+  position: relative;
+  z-index: z(raised);
+  max-inline-size: rem(380);
+}
+
+.homeHeroIntro {
+  margin: 0;
+  color: color(textMuted);
+  @include text(body);
+}
+
+.homeHeroPhoto {
+  position: relative;
+  inline-size: min(100%, rem(360));
+  margin-inline: auto;
+
+  @include mq(lg) {
+    margin-block-start: fluid(-150, -70);
+  }
+}
+
+.homeHeroBadge {
+  position: absolute;
+  inset-block-start: 46%;
+  inset-inline-end: 0;
+  background: none;
+
+  @include mq(lg) {
+    inset-inline-end: space(-9);
+  }
+}
+
+.homeHeroSide {
+  @include mq(lg) {
+    align-items: flex-end;
+    justify-self: end;
+    text-align: end;
+  }
+}
+
+.homeHeroSideTitle {
+  margin: 0;
+  font-family: font(display);
+  font-size: rem(30);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.homeHeroTrust {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}
+
+.homeHeroActions {
+  @include flex(row, center, flex-start, space(3), wrap);
+
+  @include mq(lg) {
+    justify-content: flex-end;
+  }
+}
+
+.homeHeroEdge {
+  position: relative;
+}

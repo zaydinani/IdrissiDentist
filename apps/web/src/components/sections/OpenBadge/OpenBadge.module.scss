@@ -1,0 +1,19 @@
+@use "abstracts" as *;
+
+.openBadge {
+  @include flex(row, center, flex-start, space(2));
+  min-block-size: 1lh;
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.openBadgeDot {
+  inline-size: rem(8);
+  block-size: rem(8);
+  border-radius: 50%;
+  background-color: currentcolor;
+}
+
+.openBadgeIsOpen {
+  color: color(sageDeep);
+}

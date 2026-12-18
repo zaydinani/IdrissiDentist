@@ -1,0 +1,170 @@
+@use "abstracts" as *;
+
+.bookingPeek {
+  @include flex(column, stretch, flex-start, space(6));
+  padding: space(7);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+
+  @include mq(lg) {
+    padding: space(10);
+  }
+}
+
+.bookingPeekTop {
+  @include flex(row, center, space-between, space(3));
+}
+
+.bookingPeekEyebrow,
+.bookingPeekLabel,
+.bookingPeekLive {
+  @include text(eyebrow);
+}
+
+.bookingPeekLive {
+  @include flex(row, center, flex-start, space(2));
+  color: color(sageDeep);
+}
+
+.bookingPeekDot {
+  inline-size: rem(8);
+  block-size: rem(8);
+  border-radius: 50%;
+  background-color: currentcolor;
+}
+
+.bookingPeekReasons {
+  @include flex(column, stretch, flex-start, space(3));
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bookingPeekLabel {
+  margin: 0 0 space(3);
+  padding: 0;
+  color: color(textMuted);
+}
+
+.bookingPeekChips {
+  @include flex(row, center, flex-start, space(2), wrap);
+}
+
+.bookingPeekResult {
+  min-block-size: rem(220);
+}
+
+.bookingPeekSlots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: space(2.5);
+  margin: 0 0 space(5);
+  padding: 0;
+  list-style: none;
+}
+
+.bookingPeekSlot,
+.bookingPeekSlotIsPicked {
+  @include flex(column, flex-start, flex-start, space(0.5));
+  inline-size: 100%;
+  min-block-size: rem(44);
+  padding: space(3.5);
+  border: 0;
+  border-radius: radius(sm);
+  background-color: color(surface);
+  color: color(text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  @include focus-ring(2);
+}
+
+.bookingPeekSlotIsPicked {
+  box-shadow: inset 0 0 0 rem(2) color(text);
+}
+
+.bookingPeekWeekday {
+  @include text(caption);
+  font-weight: 700;
+  color: color(textMuted);
+  text-transform: uppercase;
+}
+
+.bookingPeekDay {
+  font-family: font(display);
+  font-size: rem(30);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.bookingPeekTime {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bookingPeekDetail {
+  @include text(caption);
+  color: color(textMuted);
+}
+
+.bookingPeekNone {
+  margin: 0 0 space(5);
+}
+
+.bookingPeekCta {
+  @include flex(row, center, space-between, space(4));
+  min-block-size: rem(56);
+  padding-block: space(2);
+  padding-inline: space(6) space(2);
+  border-radius: radius(pill);
+  background-color: color(text);
+  color: color(page);
+  font-weight: 700;
+  text-decoration: none;
+
+  @include focus-ring(3);
+}
+
+.bookingPeekCtaArrow {
+  @include flex(row, center, center);
+  inline-size: rem(40);
+  block-size: rem(40);
+  border-radius: 50%;
+  background-color: color(accent);
+  color: color(onAccent);
+}
+
+.bookingPeekUrgent {
+  @include flex(column, flex-start, flex-start, space(3));
+  padding: space(6);
+  border-radius: radius(md);
+  background-color: color(page);
+  color: color(text);
+}
+
+.bookingPeekUrgentTitle {
+  margin: 0;
+  @include text(h3);
+}
+
+.bookingPeekUrgentText {
+  margin: 0;
+}
+
+.bookingPeekActions {
+  @include flex(row, center, flex-start, space(3), wrap);
+}
+
+.bookingPeekNote {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}
+
+.bookingPeekLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

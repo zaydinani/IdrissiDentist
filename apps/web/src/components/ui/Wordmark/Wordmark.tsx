@@ -38,7 +38,12 @@ export function Wordmark({ size = "md", compact = false, className }: WordmarkPr
         </span>
         {parts[2]}
       </span>
-      {compact ? null : <span className={styles.wordmarkTagline}>{brand.tagline}</span>}
+      {compact ? null : (
+        <>
+          {" "}
+          <span className={styles.wordmarkTagline}>{brand.tagline}</span>
+        </>
+      )}
     </span>
   );
 }

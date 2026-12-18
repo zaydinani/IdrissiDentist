@@ -53,6 +53,8 @@ test.describe("shell", () => {
 
   for (const { locale } of LOCALES) {
     test(`/${locale} has no serious accessibility issues`, async ({ page }) => {
+      // Measure the final colours, not a fade-in halfway through.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(`/${locale}`);
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -60,7 +62,9 @@ test.describe("shell", () => {
       const serious = results.violations.filter(
         (v) => v.impact === "serious" || v.impact === "critical",
       );
-      expect(serious.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+      expect(
+        serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`),
+      ).toEqual([]);
     });
   }
 });

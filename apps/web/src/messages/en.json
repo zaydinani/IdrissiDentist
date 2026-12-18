@@ -164,8 +164,7 @@
     "retry": "Try again"
   },
   "home": {
-    "placeholderNote": "The home page is built in step 5. Open the component kit to review the shared pieces.",
-    "kitLink": "Open the component kit"
+    "timesLeft": "{count, plural, one {# time left} other {# times left}}"
   },
   "emergency": {
     "label": "Emergencies",
@@ -174,7 +173,9 @@
     "openUntil": "open today until {time}",
     "opensToday": "closed now, opens today at {time}",
     "opensTomorrow": "closed now, opens tomorrow at {time}",
-    "opensOn": "closed now, opens {day} at {time}"
+    "opensOn": "closed now, opens {day} at {time}",
+    "openNow": "Open now",
+    "closedNow": "Closed now"
   },
   "header": {
     "home": "{name}, home",
@@ -199,7 +200,8 @@
     "privacy": "Privacy & cookies",
     "cookieSettings": "Cookie settings",
     "languages": "Languages",
-    "map": "Open in a map"
+    "map": "Open in a map",
+    "emergencyByPhone": "emergencies by phone"
   },
   "cookies": {
     "title": "Cookies",

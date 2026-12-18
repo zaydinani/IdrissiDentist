@@ -1,10 +1,27 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/brand.config";
+import { brand, type Locale } from "@/brand.config";
 import { getContent } from "@/lib/data/content";
-import { Section } from "@/components/layout/Section/Section";
+import { getRepository } from "@/lib/data";
+import { groupWeeklyHours } from "@/lib/data/opening";
+import type { ServiceId } from "@/lib/data/schemas";
+import { intlLocale } from "@/lib/i18n/routing";
+import { addDays, formatClinicDate, toClinicDate } from "@/lib/utils/dates";
+import { formatDayRange, formatWorkDays, shortName } from "@/lib/utils/people";
+import { formatPhone, telHref, whatsappHref } from "@/lib/utils/phone";
+import { Container } from "@/components/layout/Container/Container";
+import { AboutStatement } from "@/components/sections/AboutStatement/AboutStatement";
+import { BeforeAfterPair } from "@/components/sections/BeforeAfterPair/BeforeAfterPair";
+import { BookingPeek, type PeekSlot } from "@/components/sections/BookingPeek/BookingPeek";
+import { CareBento } from "@/components/sections/CareBento/CareBento";
+import { ClearPlans } from "@/components/sections/ClearPlans/ClearPlans";
+import { FaqPreview } from "@/components/sections/FaqPreview/FaqPreview";
+import { FirstVisitBand } from "@/components/sections/FirstVisitBand/FirstVisitBand";
+import { HomeHero } from "@/components/sections/HomeHero/HomeHero";
+import { TeamSwitcher } from "@/components/sections/TeamSwitcher/TeamSwitcher";
+import { Testimonials } from "@/components/sections/Testimonials/Testimonials";
+import { VisitCard } from "@/components/sections/VisitCard/VisitCard";
 import { Button } from "@/components/ui/Button/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow/Eyebrow";
 import { Heading } from "@/components/ui/Heading/Heading";
 import styles from "./page.module.scss";
 
@@ -14,28 +31,167 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return { title: { absolute: home.title }, description: home.description };
 }
 
-/** Holding page until step 5 builds the real home. */
+/** Free days change through the day: rebuild the page at most every 15 minutes. */
+export const revalidate = 900;
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = (await params) as { locale: Locale };
   setRequestLocale(locale);
   const { home } = getContent(locale);
-  const t = await getTranslations({ locale, namespace: "home" });
-  const tCommon = await getTranslations({ locale, namespace: "common" });
+  const repo = getRepository();
+  const today = toClinicDate(new Date());
+
+  const [tCommon, tHome, tFooter, hours, closures, team, services, testimonials, cases] =
+    await Promise.all([
+      getTranslations({ locale, namespace: "common" }),
+      getTranslations({ locale, namespace: "home" }),
+      getTranslations({ locale, namespace: "footer" }),
+      repo.getOpeningHours(),
+      repo.getClosures({ from: today, to: addDays(today, 366) }, locale),
+      repo.getTeam(locale),
+      repo.getServices(locale),
+      brand.features.showTestimonials ? repo.getTestimonials(locale) : Promise.resolve([]),
+      brand.features.showBeforeAfter ? repo.getBeforeAfter(locale) : Promise.resolve([]),
+    ]);
+  const closedDates = closures.map((c) => c.date);
+  const nameOf = (id: string | undefined) => shortName(team.find((p) => p.id === id)?.name ?? "");
+  const lang = intlLocale[locale];
+
+  // Hero badge: the real next free day for a check-up.
+  const [heroDay] = await repo.getNextFreeDays({ count: 1 });
+  const nextFree = heroDay
+    ? {
+        day: formatClinicDate(heroDay.date, lang, { weekday: "short", day: "numeric" }),
+        detail: tHome("timesLeft", { count: heroDay.freeSlots }),
+      }
+    : null;
+
+  // Booking peek: the next three free days per reason, first time of each.
+  const peekIds = home.booking.reasons.map((r) => r.id).filter((id) => id !== "emergencies");
+  const peekEntries = await Promise.all(
+    peekIds.map(async (serviceId): Promise<[ServiceId, PeekSlot[]]> => {
+      const days = await repo.getNextFreeDays({ count: 3, serviceId });
+      const minutes = services.find((s) => s.id === serviceId)?.durationMinutes ?? 30;
+      return [
+        serviceId,
+        days.map((d) => {
+          const weekday = formatClinicDate(d.date, lang, { weekday: "short" });
+          const day = formatClinicDate(d.date, lang, { day: "numeric" });
+          const query = new URLSearchParams({
+            service: serviceId,
+            date: d.date,
+            time: d.firstSlot.time,
+          });
+          return {
+            key: d.date,
+            weekday,
+            day,
+            time: d.firstSlot.time,
+            detail: `${nameOf(d.firstSlot.practitionerIds[0])} · ${minutes} min`,
+            href: `/book?${query.toString()}`,
+            summary: `${formatClinicDate(d.date, lang, { weekday: "short", day: "numeric" })}, ${d.firstSlot.time}`,
+          };
+        }),
+      ];
+    }),
+  );
+
+  const spoken = (codes: string[]) => codes.map((c) => home.team.spoken[c] ?? c).join(", ");
+  const people = team.map((p) => ({
+    id: p.id,
+    name: p.name,
+    role: p.role,
+    bio: p.bio,
+    languages: spoken(p.languages),
+    days: formatWorkDays(p.workDays, locale),
+    photo: p.photo,
+    ...(p.bookable
+      ? {
+          book: {
+            label: `${home.team.bookWith} ${shortName(p.name)}`,
+            href: `/book?practitioner=${p.id}`,
+          },
+        }
+      : {}),
+  }));
+
+  const hoursRows = groupWeeklyHours(hours).map((g) => ({
+    days: g.days,
+    label: formatDayRange(g.days, locale),
+    value: g.ranges.length
+      ? g.ranges.map((r) => `${r.start}–${r.end}`).join(" · ")
+      : `${home.visit.sundayNote} · ${tFooter("emergencyByPhone")}`,
+  }));
+
+  const phoneHref = telHref(brand.contact.phone);
+  const firstVisitMinutes = services.find((s) => s.id === "check-ups")?.durationMinutes ?? 30;
 
   return (
-    <Section tone="ink" spacing="lg">
-      <div className={styles.homeHolding}>
-        <Eyebrow>{home.hero.eyebrow}</Eyebrow>
-        <Heading level={1} size="display" headline={home.hero.headline} smile />
-        <p className={styles.homeIntro}>{home.hero.intro}</p>
-        <div className={styles.homeActions}>
-          <Button href="/book">{tCommon("bookVisit")}</Button>
-          <Button href="/kit" variant="secondary">
-            {t("kitLink")}
-          </Button>
-        </div>
-        <p className={styles.homeNote}>{t("placeholderNote")}</p>
-      </div>
-    </Section>
+    <>
+      <HomeHero
+        content={home.hero}
+        photo={team[0]!.photo}
+        nextFree={nextFree}
+        labels={{ book: tCommon("bookVisit"), call: tCommon("call") }}
+        phoneHref={phoneHref}
+      />
+      <AboutStatement
+        content={home.about}
+        numbers={{
+          since: brand.openedYear,
+          dentists: team.filter((p) => p.bookable).length,
+          languages: brand.languagesSpoken.length,
+          firstVisitMinutes,
+        }}
+      />
+      <CareBento content={home.care} hours={hours} closedDates={closedDates} />
+      <FirstVisitBand content={home.firstVisit} />
+      {brand.features.showBeforeAfter ? (
+        <BeforeAfterPair content={home.beforeAfter} cases={cases} />
+      ) : null}
+
+      <section className={styles.homeTeam} aria-labelledby="team-title">
+        <Container className={styles.homeTeamInner}>
+          <div className={styles.homeTeamHead}>
+            <Heading id="team-title" level={2} headline={home.team.headline} reveal />
+            <Button href="/team" variant="secondary">
+              {home.team.cta}
+            </Button>
+          </div>
+          <TeamSwitcher
+            people={people}
+            labels={{
+              list: home.team.listLabel,
+              languages: home.team.languagesLabel,
+              days: home.team.daysLabel,
+            }}
+          />
+        </Container>
+      </section>
+
+      {brand.features.showTestimonials ? (
+        <Testimonials content={home.testimonials} items={testimonials} />
+      ) : null}
+      <ClearPlans content={home.plans} />
+
+      <section className={styles.homeVisit} aria-labelledby="booking-title">
+        <Container className={styles.homeVisitGrid}>
+          <VisitCard
+            content={home.visit}
+            address={{ street: brand.address.street, district: brand.address.district }}
+            hours={hoursRows}
+            mapUrl={brand.address.mapUrl}
+          />
+          <BookingPeek
+            content={home.booking}
+            slots={Object.fromEntries(peekEntries)}
+            phone={{ href: phoneHref, label: formatPhone(brand.contact.phone) }}
+            whatsappHref={whatsappHref(brand.contact.whatsapp)}
+          />
+        </Container>
+      </section>
+
+      <FaqPreview content={home.faq} />
+    </>
   );
 }

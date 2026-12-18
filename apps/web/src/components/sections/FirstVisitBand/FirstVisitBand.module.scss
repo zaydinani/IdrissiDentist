@@ -1,0 +1,105 @@
+@use "abstracts" as *;
+
+.firstVisitBand {
+  background-color: color(page);
+  color: color(text);
+}
+
+.firstVisitBandInner {
+  @include flex(column, stretch, flex-start, space(11));
+  padding-block: space(20);
+
+  @include mq(lg) {
+    padding-block: space(24);
+  }
+}
+
+.firstVisitBandHead {
+  @include flex(row, flex-end, space-between, space(6) space(16), wrap);
+}
+
+.firstVisitBandIntro {
+  margin: 0;
+  max-inline-size: rem(440);
+  @include text(lead);
+  color: color(textMuted);
+}
+
+.firstVisitBandSteps {
+  display: grid;
+  gap: space(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.firstVisitBandStep {
+  @include flex(column, stretch, flex-start, space(3.5));
+  padding: space(7);
+  border-radius: radius(lg);
+  background-color: color(surface);
+  box-shadow: inset 0 0 0 rem(1) color(border);
+}
+
+.firstVisitBandStepHead {
+  @include flex(row, center, space-between);
+}
+
+.firstVisitBandNumberOne,
+.firstVisitBandNumberTwo,
+.firstVisitBandNumberThree {
+  @include flex(row, center, center);
+  inline-size: rem(44);
+  block-size: rem(44);
+  border-radius: 50%;
+  color: color(onAccent);
+  font-family: font(display);
+  font-size: rem(20);
+  font-weight: 600;
+}
+
+.firstVisitBandNumberOne {
+  background-color: color(text);
+}
+
+.firstVisitBandNumberTwo {
+  background-color: color(sageDeep);
+}
+
+.firstVisitBandNumberThree {
+  background-color: color(accent);
+}
+
+.firstVisitBandMinutes {
+  padding: space(1.5) space(3);
+  border-radius: radius(pill);
+  background-color: color(border);
+  @include text(small);
+  font-weight: 700;
+}
+
+.firstVisitBandStepTitle {
+  margin: 0;
+  @include text(h3);
+  font-weight: 600;
+}
+
+.firstVisitBandStepText {
+  margin: 0;
+  color: color(textMuted);
+}
+
+.firstVisitBandFoot {
+  @include flex(row, center, flex-start, space(4) space(6), wrap);
+}
+
+.firstVisitBandNote {
+  margin: 0;
+  max-inline-size: rem(460);
+  @include text(small);
+  color: color(textMuted);
+}

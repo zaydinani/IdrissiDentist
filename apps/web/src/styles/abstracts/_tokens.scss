@@ -5,6 +5,7 @@
 // ---------- Colour token names (values live in base/_theme.scss) ----------
 $color-names: (
   canvas,
+  blush,
   page,
   surface,
   surfaceSoft,
@@ -41,6 +42,7 @@ $color-names: (
 // section can still paint its edge in the colour of the page around it.
 // Light theme (default). Pairs checked by tests/unit/contrast.test.ts.
 $palette-light: (
+  blush: #e9c9b6,
   canvas: #fbf6ef,
   page: #fbf6ef,
   surface: #ffffff,
@@ -75,6 +77,7 @@ $palette-light: (
 
 // Dark theme.
 $palette-dark: (
+  blush: #5c4134,
   canvas: #1c1916,
   page: #1c1916,
   surface: #26221e,
@@ -110,6 +113,7 @@ $palette-dark: (
 // "Ink" scheme: the dark editorial bands (hero, first visit, footer). Same values in
 // both themes so the bands look the same; in dark theme they sit slightly lighter than the page.
 $palette-ink: (
+  blush: #e9c9b6,
   page: #241f1b,
   surface: #2f2924,
   surfaceSoft: #2f2924,

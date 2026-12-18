@@ -40,7 +40,8 @@ export async function SiteHeader({ locale }: SiteHeaderProps) {
         <Link
           href="/"
           className={styles.siteHeaderHome}
-          aria-label={t("home", { name: brand.name })}
+          // Starts with the visible wordmark text, so voice control users can say what they see.
+          aria-label={t("home", { name: `${brand.shortName} ${brand.tagline}` })}
         >
           <Wordmark size="md" />
         </Link>

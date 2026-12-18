@@ -1,0 +1,58 @@
+@use "abstracts" as *;
+
+.visitCard {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  min-block-size: rem(560);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+}
+
+.visitCardPhoto {
+  position: absolute;
+  inset: 0;
+}
+
+.visitCardBody {
+  position: relative;
+  @include flex(column, flex-start, flex-end, space(4));
+  inline-size: 100%;
+  margin-block-start: auto;
+  padding: space(30) space(6) space(6);
+  background-image: linear-gradient(transparent, color(page) 45%);
+
+  @include mq(lg) {
+    padding-inline: space(8);
+    padding-block-end: space(8);
+  }
+}
+
+.visitCardAddress {
+  @include flex(column, flex-start, flex-start, space(1));
+  font-family: font(display);
+  font-size: rem(26);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.visitCardDistrict {
+  @include text(body);
+  font-family: font(text);
+  color: color(textMuted);
+}
+
+.visitCardHours {
+  inline-size: 100%;
+  padding: space(2);
+  border-radius: radius(sm);
+  background-color: color(surfaceSoft);
+}
+
+.visitCardAccess {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}

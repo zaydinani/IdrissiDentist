@@ -1,0 +1,138 @@
+@use "abstracts" as *;
+
+.clearPlans {
+  padding-block: space(20);
+
+  @include mq(lg) {
+    padding-block: space(24);
+  }
+}
+
+.clearPlansInner {
+  @include flex(column, stretch, flex-start, space(10));
+}
+
+.clearPlansGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(5);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.clearPlansInsurance,
+.clearPlansTimes {
+  @include flex(column, stretch, flex-start, space(5));
+  padding: space(6);
+  border-radius: radius(lg);
+
+  @include mq(md) {
+    padding: space(8);
+  }
+
+  @include mq(lg) {
+    padding: space(10);
+  }
+}
+
+.clearPlansInsurance {
+  background-color: color(page);
+  color: color(text);
+}
+
+.clearPlansTimes {
+  background-color: color(surfaceSoft);
+}
+
+.clearPlansTitle {
+  margin: 0;
+  @include text(h3);
+}
+
+.clearPlansText {
+  margin: 0;
+  color: color(textMuted);
+}
+
+.clearPlansPoints {
+  @include flex(column, stretch, flex-start, space(3));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clearPlansPoint {
+  @include flex(row, flex-start, flex-start, space(3));
+  font-weight: 600;
+}
+
+.clearPlansCheck {
+  @include flex(row, center, center);
+  flex: none;
+  inline-size: rem(24);
+  block-size: rem(24);
+  border-radius: 50%;
+  background-color: color(text);
+  color: color(page);
+}
+
+.clearPlansTable {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.clearPlansCaption {
+  margin-block-end: space(4);
+  font-family: font(display);
+  font-size: rem(24);
+  font-weight: 500;
+  text-align: start;
+}
+
+.clearPlansHead,
+.clearPlansHeadFirst {
+  padding-block: space(2);
+  @include text(caption);
+  font-weight: 700;
+  color: color(textMuted);
+  letter-spacing: 0.06em;
+  text-align: end;
+  text-transform: uppercase;
+}
+
+.clearPlansHeadFirst {
+  text-align: start;
+}
+
+.clearPlansRow {
+  border-block-start: rem(1) solid color(border);
+}
+
+.clearPlansCellFirst,
+.clearPlansCell {
+  padding-block: space(3.5);
+  font-weight: 600;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.clearPlansCellFirst {
+  font-weight: 500;
+  text-align: start;
+}
+
+.clearPlansCell {
+  padding-inline-start: space(3);
+
+  @include mq(sm) {
+    white-space: nowrap;
+  }
+}
+
+.clearPlansNote {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}

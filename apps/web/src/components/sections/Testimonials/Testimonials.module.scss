@@ -1,0 +1,51 @@
+@use "abstracts" as *;
+
+.testimonials {
+  padding-block: space(20) space(16);
+
+  @include mq(lg) {
+    padding-block: space(24) space(18);
+  }
+}
+
+.testimonialsInner {
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.testimonialsList {
+  display: grid;
+  gap: space(4.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.testimonialsCard,
+.testimonialsCardSoft {
+  @include flex(column, stretch, space-between, space(5));
+  block-size: 100%;
+  margin: 0;
+  padding: space(7.5);
+  border-radius: radius(lg);
+  background-color: color(surface);
+}
+
+.testimonialsCardSoft {
+  background-color: color(surfaceSoft);
+}
+
+.testimonialsQuote {
+  margin: 0;
+  font-family: font(display);
+  font-size: rem(21);
+  font-weight: 350;
+  line-height: 1.4;
+}
+
+.testimonialsAuthor {
+  font-weight: 700;
+}

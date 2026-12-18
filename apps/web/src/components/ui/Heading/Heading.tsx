@@ -17,6 +17,8 @@ export interface HeadingProps {
   /** Rise line by line when it enters the viewport. */
   reveal?: boolean;
   align?: "start" | "center";
+  /** For aria-labelledby on the surrounding section. */
+  id?: string;
   className?: string;
 }
 
@@ -40,11 +42,13 @@ export function Heading({
   smile = false,
   reveal = false,
   align = "start",
+  id,
   className,
 }: HeadingProps) {
   const Tag = `h${level}` as const;
   return (
     <Tag
+      id={id}
       className={clsx(
         styles.heading,
         sizeClass[size ?? defaultSize[level]],

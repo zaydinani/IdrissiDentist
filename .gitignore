@@ -41,3 +41,6 @@ Thumbs.db
 .idea/
 *.log
 npm-debug.log*
+
+# review screenshots (npm run screenshots)
+apps/web/screenshots/

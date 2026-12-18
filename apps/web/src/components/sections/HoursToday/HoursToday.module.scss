@@ -1,0 +1,36 @@
+@use "abstracts" as *;
+
+.hoursToday {
+  @include flex(column, stretch, flex-start, space(1));
+  margin: 0;
+}
+
+.hoursTodayRow,
+.hoursTodayRowIsToday {
+  @include flex(row, baseline, space-between, space(2) space(4), wrap);
+  padding: space(2) space(3);
+  border-radius: radius(xs);
+}
+
+.hoursTodayRowIsToday {
+  background-color: color(surface);
+  font-weight: 700;
+}
+
+.hoursTodayDays {
+  @include flex(row, center, flex-start, space(2));
+}
+
+.hoursTodayTag {
+  padding: 0 space(2);
+  border-radius: radius(pill);
+  background-color: color(accent);
+  color: color(onAccent);
+  @include text(caption);
+  font-weight: 700;
+}
+
+.hoursTodayValue {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

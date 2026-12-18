@@ -10,10 +10,11 @@ booking, in English, French and Arabic (RTL). The clinic is fictional (a case st
 | 1    | Brief summary + questions                                                  | done                           |
 | 2    | Code plan (`roadmap/00-code-plan.md`) + backlog (`docs/finalFE.md`)        | done                           |
 | 3    | Setup: tooling, tokens, i18n, data layer, shared kit, `/kit`, handoff docs | done                           |
-| 4    | Global layout (header, nav, footer, intro loader, cookie banner)           | **done, waiting for owner OK** |
-| 5    | Home page, section by section, matching `design/home-v2.html`              | next                           |
+| 4    | Global layout (header, nav, footer, intro loader, cookie banner)           | done                           |
+| 5    | Home page, section by section, matching `design/home-v2.html`              | **done, waiting for owner OK** |
 
-Decisions: `docs/decisions.md`.
+Decisions: `docs/decisions.md`. Review screenshots: `npm run screenshots -w apps/web` (server on
+port 3100) writes 360/768/1440 × light/dark × LTR/RTL captures to `apps/web/screenshots/`.
 
 ## Run it
 

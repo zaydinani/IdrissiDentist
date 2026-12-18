@@ -1,0 +1,110 @@
+@use "abstracts" as *;
+
+.teamSwitcher {
+  display: grid;
+  gap: space(8);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: space(14);
+  }
+}
+
+.teamSwitcherPhoto {
+  inline-size: min(100%, rem(460));
+}
+
+.teamSwitcherImage {
+  @include motion-ok {
+    animation: teamSwitcherIn duration(base) ease(out) both;
+  }
+}
+
+@keyframes teamSwitcherIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.teamSwitcherSide {
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.teamSwitcherList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: rem(1) solid color(border);
+}
+
+.teamSwitcherItem,
+.teamSwitcherItemIsActive {
+  @include flex(row, baseline, space-between, space(2) space(4), wrap);
+  inline-size: 100%;
+  min-block-size: rem(64);
+  padding: space(4) space(2);
+  border: 0;
+  border-block-end: rem(1) solid color(border);
+  background: none;
+  color: color(textMuted);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  @include focus-ring(-2);
+
+  @include on-hover {
+    color: color(text);
+  }
+}
+
+.teamSwitcherItemIsActive {
+  color: color(text);
+  box-shadow: inset rem(3) 0 0 color(accent);
+
+  &:dir(rtl) {
+    box-shadow: inset rem(-3) 0 0 color(accent);
+  }
+}
+
+.teamSwitcherName {
+  font-family: font(display);
+  font-size: fluid(22, 30);
+  font-weight: 500;
+}
+
+.teamSwitcherRole {
+  @include text(small);
+}
+
+.teamSwitcherDetail {
+  @include flex(column, flex-start, flex-start, space(5));
+}
+
+.teamSwitcherBio {
+  margin: 0;
+  max-inline-size: rem(520);
+  @include text(lead);
+}
+
+.teamSwitcherFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(5);
+  margin: 0;
+}
+
+.teamSwitcherFact {
+  @include flex(column, flex-start, flex-start, space(1));
+}
+
+.teamSwitcherFactLabel {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.teamSwitcherFactValue {
+  margin: 0;
+  font-weight: 600;
+}

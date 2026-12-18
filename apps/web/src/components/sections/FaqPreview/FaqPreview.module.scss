@@ -1,0 +1,28 @@
+@use "abstracts" as *;
+
+.faqPreview {
+  padding-block: space(20) space(24);
+}
+
+.faqPreviewInner {
+  display: grid;
+  gap: space(8);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: space(16);
+  }
+}
+
+.faqPreviewHead {
+  @include flex(column, flex-start, flex-start, space(4));
+}
+
+.faqPreviewIntro {
+  margin: 0;
+  color: color(textMuted);
+}
+
+.faqPreviewList {
+  min-inline-size: 0;
+}

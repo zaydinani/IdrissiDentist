@@ -13,11 +13,20 @@ versions follow semantic versioning.
   hours from the repository, contact, links, payment line, watermark), cookie banner
   (first-party consent cookie, settings, reopen from footer), intro loader (first visit
   per session, Skip, off with reduced motion), breadcrumbs.
+- Home page, all sections from the approved design: hero with the real next free day,
+  about statement, care bento with a live open/closed tile, first-visit band, before/after
+  pair and testimonials (both switchable), team switcher, clear plans, visit card with
+  today's hours, booking peek (next free times per reason from the repository, toothache
+  sends to the phone), FAQ preview. Home e2e tests incl. axe in light/dark, EN/AR.
+- `npm run screenshots`: full-page captures at 360/768/1440 × light/dark × LTR/RTL.
 - Readex Pro (Arabic) font, loaded on /ar only.
 - Layout e2e tests: language switch, emergency bar, intro once per session, cookie choice,
   phone menu focus handling.
 
 ### Changed
+
+- FR/AR page copy is a spread of the English source (still flagged `needsTranslation`).
+- Header logo link name now starts with the visible wordmark text (WCAG 2.5.3).
 
 - `brand.config.ts` is plain typed data; its zod schema lives in `lib/brand/schema.ts`
   and runs on the server, so zod no longer ships to the browser.

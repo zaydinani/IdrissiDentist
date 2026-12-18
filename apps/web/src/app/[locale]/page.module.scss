@@ -1,20 +1,32 @@
 @use "abstracts" as *;
 
-.homeHolding {
-  @include flex(column, flex-start, flex-start, space(6));
-  max-inline-size: rem(760);
+.homeTeam {
+  padding-block: space(20);
+  background-color: color(surface);
+
+  @include mq(lg) {
+    padding-block: space(24);
+  }
 }
 
-.homeIntro {
-  @include text(lead);
-  color: color(textMuted);
+.homeTeamInner {
+  @include flex(column, stretch, flex-start, space(10));
 }
 
-.homeActions {
-  @include flex(row, center, flex-start, space(3), wrap);
+.homeTeamHead {
+  @include flex(row, flex-end, space-between, space(4) space(8), wrap);
 }
 
-.homeNote {
-  @include text(small);
-  color: color(textMuted);
+.homeVisit {
+  padding-block: space(4) space(16);
+}
+
+.homeVisitGrid {
+  display: grid;
+  gap: space(5);
+
+  @include mq(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
 }

@@ -1,0 +1,250 @@
+@use "abstracts" as *;
+
+.careBento {
+  padding-block: space(6) space(20);
+
+  @include mq(lg) {
+    padding-block-end: space(24);
+  }
+}
+
+.careBentoInner {
+  @include flex(column, stretch, flex-start, space(10));
+}
+
+.careBentoHead {
+  @include flex(row, flex-end, space-between, space(6) space(12), wrap);
+}
+
+.careBentoTitle {
+  margin: 0;
+  @include text(display-xl);
+}
+
+.careBentoLine {
+  display: block;
+}
+
+.careBentoLead {
+  @include flex(column, flex-start, flex-start, space(4));
+  max-inline-size: rem(340);
+  padding-block-end: space(2);
+}
+
+.careBentoLeadText {
+  margin: 0;
+  font-family: font(display);
+  font-size: rem(24);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.careBentoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(rem(220), auto);
+  gap: space(3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: rem(250);
+    gap: space(4);
+  }
+}
+
+.careBentoCheckUps,
+.careBentoFillings,
+.careBentoOrtho,
+.careBentoCrowns,
+.careBentoChildren,
+.careBentoEmergency {
+  overflow: hidden;
+  border-radius: radius(md);
+  background-color: color(page);
+  color: color(text);
+}
+
+.careBentoCheckUps {
+  position: relative;
+  min-block-size: rem(380);
+
+  @include mq(md) {
+    grid-row: span 2;
+  }
+
+  @include mq(lg) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+}
+
+.careBentoOrtho {
+  @include mq(md) {
+    grid-column: span 2;
+  }
+
+  @include mq(lg) {
+    grid-column: 3 / span 2;
+    grid-row: 1;
+  }
+}
+
+.careBentoEmergency {
+  box-shadow: inset 0 0 0 rem(1.5) color(border);
+}
+
+.careBentoTile,
+.careBentoSplit {
+  position: relative;
+  display: flex;
+  block-size: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+
+  @include focus-ring(-3);
+
+  @include on-hover {
+    .careBentoName {
+      text-decoration: underline;
+      text-decoration-thickness: rem(2);
+      text-underline-offset: 0.12em;
+    }
+  }
+}
+
+.careBentoTile {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: space(4);
+  padding: space(5);
+}
+
+.careBentoPhotoFill {
+  position: absolute;
+  inset: 0;
+}
+
+.careBentoPill {
+  position: relative;
+  align-self: flex-start;
+  padding: space(1.5) space(3);
+  border-radius: radius(pill);
+  background-color: color(canvas);
+  color: color(text);
+  @include text(caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.careBentoShade {
+  position: relative;
+  @include flex(column, stretch, flex-start, space(1.5));
+  margin: 0 space(-5) space(-5);
+  padding: space(15) space(5) space(5);
+  background-image: linear-gradient(transparent, color(overlay));
+  color: color(onAccent);
+}
+
+.careBentoLabel,
+.careBentoLabelAccent {
+  @include text(caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.careBentoLabelAccent {
+  color: color(accent);
+}
+
+.careBentoStack {
+  position: relative;
+  @include flex(column, stretch, flex-start, space(1.5));
+}
+
+.careBentoName,
+.careBentoNameSm,
+.careBentoFigure {
+  font-family: font(display);
+  font-weight: 600;
+  line-height: 0.95;
+}
+
+.careBentoName {
+  font-size: fluid(36, 46);
+}
+
+.careBentoNameSm {
+  font-size: fluid(32, 38);
+}
+
+.careBentoText {
+  @include text(small);
+  opacity: 0.9;
+}
+
+.careBentoItalic,
+.careBentoItalicAccent {
+  font-family: font(display);
+  font-size: rem(16);
+  font-style: italic;
+}
+
+.careBentoItalicAccent {
+  color: color(accent);
+}
+
+.careBentoFigureRow {
+  @include flex(row, flex-end, flex-start, space(3));
+}
+
+.careBentoFigure {
+  font-size: fluid(64, 88);
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.careBentoFigureText {
+  max-inline-size: rem(110);
+  padding-block-end: space(1.5);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.careBentoSplitText {
+  @include flex(column, stretch, space-between, space(4));
+  flex: 1 1 50%;
+  padding: space(5);
+}
+
+.careBentoSplitPhoto {
+  position: relative;
+  flex: 1 1 50%;
+  min-block-size: rem(200);
+}
+
+.careBentoArt {
+  position: absolute;
+  inset-block-start: space(8);
+  inset-inline-end: space(-2);
+  inline-size: rem(120);
+  block-size: rem(120);
+  fill: none;
+  stroke: color(accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.careBentoArtSmile {
+  stroke-width: 10;
+}
