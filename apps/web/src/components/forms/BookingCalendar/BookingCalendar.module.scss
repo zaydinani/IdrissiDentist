@@ -1,0 +1,131 @@
+@use "abstracts" as *;
+
+.bookingCalendar {
+  @include flex(column, stretch, flex-start, space(4));
+}
+
+.bookingCalendarHead {
+  @include flex(row, center, space-between, space(3));
+}
+
+.bookingCalendarMonth {
+  @include text(h4);
+  text-transform: capitalize;
+}
+
+.bookingCalendarNav {
+  @include flex(row, center, center);
+  @include touch-target;
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+  background-color: color(surface);
+  color: color(text);
+  cursor: pointer;
+
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.bookingCalendarGrid {
+  display: grid;
+  gap: space(1);
+}
+
+.bookingCalendarRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: space(1);
+}
+
+.bookingCalendarWeekday {
+  @include text(caption);
+  padding-block: space(1);
+  color: color(textMuted);
+  text-align: center;
+}
+
+.bookingCalendarAbbr {
+  text-decoration: none;
+}
+
+.bookingCalendarCell {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.bookingCalendarSkeleton {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.bookingCalendarDay {
+  position: relative;
+  @include flex(column, center, center, space(0.5));
+  inline-size: 100%;
+  block-size: 100%;
+  border: rem(1) solid transparent;
+  border-radius: radius(sm);
+  background-color: transparent;
+  color: color(textMuted);
+  cursor: default;
+  @include text(body);
+
+  @include focus-ring(1);
+
+  &[data-status="free"] {
+    border-color: color(border);
+    background-color: color(surface);
+    color: color(text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &[data-status="full"] {
+    text-decoration: line-through;
+  }
+
+  &[data-status="today"] {
+    color: color(accent);
+  }
+}
+
+.bookingCalendarDayIsSelected {
+  &,
+  &[data-status="free"] {
+    border-color: color(accent);
+    background-color: color(accent);
+    color: color(onAccent);
+  }
+}
+
+.bookingCalendarTag {
+  color: color(accent);
+}
+
+.bookingCalendarError {
+  @include flex(column, flex-start, flex-start, space(3));
+  padding: space(5);
+  border-radius: radius(md);
+  background-color: color(accentSoft);
+}
+
+.bookingCalendarLegend {
+  @include flex(row, center, flex-start, space(2) space(5), wrap);
+  @include text(caption);
+  color: color(textMuted);
+}
+
+.bookingCalendarLegendFree,
+.bookingCalendarLegendFull,
+.bookingCalendarLegendClosed {
+  @include flex(row, center, flex-start, space(1.5));
+}
+
+.bookingCalendarNote {
+  @include text(small);
+  color: color(textMuted);
+}

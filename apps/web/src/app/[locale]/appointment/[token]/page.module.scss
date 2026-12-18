@@ -1,0 +1,24 @@
+@use "abstracts" as *;
+
+.managePage {
+  padding-block: space(12) space(20);
+}
+
+.manageHead {
+  @include flex(column, flex-start, flex-start, space(3));
+  margin-block-end: space(8);
+}
+
+.manageInvalid {
+  @include flex(column, flex-start, flex-start, space(5));
+  max-inline-size: rem(620);
+}
+
+.manageInvalidTitle {
+  @include text(h1);
+}
+
+.manageInvalidText {
+  @include text(lead);
+  color: color(textMuted);
+}

@@ -1,20 +1,15 @@
 "use server";
 
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getRepository } from "@/lib/data";
 import { localeSchema } from "@/lib/data/schemas/common";
 import { MIN_FILL_MS } from "@/lib/data/schemas/forms";
 import { contactErrors, validateContact, type ContactState } from "@/lib/forms/contact";
+import { clientIp } from "@/lib/utils/client-ip";
 import { createRateLimiter } from "@/lib/utils/rate-limit";
 
 /** Five messages per connection per ten minutes is plenty for a person, too few for a bot. */
 const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
-
-async function clientIp(): Promise<string> {
-  const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
-}
 
 export async function sendContactMessage(_prev: ContactState, fd: FormData): Promise<ContactState> {
   const locale = localeSchema.catch("en").parse(fd.get("locale"));

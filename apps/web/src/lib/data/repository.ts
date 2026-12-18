@@ -72,7 +72,13 @@ export interface Repository {
     practitionerId: string;
     month: string;
   }): Promise<DayAvailability[]>;
-  getSlots(input: { serviceId: ServiceId; practitionerId: string; date: string }): Promise<Slot[]>;
+  getSlots(input: {
+    serviceId: ServiceId;
+    practitionerId: string;
+    date: string;
+    /** Include times nobody can take, flagged `taken` (booking calendar only). */
+    includeTaken?: boolean;
+  }): Promise<Slot[]>;
   getNextFreeDays(input: {
     count: number;
     serviceId?: ServiceId;

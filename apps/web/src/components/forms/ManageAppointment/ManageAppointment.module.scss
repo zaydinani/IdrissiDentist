@@ -1,0 +1,147 @@
+@use "abstracts" as *;
+
+.manage {
+  display: grid;
+  gap: space(5);
+  align-items: start;
+
+  @include mq(lg) {
+    grid-template-columns: rem(330) minmax(0, 1fr);
+  }
+}
+
+.manageCardIsCancelled {
+  opacity: 0.7;
+}
+
+.managePanel {
+  @include flex(column, stretch, flex-start, space(5));
+  min-block-size: 100%;
+  padding: space(7) space(6);
+  border-radius: radius(lg);
+  background-color: color(surface);
+
+  @include mq(md) {
+    padding: space(8) space(7);
+  }
+}
+
+.manageTitle {
+  @include text(h3);
+  outline: none;
+}
+
+.manageText {
+  @include text(body);
+  color: color(textMuted);
+}
+
+.manageActions {
+  @include flex(row, center, flex-start, space(3), wrap);
+}
+
+.manageDanger {
+  border-color: color(accent);
+  color: color(accent);
+}
+
+.manageCall {
+  margin-block-start: space(1);
+}
+
+.manageTimes {
+  @include flex(column, stretch, flex-start, space(3));
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.manageTimesList {
+  display: grid;
+  gap: space(2);
+
+  @include mq(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.manageTime {
+  @include flex(row, center, space-between, space(3));
+  min-block-size: rem(56);
+  padding-inline: space(5);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+  cursor: pointer;
+
+  @include on-hover {
+    border-color: color(accent);
+  }
+
+  &:has(.manageTimeInput:checked) {
+    border-color: color(accent);
+    background-color: color(accent);
+    color: color(onAccent);
+  }
+
+  &:has(.manageTimeInput:focus-visible) {
+    outline: rem(2) solid color(focus);
+    outline-offset: rem(2);
+  }
+}
+
+.manageTimeInput {
+  @include visually-hidden;
+}
+
+.manageTimeClock {
+  font-weight: 600;
+}
+
+.manageCalendar {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.manageLink {
+  align-self: flex-start;
+  @include touch-target;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color(accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+
+  @include focus-ring(1);
+}
+
+.manageDone {
+  @include flex(column, flex-start, flex-start, space(3));
+}
+
+.manageSmile {
+  inline-size: rem(120);
+  block-size: rem(22);
+}
+
+.manageError {
+  @include text(small);
+  padding: space(3) space(4);
+  border-radius: radius(sm);
+  background-color: color(accentSoft);
+  color: color(text);
+}
+
+.manageErrorIsEmpty {
+  display: none;
+}
+
+.manageNote {
+  @include text(small);
+  color: color(textMuted);
+
+  @include mq(lg) {
+    grid-column: 1 / -1;
+  }
+}

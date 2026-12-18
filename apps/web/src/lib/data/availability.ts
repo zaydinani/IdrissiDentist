@@ -39,6 +39,8 @@ export interface SlotQuery {
   /** A practitioner id, or "any" for the first available. */
   practitionerId: string;
   date: string; // YYYY-MM-DD, clinic zone
+  /** Also list times nobody can take, flagged `taken`, so the calendar can cross them out. */
+  includeTaken?: boolean;
 }
 
 /** First and last dates patients may book, as clinic dates. */
@@ -110,13 +112,14 @@ export function slotsForDay(ctx: AvailabilityContext, query: SlotQuery): Slot[] 
         );
       });
 
-      if (free.length > 0) {
+      if (free.length > 0 || query.includeTaken) {
         slots.push({
           startsAt: startsAt.toISOString(),
           endsAt: endsAt.toISOString(),
           time: clockOf(start),
           period: start < AFTERNOON_FROM ? "morning" : "afternoon",
           practitionerIds: free.map((p) => p.id),
+          ...(free.length === 0 ? { taken: true } : {}),
         });
       }
     }

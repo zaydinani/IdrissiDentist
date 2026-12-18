@@ -1,0 +1,72 @@
+@use "abstracts" as *;
+
+.stepBar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: space(1.5);
+  list-style: none;
+
+  @include mq(md) {
+    gap: space(2);
+  }
+}
+
+.stepBarItem {
+  @include flex(column, stretch, flex-start, space(2));
+  min-inline-size: 0;
+}
+
+.stepBarTrack {
+  display: block;
+  block-size: rem(4);
+  border-radius: radius(pill);
+  background-color: color(border);
+  transform-origin: left center;
+
+  &:dir(rtl) {
+    transform-origin: right center;
+  }
+}
+
+.stepBarItemIsDone .stepBarTrack {
+  background-color: color(accent, 0.5);
+}
+
+.stepBarItemIsCurrent .stepBarTrack {
+  background-color: color(accent);
+
+  @include motion-ok {
+    animation: stepBarGrow duration(slow) ease(out) both;
+  }
+}
+
+// Phones show only the current step's name; the bars still show the whole way.
+.stepBarLabel {
+  @include text(caption);
+  color: color(textMuted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: none;
+
+  @include mq(md) {
+    display: block;
+  }
+}
+
+.stepBarItemIsCurrent .stepBarLabel {
+  display: block;
+  overflow: visible;
+  color: color(text);
+  font-weight: 600;
+}
+
+@keyframes stepBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}

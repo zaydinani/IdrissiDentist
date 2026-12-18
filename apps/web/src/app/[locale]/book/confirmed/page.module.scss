@@ -1,0 +1,104 @@
+@use "abstracts" as *;
+
+.confirmed {
+  padding-block: space(14) space(20);
+}
+
+.confirmedHead {
+  @include flex(column, center, flex-start, space(4));
+  max-inline-size: rem(760);
+  margin-inline: auto;
+  margin-block-end: space(12);
+  text-align: center;
+}
+
+.confirmedSmile {
+  inline-size: rem(170);
+  block-size: rem(30);
+}
+
+.confirmedEyebrow {
+  color: color(sageDeep);
+}
+
+.confirmedText {
+  @include text(lead);
+  max-inline-size: 36ch;
+  color: color(textMuted);
+}
+
+.confirmedMissingTitle {
+  @include text(h1);
+}
+
+.confirmedGrid {
+  display: grid;
+  gap: space(5);
+  align-items: start;
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr) rem(340);
+  }
+}
+
+.confirmedCalendar,
+.confirmedDirections {
+  @include flex(row, center, center, space(2));
+  text-decoration: none;
+  @include text(button);
+  min-block-size: rem(48);
+  padding-inline: space(5);
+  border-radius: radius(pill);
+
+  @include focus-ring;
+}
+
+.confirmedCalendar {
+  background-color: color(text);
+  color: color(page);
+}
+
+.confirmedDirections {
+  border: rem(1) solid color(text);
+  color: color(text);
+}
+
+.confirmedChange {
+  @include flex(row, center, flex-start);
+  min-block-size: rem(48);
+  padding-inline: space(2);
+  color: color(accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  @include focus-ring;
+}
+
+.confirmedBring {
+  @include flex(column, stretch, flex-start, space(4));
+  padding: space(7) space(6);
+  border-radius: radius(lg);
+  background-color: color(surface);
+}
+
+.confirmedBringTitle {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.confirmedArrive {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.confirmedFirstVisit {
+  @include flex(row, center, flex-start, space(2));
+  min-block-size: rem(44);
+  color: color(accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  @include focus-ring;
+}

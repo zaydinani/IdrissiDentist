@@ -323,6 +323,8 @@ const bookSchema = z.object({
   headline: headlineSchema,
   side: text,
   steps: z.tuple([text, text, text, text, text, text]),
+  /** Accessible name of the step bar. */
+  stepsLabel: text,
   /** "Step {current} of {total}". */
   stepOf: text,
   continue: text,
@@ -359,6 +361,7 @@ const bookSchema = z.object({
     taken: text,
     none: text,
     saturdayNote: text,
+    loadError: text,
   }),
   details: z.object({
     title: text,
@@ -390,6 +393,7 @@ const bookSchema = z.object({
     confirm: text,
     confirming: text,
     slotTaken: text,
+    chooseAnother: text,
     failed: text,
   }),
   summary: z.object({
@@ -426,6 +430,9 @@ const manageSchema = z.object({
   eyebrow: text,
   /** "Hello, " + first name (italic clay) + ".". */
   hello: text,
+  helloAfter: text,
+  /** Short label before the booking reference on the card, e.g. "Ref.". */
+  reference: text,
   footnote: text,
   upcoming: z.object({ title: text, text, reschedule: text, cancel: text }),
   reschedulePanel: z.object({ title: text, text, fullCalendar: text, confirm: text, none: text }),

@@ -1,0 +1,202 @@
+@use "abstracts" as *;
+
+.bookingFlow {
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.bookingFlowGrid {
+  display: grid;
+  gap: space(5);
+  align-items: start;
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr) rem(260);
+    gap: space(6);
+  }
+}
+
+.bookingFlowCard {
+  @include flex(column, stretch, flex-start, space(6));
+  padding: space(6) space(5);
+  border-radius: radius(lg);
+  background-color: color(surface);
+  box-shadow: shadow(soft);
+
+  @include mq(md) {
+    padding: space(9) space(9) space(8);
+  }
+}
+
+.bookingFlowTitle {
+  @include text(h2);
+  outline: none;
+}
+
+.bookingFlowNote {
+  @include text(body);
+  color: color(textMuted);
+}
+
+.bookingFlowCall {
+  margin-block-start: space(1);
+}
+
+.bookingFlowTrap {
+  position: absolute;
+  inset-inline-start: -100vw;
+  inline-size: rem(1);
+  block-size: rem(1);
+  overflow: hidden;
+}
+
+.bookingFlowHidden {
+  @include visually-hidden;
+}
+
+.bookingFlowReview {
+  @include flex(column, stretch, flex-start, 0);
+  margin: 0;
+}
+
+.bookingFlowReviewRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: space(1) space(4);
+  padding-block: space(4);
+  border-block-end: rem(1) solid color(border);
+
+  @include mq(md) {
+    grid-template-columns: rem(140) minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+}
+
+.bookingFlowReviewLabel {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.bookingFlowReviewValue {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  grid-column: 1;
+
+  @include mq(md) {
+    grid-column: 2;
+  }
+}
+
+.bookingFlowReviewEdit {
+  margin: 0;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+
+  @include mq(md) {
+    grid-column: 3;
+    grid-row: auto;
+  }
+}
+
+.bookingFlowEdit {
+  @include touch-target;
+  padding-inline: space(2);
+  border: 0;
+  background: none;
+  color: color(accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+
+  @include focus-ring(1);
+}
+
+.bookingFlowFailure {
+  @include flex(column, flex-start, flex-start, space(3));
+  padding: space(4) space(5);
+  border-radius: radius(md);
+  background-color: color(accentSoft);
+}
+
+.bookingFlowFoot {
+  @include flex(row, center, space-between, space(3), wrap);
+  padding-block-start: space(5);
+  border-block-start: rem(1) solid color(border);
+}
+
+.bookingFlowStepOf {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.bookingFlowActions {
+  @include flex(row, center, flex-end, space(2), wrap);
+}
+
+// Still focusable and announced as unavailable; a click explains what is missing.
+.bookingFlowContinueIsDisabled {
+  &,
+  &:hover {
+    background-color: color(border);
+    color: color(textMuted);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+}
+
+.bookingFlowAside {
+  @include flex(column, stretch, flex-start, space(4));
+
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: space(24);
+  }
+}
+
+.bookingFlowSummary {
+  @include flex(column, stretch, flex-start, space(2));
+  padding: space(6);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+}
+
+.bookingFlowSummaryTitle {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.bookingFlowSummaryList {
+  margin: 0;
+}
+
+.bookingFlowSummaryRow {
+  @include flex(column, stretch, flex-start, space(1));
+  padding-block: space(3);
+  border-block-end: rem(1) solid color(border);
+}
+
+.bookingFlowSummaryLabel {
+  @include text(caption);
+  color: color(textMuted);
+}
+
+.bookingFlowSummaryValue {
+  margin: 0;
+  font-weight: 600;
+}
+
+.bookingFlowSummarySmile {
+  inline-size: rem(80);
+  block-size: rem(16);
+  margin-block-start: space(3);
+}
+
+.bookingFlowReassure {
+  padding: space(5) space(6);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+}

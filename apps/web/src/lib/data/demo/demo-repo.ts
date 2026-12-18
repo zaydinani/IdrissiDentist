@@ -248,10 +248,10 @@ export function createDemoRepo(options: DemoRepoOptions = {}): Repository {
       if (!service) return [];
       return monthAvailability(context(daysInMonth(month)), { service, practitionerId, month });
     },
-    async getSlots({ serviceId, practitionerId, date }) {
+    async getSlots({ serviceId, practitionerId, date, includeTaken = false }) {
       const service = serviceById(serviceId);
       if (!service) return [];
-      return slotsForDay(context([date]), { service, practitionerId, date });
+      return slotsForDay(context([date]), { service, practitionerId, date, includeTaken });
     },
     async getNextFreeDays({ count, serviceId = "check-ups", practitionerId = "any" }) {
       const service = serviceById(serviceId);

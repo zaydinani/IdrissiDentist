@@ -1,0 +1,85 @@
+@use "abstracts" as *;
+
+.slotPicker {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.slotPickerSkeleton {
+  inline-size: rem(88);
+  block-size: rem(48);
+}
+
+.slotPickerGroup {
+  @include flex(column, stretch, flex-start, space(3));
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.slotPickerPeriod {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.slotPickerTimes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(88), 1fr));
+  gap: space(2);
+}
+
+.slotPickerTime {
+  @include flex(row, center, center);
+  min-block-size: rem(48);
+  padding-inline: space(3);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+  background-color: color(surface);
+  color: color(text);
+  font-weight: 600;
+  cursor: pointer;
+
+  @include on-hover {
+    border-color: color(accent);
+  }
+
+  &:has(.slotPickerInput:checked) {
+    border-color: color(accent);
+    background-color: color(accent);
+    color: color(onAccent);
+  }
+
+  &:has(.slotPickerInput:focus-visible) {
+    outline: rem(2) solid color(focus);
+    outline-offset: rem(2);
+  }
+}
+
+.slotPickerTimeIsTaken {
+  border-style: dashed;
+  background-color: transparent;
+  color: color(textMuted);
+  font-weight: 400;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.slotPickerInput {
+  @include visually-hidden;
+}
+
+.slotPickerHidden {
+  @include visually-hidden;
+}
+
+.slotPickerNote,
+.slotPickerEmpty {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.slotPickerError {
+  @include flex(column, flex-start, flex-start, space(3));
+  padding: space(5);
+  border-radius: radius(md);
+  background-color: color(accentSoft);
+}

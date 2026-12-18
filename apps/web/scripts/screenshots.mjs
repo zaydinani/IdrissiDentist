@@ -7,7 +7,13 @@ import { chromium } from "@playwright/test";
 
 const route = process.argv[2] ?? "/";
 const base = process.argv[3] ?? "http://localhost:3100";
-const slug = route === "/" ? "home" : route.replace(/^\/|\/$/g, "").replaceAll("/", "-");
+const slug =
+  route === "/"
+    ? "home"
+    : route
+        .split("?")[0]
+        .replace(/^\/|\/$/g, "")
+        .replaceAll("/", "-");
 const outDir = path.resolve("screenshots", slug);
 fs.mkdirSync(outDir, { recursive: true });
 

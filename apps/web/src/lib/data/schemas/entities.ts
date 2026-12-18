@@ -114,5 +114,7 @@ export const slotSchema = z.object({
   time: clockTimeSchema,
   period: z.enum(["morning", "afternoon"]),
   practitionerIds: z.array(z.string()),
+  /** Only present when asked for: nobody is free at this time. */
+  taken: z.boolean().optional(),
 });
 export type Slot = z.infer<typeof slotSchema>;

@@ -1,0 +1,14 @@
+@use "abstracts" as *;
+
+.bookSide {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.bookBody {
+  padding-block-end: space(16);
+
+  @include mq(md) {
+    padding-block-end: space(24);
+  }
+}

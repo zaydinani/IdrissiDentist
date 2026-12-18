@@ -10,6 +10,7 @@ export async function GET(request: Request) {
     serviceId: query.data.treatment,
     practitionerId: query.data.dentist,
     date: query.data.date,
+    includeTaken: true,
   });
   return Response.json({ slots }, { headers: NO_STORE });
 }

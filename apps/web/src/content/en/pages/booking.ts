@@ -9,6 +9,7 @@ export const book: PagesContent["book"] = {
   headline: { before: "Book a ", accent: "visit", after: "" },
   side: "About a minute · no payment online",
   steps: ["Treatment", "Dentist", "Day", "Time", "Details", "Confirm"],
+  stepsLabel: "Booking steps",
   stepOf: "Step {current} of {total}",
   continue: "Continue",
   back: "Back",
@@ -55,6 +56,7 @@ export const book: PagesContent["book"] = {
     taken: "Taken",
     none: "No free times left on this day. Please choose another day.",
     saturdayNote: "Saturdays are mornings only.",
+    loadError: "We couldn't load the times for this day.",
   },
   details: {
     title: "Your details",
@@ -85,6 +87,7 @@ export const book: PagesContent["book"] = {
     confirm: "Confirm booking",
     confirming: "Booking…",
     slotTaken: "Someone just took this time. Please choose another one.",
+    chooseAnother: "Choose another time",
     failed: "We couldn't save your booking. Please try again or call us.",
   },
   summary: {
@@ -141,6 +144,8 @@ export const manage: PagesContent["manage"] = {
   },
   eyebrow: "Your appointment",
   hello: "Hello, ",
+  helloAfter: ".",
+  reference: "Ref.",
   footnote:
     "This page opens from the link in your confirmation message. The link stops working after your visit.",
   upcoming: {
