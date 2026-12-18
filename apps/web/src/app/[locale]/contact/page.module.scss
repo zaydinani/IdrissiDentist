@@ -1,0 +1,112 @@
+@use "abstracts" as *;
+
+.contactIntro {
+  @include text(body);
+  max-inline-size: 38ch;
+  color: color(textMuted);
+}
+
+.contactIntroLink {
+  color: color(accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contactChannels {
+  display: grid;
+  border-block-start: rem(1.5) solid color(text, 0.7);
+
+  @include mq(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.contactChannel {
+  @include flex(column, flex-start, flex-start, space(2));
+  padding-block: space(5);
+  border-block-end: rem(1) solid color(border);
+
+  @include mq(lg) {
+    padding-inline: space(5);
+    border-block-end: 0;
+
+    &:first-child {
+      padding-inline-start: 0;
+    }
+
+    & + & {
+      border-inline-start: rem(1) solid color(border);
+    }
+  }
+}
+
+.contactChannelLabel {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.contactChannelValue {
+  font-family: font(display);
+  font-size: fluid(22, 26);
+  font-style: normal;
+  line-height: 1.15;
+  color: color(text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  @include focus-ring;
+}
+
+.contactChannelText {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.contactChannelLink {
+  @include flex(row, center, flex-start, space(1));
+  display: inline-flex;
+  color: color(text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contactGrid {
+  display: grid;
+  gap: space(5);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.contactAside {
+  @include flex(column, stretch, flex-start, space(4));
+}
+
+.contactHours {
+  @include flex(column, stretch, flex-start, space(3));
+  padding: space(6);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+}
+
+.contactHoursTitle {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.contactMap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-block-start: space(2);
+  overflow: hidden;
+  border-radius: radius(md);
+  background-color: color(surface);
+}

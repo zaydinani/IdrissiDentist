@@ -1,0 +1,95 @@
+@use "abstracts" as *;
+
+.thanks {
+  padding-block: space(16) space(20);
+}
+
+.thanksGrid {
+  display: grid;
+  gap: space(12);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr) rem(380);
+    align-items: start;
+    gap: space(16);
+  }
+}
+
+.thanksMain {
+  @include flex(column, flex-start, flex-start, space(5));
+}
+
+.thanksSmile {
+  inline-size: rem(190);
+  block-size: rem(34);
+  color: color(accent);
+}
+
+.thanksEyebrow {
+  @include text(eyebrow);
+  color: color(sageDeep);
+}
+
+.thanksText {
+  @include text(lead);
+  max-inline-size: 42ch;
+  color: color(textMuted);
+}
+
+.thanksActions {
+  @include flex(row, center, flex-start, space(3), wrap);
+}
+
+.thanksCard {
+  @include flex(column, stretch, flex-start, space(4));
+  padding: space(8);
+  border-radius: radius(lg);
+  background-color: color(surface);
+}
+
+.thanksCardTitle {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.thanksLinks {
+  border-block-start: rem(1) solid color(border);
+}
+
+.thanksLink {
+  @include flex(row, center, space-between, space(3));
+  @include touch-target;
+  padding-block: space(4);
+  border-block-end: rem(1) solid color(border);
+  color: color(text);
+  text-decoration: none;
+  @include text(body);
+
+  @include on-hover {
+    color: color(accent);
+  }
+
+  @include focus-ring;
+}
+
+.thanksArrow {
+  color: color(accent);
+}
+
+.thanksPain {
+  padding: space(4) space(5);
+  border-radius: radius(md);
+  background-color: color(accentSoft);
+  color: color(text);
+  @include text(small);
+}
+
+.thanksPainLink {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  color: color(accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

@@ -55,7 +55,10 @@
     "charsLeft": "{count, plural, one {# character left} other {# characters left}}",
     "invalidPhone": "Enter a phone number we can call, for example 06 12 34 56 78.",
     "invalidEmail": "Enter an email like name@domain.ma, or leave it empty.",
-    "tooLong": "Keep it under {max} characters."
+    "tooLong": "Keep it under {max} characters.",
+    "tooFast": "That was quick. Please check your message and send it again.",
+    "rateLimited": "Too many messages from this connection. Please call us, or try again in a few minutes.",
+    "failed": "We couldn't send your message. Please try again or call us."
   },
   "toast": {
     "success": "Done",

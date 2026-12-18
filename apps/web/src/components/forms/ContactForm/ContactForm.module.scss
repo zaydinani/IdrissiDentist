@@ -1,0 +1,96 @@
+@use "abstracts" as *;
+
+.contactForm {
+  @include flex(column, stretch, flex-start, space(5));
+  padding: space(6) space(5);
+  border-radius: radius(lg);
+  background-color: color(surface);
+
+  @include mq(md) {
+    padding: space(10);
+  }
+}
+
+.contactFormHead {
+  @include flex(column, flex-start, flex-start, space(1));
+}
+
+.contactFormTitle {
+  @include text(h2);
+}
+
+.contactFormNote {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.contactFormSummary {
+  @include flex(column, stretch, flex-start, space(2));
+  padding: space(4) space(5);
+  border-radius: radius(md);
+  background-color: color(accentSoft);
+  color: color(text);
+  @include text(small);
+
+  @include focus-ring;
+}
+
+.contactFormSummaryIsEmpty {
+  display: none;
+}
+
+.contactFormSummaryList {
+  @include flex(column, flex-start, flex-start, space(1));
+}
+
+.contactFormSummaryLink {
+  color: color(accent);
+}
+
+// Kept in the DOM for bots, out of sight and reach for people.
+.contactFormTrap {
+  position: absolute;
+  inset-inline-start: -100vw;
+  inline-size: rem(1);
+  block-size: rem(1);
+  overflow: hidden;
+}
+
+.contactFormRow {
+  display: grid;
+  gap: space(5);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: space(4);
+  }
+}
+
+.contactFormTopic {
+  @include flex(column, stretch, flex-start, space(2));
+}
+
+.contactFormLabel {
+  @include text(small);
+  font-weight: 600;
+}
+
+.contactFormConsent {
+  @include flex(column, stretch, flex-start, space(1));
+}
+
+.contactFormLink {
+  color: color(accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contactFormError {
+  @include text(small);
+  color: color(danger);
+}
+
+.contactFormActions {
+  @include flex(row, center, flex-start, space(3) space(5), wrap);
+  margin-block-start: space(2);
+}

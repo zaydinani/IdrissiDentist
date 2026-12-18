@@ -32,6 +32,8 @@ export function Field({
     <div className={clsx(styles.field, error && styles.fieldHasError, className)}>
       <label className={styles.fieldLabel} htmlFor={id}>
         {label}
+        {/* The control carries `required`; the star is only the visual cue. */}
+        {required ? <span aria-hidden="true"> *</span> : null}
         {!required && optionalLabel ? (
           <span className={styles.fieldOptional}> ({optionalLabel})</span>
         ) : null}
