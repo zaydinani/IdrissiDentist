@@ -1,0 +1,70 @@
+@use "abstracts" as *;
+
+.cookieTable {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.cookieTableHead {
+  @include flex(row, center, space-between, space(4), wrap);
+}
+
+.cookieTableTitle {
+  @include text(h1);
+}
+
+.cookieTableScroll {
+  overflow-x: auto;
+  border-radius: radius(md);
+  background-color: color(surface);
+}
+
+.cookieTableTable {
+  inline-size: 100%;
+  min-inline-size: rem(560);
+  border-collapse: collapse;
+}
+
+.cookieTableTh {
+  @include text(eyebrow);
+  padding: space(4) space(5);
+  border-block-end: rem(1) solid color(border);
+  color: color(textMuted);
+  text-align: start;
+
+  &:last-child {
+    text-align: end;
+  }
+}
+
+.cookieTableRow {
+  & + & {
+    border-block-start: rem(1) solid color(border);
+  }
+}
+
+.cookieTableType,
+.cookieTableCell,
+.cookieTableMuted,
+.cookieTableStatus {
+  padding: space(4) space(5);
+  text-align: start;
+  vertical-align: middle;
+  @include text(small);
+}
+
+.cookieTableType {
+  font-weight: 600;
+}
+
+.cookieTableMuted {
+  color: color(textMuted);
+}
+
+.cookieTableSwitch {
+  @include flex(row, center, flex-end);
+}
+
+.cookieTableNote {
+  @include text(small);
+  color: color(textMuted);
+}

@@ -66,3 +66,7 @@
   @include text(small);
   color: color(textMuted);
 }
+
+.toggleTextIsHidden {
+  @include visually-hidden;
+}

@@ -9,15 +9,17 @@ export interface ToggleProps extends Omit<
   label: string;
   /** One line under the label, announced with the switch. */
   hint?: string;
+  /** Keep the label for screen readers only, when a table row already names the switch. */
+  hideLabel?: boolean;
   className?: string;
 }
 
 /** On/off switch built on a checkbox with role="switch" ("Booking for a child?"). */
-export function Toggle({ label, hint, className, id, ...rest }: ToggleProps) {
+export function Toggle({ label, hint, hideLabel = false, className, id, ...rest }: ToggleProps) {
   const hintId = useId();
   return (
     <label className={clsx(styles.toggle, className)} htmlFor={id}>
-      <span className={styles.toggleText}>
+      <span className={clsx(styles.toggleText, hideLabel && styles.toggleTextIsHidden)}>
         <span className={styles.toggleLabel}>{label}</span>
         {hint ? (
           <span id={hintId} className={styles.toggleHint}>

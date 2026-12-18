@@ -1,0 +1,51 @@
+@use "abstracts" as *;
+
+.privacySide {
+  @include text(body);
+  max-inline-size: 36ch;
+  color: color(textMuted);
+}
+
+.privacyNotice {
+  margin-block-start: space(2);
+}
+
+.privacyCards {
+  padding-block-start: space(12);
+}
+
+.privacyCookies {
+  padding-block-start: space(16);
+}
+
+.privacyRequestSection {
+  padding-block: space(16) space(20);
+}
+
+.privacyRequest {
+  display: grid;
+  gap: space(8);
+  padding: space(8) space(5);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+  scroll-margin-block-start: space(24);
+
+  @include mq(md) {
+    padding: space(10);
+  }
+
+  @include mq(lg) {
+    grid-template-columns: rem(300) minmax(0, 1fr);
+    gap: space(14);
+  }
+}
+
+.privacyRequestIntro {
+  @include flex(column, flex-start, flex-start, space(3));
+}
+
+.privacyRequestText {
+  @include text(body);
+  color: color(textMuted);
+}

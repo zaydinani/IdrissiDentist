@@ -29,6 +29,7 @@ import { TextLink } from "@/components/ui/TextLink/TextLink";
 import { TimeBar } from "@/components/ui/TimeBar/TimeBar";
 import { Wordmark } from "@/components/ui/Wordmark/Wordmark";
 import { KitFormDemo, KitToastDemo } from "./KitDemos";
+import { KitBookingParts } from "./KitBookingParts";
 import { KitPageParts } from "./KitPageParts";
 import styles from "./page.module.scss";
 
@@ -307,6 +308,7 @@ export default async function KitPage({ params }: PageProps<"/[locale]/kit">) {
       </Section>
 
       <KitPageParts locale={locale} />
+      <KitBookingParts locale={locale} />
     </>
   );
 }

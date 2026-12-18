@@ -1,0 +1,118 @@
+@use "abstracts" as *;
+
+.legalUpdated {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.legalNotice {
+  margin-block-start: space(2);
+}
+
+.legalBody {
+  padding-block: space(10) space(20);
+}
+
+.legalGrid {
+  display: grid;
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: rem(280) minmax(0, 1fr);
+    gap: space(14);
+    align-items: start;
+  }
+}
+
+.legalToc {
+  @include flex(column, stretch, flex-start, space(3));
+  padding-block-start: space(4);
+  border-block-start: rem(1) solid color(text);
+
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: space(24);
+  }
+}
+
+.legalTocTitle {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.legalTocList {
+  @include flex(column, stretch, flex-start, 0);
+}
+
+.legalTocLink {
+  @include flex(row, center, flex-start, space(3));
+  min-block-size: rem(44);
+  border-block-end: rem(1) solid color(border);
+  color: color(text);
+  text-decoration: none;
+  @include text(small);
+
+  @include on-hover {
+    color: color(accent);
+  }
+
+  @include focus-ring(1);
+}
+
+.legalTocNumber {
+  font-family: font(display);
+  color: color(accent);
+}
+
+.legalTocMore {
+  @include flex(row, center, flex-start, space(2));
+  min-block-size: rem(44);
+  color: color(accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  @include text(small);
+
+  @include focus-ring;
+}
+
+.legalContent {
+  @include flex(column, stretch, flex-start, space(16));
+  min-inline-size: 0;
+}
+
+.legalSection {
+  @include flex(column, stretch, flex-start, space(5));
+  scroll-margin-block-start: space(24);
+}
+
+.legalSectionHead {
+  @include flex(column, flex-start, flex-start, space(2));
+}
+
+.legalNumber {
+  font-family: font(display);
+  font-size: fluid(40, 52);
+  font-weight: 300;
+  line-height: 1;
+  color: color(accent);
+}
+
+.legalTitle {
+  @include text(h2);
+}
+
+.legalText {
+  @include text(body);
+}
+
+.legalNote {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.legalList {
+  @include flex(column, stretch, flex-start, space(3));
+  padding-inline-start: space(5);
+  @include text(body);
+}

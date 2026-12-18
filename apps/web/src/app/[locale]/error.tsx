@@ -2,12 +2,15 @@
 
 import { useTranslations } from "next-intl";
 import { brand } from "@/brand.config";
-import { telHref, whatsappHref } from "@/lib/utils/phone";
+import { formatPhone, telHref, whatsappHref } from "@/lib/utils/phone";
 import { Section } from "@/components/layout/Section/Section";
 import { Button } from "@/components/ui/Button/Button";
 import styles from "./status-page.module.scss";
 
-/** 500 inside the layout: calm apology, phone and WhatsApp stay reachable. */
+/**
+ * 500 inside the layout. It uses only UI messages and the brand config, never page
+ * content or the repository, so it still renders when those are what failed.
+ */
 export default function ErrorPage({
   reset,
 }: {
@@ -15,21 +18,43 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   const t = useTranslations("error");
-  const tCommon = useTranslations("common");
+  const phone = formatPhone(brand.contact.phone);
   return (
     <Section spacing="lg">
-      <div className={styles.statusPage}>
-        <h1 className={styles.statusPageTitle}>{t("title")}</h1>
-        <p className={styles.statusPageBody}>{t("body")}</p>
-        <div className={styles.statusPageActions}>
-          <Button onClick={reset}>{t("retry")}</Button>
-          <Button href={telHref(brand.contact.phone)} variant="secondary">
-            {tCommon("callClinic")}
-          </Button>
-          <Button href={whatsappHref(brand.contact.whatsapp)} variant="ghost">
-            {tCommon("whatsapp")}
-          </Button>
+      <div className={styles.errorPage}>
+        <div className={styles.errorPageText}>
+          <p className={styles.errorPageEyebrow}>{t("eyebrow")}</p>
+          <h1 className={styles.errorPageTitle}>
+            {t.rich("title", {
+              accent: (chunks) => <em className={styles.statusPageAccent}>{chunks}</em>,
+            })}
+          </h1>
+          <p className={styles.errorPageBody}>{t("body")}</p>
+          <div className={styles.errorPageActions}>
+            <Button variant="strong" onClick={reset}>
+              {t("retry")}
+            </Button>
+            <Button href="/" variant="secondary">
+              {t("home")}
+            </Button>
+          </div>
         </div>
+        <aside
+          className={styles.errorPageCard}
+          data-scheme="ink"
+          aria-labelledby="error-card-title"
+        >
+          <p id="error-card-title" className={styles.errorPageCardEyebrow}>
+            {t("cardEyebrow")}
+          </p>
+          <p className={styles.errorPageCardText}>{t("cardText")}</p>
+          <Button href={telHref(brand.contact.phone)} block>
+            <span dir="ltr">{t("call", { phone })}</span>
+          </Button>
+          <Button href={whatsappHref(brand.contact.whatsapp)} variant="secondary" block>
+            {t("whatsapp")}
+          </Button>
+        </aside>
       </div>
     </Section>
   );

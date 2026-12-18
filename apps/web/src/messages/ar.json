@@ -101,7 +101,9 @@
       "people": "People",
       "hours": "Opening hours and map",
       "faqList": "Questions with deep links",
-      "legal": "Template notice"
+      "legal": "Template notice",
+      "booking": "Booking parts: step bar, appointment card",
+      "cookies": "Cookie table (live consent switches)"
     },
     "demo": {
       "primary": "Book a visit",
@@ -167,14 +169,24 @@
     }
   },
   "notFound": {
-    "title": "This page doesn't exist",
-    "body": "The link may be old. These pages can help.",
-    "home": "Home"
+    "title": "This page has gone <accent>missing.</accent>",
+    "body": "Like a lost filling, it happens. The link may be old, or the address mistyped. Here's where most people were heading:",
+    "home": "Home",
+    "care": "Our care",
+    "contact": "Contact",
+    "toothache": "Toothache?",
+    "call": "Call {phone}"
   },
   "error": {
-    "title": "Something went wrong on our side",
-    "body": "Please try again in a moment. You can still call or message the clinic.",
-    "retry": "Try again"
+    "eyebrow": "Error 500",
+    "title": "Something broke <accent>on our side.</accent>",
+    "body": "Sorry about that. It isn't anything you did. Please try again in a few minutes.",
+    "retry": "Try again",
+    "home": "Back to home",
+    "cardEyebrow": "Need us now?",
+    "cardText": "You can still book, change a visit or ask a question by phone or WhatsApp.",
+    "call": "Call {phone}",
+    "whatsapp": "WhatsApp us"
   },
   "home": {
     "timesLeft": "{count, plural, one {# time left} other {# times left}}"
