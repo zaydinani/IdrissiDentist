@@ -89,6 +89,15 @@ test.describe("error pages", () => {
     await expect(page.getByRole("link", { name: "Our care" })).toHaveAttribute("href", "/ar/care");
   });
 
+  test("404 and 500 keep the saved dark theme", async ({ page, context }) => {
+    // Next sends these as an error shell without our head script; the header replays it.
+    await context.addInitScript(() => localStorage.setItem("idrissi-theme", "dark"));
+    await page.goto("/en/this-does-not-exist");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.goto("/en/kit/error-demo");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  });
+
   test("500 apologises and keeps the phone reachable", async ({ page }) => {
     const response = await page.goto("/en/kit/error-demo");
     expect(response?.status()).toBe(500);

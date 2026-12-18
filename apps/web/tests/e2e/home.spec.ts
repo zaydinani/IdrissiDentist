@@ -25,6 +25,15 @@ test.describe("home", () => {
     }
   });
 
+  test("describes the clinic as a Dentist for search engines", async ({ page }) => {
+    await page.goto("/en");
+    const data = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = data.flatMap((d) =>
+      [JSON.parse(d)].flat().map((x: { "@type": string }) => x["@type"]),
+    );
+    expect(types).toContain("Dentist");
+  });
+
   test("never shows prices or ratings", async ({ page }) => {
     await page.goto("/en");
     const text = (await page.locator("main").innerText()).toLowerCase();

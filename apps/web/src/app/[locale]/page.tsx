@@ -6,6 +6,7 @@ import { getRepository } from "@/lib/data";
 import { bookHref, buildHoursRows } from "@/lib/data/page-data";
 import type { ServiceId } from "@/lib/data/schemas";
 import { intlLocale } from "@/lib/i18n/routing";
+import { dentistJsonLd } from "@/lib/seo/jsonld";
 import { addDays, formatClinicDate, toClinicDate } from "@/lib/utils/dates";
 import { formatWorkDays, shortName } from "@/lib/utils/people";
 import { formatPhone, telHref, whatsappHref } from "@/lib/utils/phone";
@@ -23,6 +24,7 @@ import { Testimonials } from "@/components/sections/Testimonials/Testimonials";
 import { VisitCard } from "@/components/sections/VisitCard/VisitCard";
 import { Button } from "@/components/ui/Button/Button";
 import { Heading } from "@/components/ui/Heading/Heading";
+import { JsonLd } from "@/components/ui/JsonLd/JsonLd";
 import styles from "./page.module.scss";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -37,7 +39,7 @@ export const revalidate = 900;
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = (await params) as { locale: Locale };
   setRequestLocale(locale);
-  const { home } = getContent(locale);
+  const { home, site } = getContent(locale);
   const repo = getRepository();
   const today = toClinicDate(new Date());
 
@@ -127,6 +129,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      <JsonLd data={dentistJsonLd(locale, hours, site.description)} />
       <HomeHero
         content={home.hero}
         photo={team[0]!.photo}

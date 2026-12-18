@@ -5,13 +5,15 @@ booking, in English, French and Arabic (RTL). The clinic is fictional (a case st
 
 ## Status
 
-| Step | What                                                                       | State                          |
-| ---- | -------------------------------------------------------------------------- | ------------------------------ |
-| 1    | Brief summary + questions                                                  | done                           |
-| 2    | Code plan (`roadmap/00-code-plan.md`) + backlog (`docs/finalFE.md`)        | done                           |
-| 3    | Setup: tooling, tokens, i18n, data layer, shared kit, `/kit`, handoff docs | done                           |
-| 4    | Global layout (header, nav, footer, intro loader, cookie banner)           | done                           |
-| 5    | Home page, section by section, matching `design/home-v2.html`              | **done, waiting for owner OK** |
+| Step | What                                                                                                 | State                          |
+| ---- | ---------------------------------------------------------------------------------------------------- | ------------------------------ |
+| 1    | Brief summary + questions                                                                            | done                           |
+| 2    | Code plan (`roadmap/00-code-plan.md`) + backlog (`docs/finalFE.md`)                                  | done                           |
+| 3    | Setup: tooling, tokens, i18n, data layer, shared kit, `/kit`, handoff docs                           | done                           |
+| 4    | Global layout (header, nav, footer, intro loader, cookie banner)                                     | done                           |
+| 5    | Home page, matching `design/home-v2.html`                                                            | done                           |
+| 6    | Every other public page (care, team, visit, FAQ, contact, booking, manage, legal, privacy, 404, 500) | **done, waiting for owner OK** |
+| 7    | Admin dashboard (UI on the demo repository)                                                          | not started                    |
 
 Decisions: `docs/decisions.md`. Review screenshots: `npm run screenshots -w apps/web` (server on
 port 3100) writes 360/768/1440 × light/dark × LTR/RTL captures to `apps/web/screenshots/`.
@@ -34,7 +36,7 @@ The component kit is at `/en/kit` in dev (production: only with `ENABLE_KIT=true
 | `npm run dev`             | Next dev server (Turbopack)                                                                           |
 | `npm run build` / `start` | Production build / serve                                                                              |
 | `npm run check`           | typegen + `tsc`, ESLint, SCSS rules, i18n parity, unit tests, Prettier. Must pass before every commit |
-| `npm run e2e`             | Playwright + axe smoke tests at 360 / 768 / 1440                                                      |
+| `npm run e2e`             | Playwright + axe tests for every page at 360 / 768 / 1440 (light/dark, EN/AR)                         |
 | `npm run leaks`           | Fails on assistant names, filler text, example domains, template phones                               |
 | `npm run images`          | `apps/web/assets/originals/**` → WebP 640/960/1440/1920 in `public/images`                            |
 | `npm run credits`         | Rebuilds `apps/web/CREDITS` from `assets/credits.json`                                                |
@@ -52,7 +54,7 @@ roadmap/                  briefs (01, 02, 02b, 03) and the code plan (00)
 design/home-v2.html       approved home design
 apps/web/
   src/app/[locale]/       pages; kit/ = component kit
-  src/components/         ui/, layout/ (sections/, forms/, admin/ come next)
+  src/components/         ui/, layout/, sections/, forms/ (admin/ comes next)
   src/lib/data/           repository interface, schemas, availability engine, demo repo
   src/lib/{i18n,security,utils,brand}
   src/content/<locale>/   page copy (typed, zod-parsed)
@@ -71,11 +73,17 @@ apps/web/
 
 ## Known gaps
 
-- FR and AR text is still a copy of EN (marked `needsTranslation`).
-- CSP allows inline scripts (with SRI on files); see D-12 for the stricter option.
+- FR and AR text is still a copy of EN (marked `needsTranslation`). In RTL, English sentences
+  show their full stop on the left until real Arabic replaces them.
+- No photos yet: every photo slot is a tinted frame (D-22: slots are listed, download waits for
+  the owner's OK). The map is a tinted frame with an OpenStreetMap link (D-23).
+- `[Bracketed]` placeholders (address, registration numbers, CNDP number, retention periods)
+  stay until a real clinic's details go in; `build:release` fails while any remain.
 - `brand.config.ts` holds template contact details; `npm run leaks` lists them until replaced.
-- No photos yet: image slots show tinted frames.
-- Nav links point to pages built in later steps (they 404 for now).
+- Not built yet: sitemap, robots, OG images, `Person` JSON-LD, admin dashboard, the API.
+- 404 and 500 are sent as an error shell the browser fills in (Next 16 with a `[locale]` root
+  layout); they need JS. Differences from the page designs: `docs/finalFE.md` §13.
+- CSP allows inline scripts (with SRI on files); see D-12 for the stricter option.
 - JS budget: our client code ≤50 KB gzip per route on top of the framework (D-17).
 
 ## Licence

@@ -18,10 +18,37 @@ versions follow semantic versioning.
   pair and testimonials (both switchable), team switcher, clear plans, visit card with
   today's hours, booking peek (next free times per reason from the repository, toothache
   sends to the phone), FAQ preview. Home e2e tests incl. axe in light/dark, EN/AR.
+- Shared page parts in `/kit`: page hero, CTA band, next-free-times band, call card,
+  red-flag box, hours table, FAQ list (deep links `/faq#id`), stat grid, numbered list,
+  timeline, timed steps, fact grid, check list, date badge, chip group, team strip, dentist
+  profile, photo mosaic, info rows, step bar, appointment card, cookie table.
+- Care overview, one treatment template for the 5 treatments (quick facts, timed steps,
+  visit-length table, FAQ, next free times), call-first Emergencies with a first-aid picker.
+- Team, First visit, Clinic (hours with today marked, `Dentist` JSON-LD), FAQ (search,
+  topics, `FAQPage` JSON-LD).
+- Contact form (one zod schema client + server, honeypot, 3-second check, per-IP limit)
+  and Thank you.
+- Booking in 6 steps with the state in the URL (treatment, dentist, keyboard month
+  calendar, time, details, review), Booking received with an `.ics` download, Manage my
+  appointment (move, cancel, locked inside 24 hours, invalid / cancelled / past states).
+- Legal (sticky contents, template notice), Privacy (cookie switches that share the
+  banner's consent cookie, data request form with a reference), 404 with the flipped smile
+  line, 500 with a Call / WhatsApp card.
+- Cleaning as a 7th bookable service; public booking references (IDR-YYMM-NNNN).
+- `build:release` also fails on `[bracketed]` copy and unfilled photo slots.
+- E2E tests for every page (318 at 360 / 768 / 1440, axe in light/dark, EN/AR), including a
+  full booking, the toothache block, reschedule, cancel and the 24-hour lock.
 - `npm run screenshots`: full-page captures at 360/768/1440 × light/dark × LTR/RTL.
 - Readex Pro (Arabic) font, loaded on /ar only.
 - Layout e2e tests: language switch, emergency bar, intro once per session, cookie choice,
   phone menu focus handling.
+
+### Fixed
+
+- The header toggle reapplies the saved theme on 404 and 500, which Next sends without the
+  head script.
+- Home now carries the `Dentist` JSON-LD.
+- `/favicon.ico` requests return a plain 404 instead of an error.
 
 ### Changed
 

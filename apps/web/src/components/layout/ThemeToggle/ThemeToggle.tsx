@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { THEME_STORAGE_KEY } from "@/lib/security/storage-keys";
 import { Icon } from "@/components/ui/Icon/Icon";
@@ -33,9 +33,28 @@ function setTheme(theme: Theme) {
   listeners.forEach((l) => l());
 }
 
+/**
+ * Next sends 404 and 500 responses as an empty error shell that the browser renders, so
+ * the inline head script never runs there. Replay its theme part once in that case.
+ */
+function replayHeadScript() {
+  const root = document.documentElement;
+  if (root.hasAttribute("data-js")) return;
+  root.setAttribute("data-js", "");
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(THEME_STORAGE_KEY);
+  } catch {
+    // Storage blocked: keep the light default.
+  }
+  root.setAttribute("data-theme", stored === "dark" ? "dark" : "light");
+  listeners.forEach((l) => l());
+}
+
 /** Light by default; the inline head script applies the saved choice before paint. */
 export function ThemeToggle({ labels }: ThemeToggleProps) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "light" as Theme);
+  useEffect(replayHeadScript, []);
   const next: Theme = theme === "dark" ? "light" : "dark";
   return (
     <button
