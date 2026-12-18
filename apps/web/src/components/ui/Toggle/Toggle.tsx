@@ -1,3 +1,4 @@
+import { useId } from "react";
 import clsx from "clsx";
 import styles from "./Toggle.module.scss";
 
@@ -6,15 +7,32 @@ export interface ToggleProps extends Omit<
   "className" | "type" | "role"
 > {
   label: string;
+  /** One line under the label, announced with the switch. */
+  hint?: string;
   className?: string;
 }
 
 /** On/off switch built on a checkbox with role="switch" ("Booking for a child?"). */
-export function Toggle({ label, className, id, ...rest }: ToggleProps) {
+export function Toggle({ label, hint, className, id, ...rest }: ToggleProps) {
+  const hintId = useId();
   return (
     <label className={clsx(styles.toggle, className)} htmlFor={id}>
-      <span className={styles.toggleLabel}>{label}</span>
-      <input id={id} type="checkbox" role="switch" className={styles.toggleInput} {...rest} />
+      <span className={styles.toggleText}>
+        <span className={styles.toggleLabel}>{label}</span>
+        {hint ? (
+          <span id={hintId} className={styles.toggleHint}>
+            {hint}
+          </span>
+        ) : null}
+      </span>
+      <input
+        id={id}
+        type="checkbox"
+        role="switch"
+        className={styles.toggleInput}
+        aria-describedby={hint ? hintId : undefined}
+        {...rest}
+      />
       <span className={styles.toggleTrack} aria-hidden="true">
         <span className={styles.toggleThumb} />
       </span>

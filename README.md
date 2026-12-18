@@ -9,11 +9,11 @@ booking, in English, French and Arabic (RTL). The clinic is fictional (a case st
 | ---- | -------------------------------------------------------------------------- | ------------------------------ |
 | 1    | Brief summary + questions                                                  | done                           |
 | 2    | Code plan (`roadmap/00-code-plan.md`) + backlog (`docs/finalFE.md`)        | done                           |
-| 3    | Setup: tooling, tokens, i18n, data layer, shared kit, `/kit`, handoff docs | **done, waiting for owner OK** |
-| 4    | Global layout (header, nav, footer, intro loader, cookie banner)           | next                           |
-| 5    | Home page, section by section, matching `design/home-v2.html`              | later                          |
+| 3    | Setup: tooling, tokens, i18n, data layer, shared kit, `/kit`, handoff docs | done                           |
+| 4    | Global layout (header, nav, footer, intro loader, cookie banner)           | **done, waiting for owner OK** |
+| 5    | Home page, section by section, matching `design/home-v2.html`              | next                           |
 
-Open decisions waiting for the owner: see `docs/decisions.md` (OPEN section).
+Decisions: `docs/decisions.md`.
 
 ## Run it
 
@@ -68,13 +68,14 @@ apps/web/
 2. `npm run setup`, then `npm run check` (should be green).
 3. Read `CLAUDE.md`, then `docs/decisions.md` for anything OPEN, then the next step above.
 
-## Known gaps (step 3)
+## Known gaps
 
 - FR and AR text is still a copy of EN (marked `needsTranslation`).
-- Readex Pro (Arabic font) is not in the repo yet; `/ar` uses the system Arabic font (D-13).
-- CSP uses an interim `'unsafe-inline'` script policy with SRI (D-12).
+- CSP allows inline scripts (with SRI on files); see D-12 for the stricter option.
 - `brand.config.ts` holds template contact details; `npm run leaks` lists them until replaced.
 - No photos yet: image slots show tinted frames.
+- Nav links point to pages built in later steps (they 404 for now).
+- Home JS is 203 KB gzip against a 150 KB target; see D-17 (OPEN).
 
 ## Licence
 

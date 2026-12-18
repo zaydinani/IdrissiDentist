@@ -1,0 +1,45 @@
+@use "abstracts" as *;
+
+.languageSwitch {
+  color: inherit;
+}
+
+.languageSwitchList {
+  @include flex(row, center);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.languageSwitchItem {
+  @include flex(row, center);
+}
+
+.languageSwitchItem + .languageSwitchItem::before {
+  content: "·";
+  color: color(textMuted);
+}
+
+.languageSwitchLink {
+  @include flex(row, center, center);
+  @include touch-target;
+  padding-inline: space(1);
+  color: color(textMuted);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: radius(xs);
+
+  @include on-hover {
+    color: color(text);
+  }
+
+  @include focus-ring(0);
+}
+
+.languageSwitchLinkIsActive {
+  color: color(text);
+  text-decoration: underline;
+  text-decoration-color: color(accent);
+  text-decoration-thickness: rem(2);
+  text-underline-offset: 0.35em;
+}

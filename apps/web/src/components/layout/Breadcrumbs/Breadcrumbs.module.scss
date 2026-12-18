@@ -1,0 +1,35 @@
+@use "abstracts" as *;
+
+.breadcrumbs {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.breadcrumbsList {
+  @include flex(row, center, flex-start, space(1), wrap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbsItem {
+  @include flex(row, center, flex-start, space(1));
+}
+
+.breadcrumbsLink {
+  @include flex(row, center);
+  min-block-size: rem(44);
+  color: inherit;
+  text-underline-offset: 0.2em;
+  border-radius: radius(xs);
+
+  @include on-hover {
+    color: color(accent);
+  }
+
+  @include focus-ring(0);
+}
+
+.breadcrumbsSeparator {
+  color: color(border);
+}

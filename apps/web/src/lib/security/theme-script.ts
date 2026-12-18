@@ -1,9 +1,24 @@
-/**
- * Runs in <head> before first paint so the saved theme applies without a flash,
- * and marks <html data-js> so scroll reveals only hide content when JS can show it again.
- * Kept as a plain string: next.config.ts hashes this exact text for the CSP,
- * so any edit here changes the hash automatically.
- */
-export const THEME_STORAGE_KEY = "idrissi-theme";
+// Relative on purpose: next.config.ts loads this file and does not resolve "@/".
+import { brand } from "../../brand.config";
+import { INTRO_SESSION_KEY, THEME_STORAGE_KEY } from "./storage-keys";
 
-export const themeScript = `(function(){var d=document.documentElement;d.setAttribute("data-js","");try{var k="${THEME_STORAGE_KEY}";var t=localStorage.getItem(k);if(t!=="light"&&t!=="dark"){t="light";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","light");}})();`;
+export { THEME_STORAGE_KEY };
+
+/**
+ * Runs in <head> before first paint:
+ * - applies the saved theme without a flash;
+ * - marks <html data-js> so scroll reveals only hide content when JS can show it again;
+ * - marks <html data-intro> on the first visit of a session (unless reduced motion), which
+ *   is what makes the intro loader visible. Deciding here, not after hydration, means the
+ *   loader never flashes for returning visitors.
+ * Built from constants only (no user input).
+ */
+
+export function buildHeadScript({ intro }: { intro: boolean }) {
+  const introPart = intro
+    ? `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("${INTRO_SESSION_KEY}")){sessionStorage.setItem("${INTRO_SESSION_KEY}","1");d.setAttribute("data-intro","");}}catch(e){}`
+    : "";
+  return `(function(){var d=document.documentElement;d.setAttribute("data-js","");try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t="light";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","light");}${introPart}})();`;
+}
+
+export const themeScript = buildHeadScript({ intro: brand.features.introLoader });

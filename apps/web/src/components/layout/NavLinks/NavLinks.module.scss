@@ -1,0 +1,52 @@
+@use "abstracts" as *;
+
+.navLinks {
+  color: inherit;
+}
+
+.navLinksList {
+  @include flex(row, center, flex-start, space(2) space(7), wrap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLinksLink {
+  @include flex(row, center);
+  min-block-size: rem(44);
+  color: inherit;
+  text-decoration: none;
+  border-radius: radius(xs);
+
+  @include on-hover {
+    color: color(accent);
+  }
+
+  @include focus-ring;
+}
+
+.navLinksLabel {
+  position: relative;
+}
+
+.navLinksRow .navLinksLink {
+  @include text(eyebrow);
+}
+
+.navLinksStacked {
+  .navLinksList {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .navLinksLink {
+    @include text(h3);
+    padding-block: space(3);
+    border-block-end: rem(1) solid color(border);
+  }
+}
+
+.navLinksLinkIsActive {
+  color: color(text);
+}

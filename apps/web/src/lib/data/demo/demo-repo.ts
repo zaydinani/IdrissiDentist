@@ -5,7 +5,6 @@ import {
   daysInMonth,
   minutesOf,
   toClinicDate,
-  toClinicTime,
   weekdayOf,
   zonedToUtc,
   clockOf,
@@ -29,6 +28,7 @@ import type {
   SubmitResult,
 } from "../repository";
 import type { Appointment, Closure, Practitioner, Service, ServiceId } from "../schemas";
+import { openStateAt } from "../opening";
 import { pick } from "./localize";
 import {
   seedBeforeAfter,
@@ -230,26 +230,8 @@ export function createDemoRepo(options: DemoRepoOptions = {}): Repository {
     async getOpenState(): Promise<OpenState> {
       const now = clock();
       const today = toClinicDate(now);
-      const minutesNow = minutesOf(toClinicTime(now));
-      const closedToday = closuresBetween(today, today, "en").length > 0;
-      const rangesFor = (date: string) =>
-        closuresBetween(date, date, "en").length > 0
-          ? []
-          : (seedHours[String(weekdayOf(date)) as keyof typeof seedHours] ?? []);
-      const todayRanges = closedToday ? [] : rangesFor(today);
-      const current = todayRanges.find(
-        (r) => minutesNow >= minutesOf(r.start) && minutesNow < minutesOf(r.end),
-      );
-      if (current) return { isOpenNow: true, closesAt: current.end, todayRanges };
-      const laterToday = todayRanges.find((r) => minutesOf(r.start) > minutesNow);
-      if (laterToday)
-        return { isOpenNow: false, opensAt: { date: today, time: laterToday.start }, todayRanges };
-      for (let i = 1; i <= 14; i++) {
-        const date = addDays(today, i);
-        const first = rangesFor(date)[0];
-        if (first) return { isOpenNow: false, opensAt: { date, time: first.start }, todayRanges };
-      }
-      return { isOpenNow: false, todayRanges };
+      const closedDates = closuresBetween(today, addDays(today, 14), "en").map((c) => c.date);
+      return openStateAt({ hours: seedHours, closedDates, now });
     },
 
     async getMonthAvailability({ serviceId, practitionerId, month }) {

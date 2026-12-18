@@ -1,0 +1,128 @@
+@use "abstracts" as *;
+
+.siteFooter {
+  position: relative;
+  overflow: hidden;
+  background-color: color(page);
+  color: color(text);
+  // Room for the sticky phone bar on small screens.
+  padding-block-end: space(20);
+
+  @include mq(lg) {
+    padding-block-end: 0;
+  }
+}
+
+.siteFooterEdge {
+  margin-block-end: space(4);
+}
+
+.siteFooterGrid {
+  display: grid;
+  gap: space(10);
+  grid-template-columns: 1fr;
+
+  @include mq(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include mq(lg) {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+.siteFooterAbout,
+.siteFooterColumn {
+  @include flex(column, flex-start, flex-start, space(2));
+}
+
+.siteFooterName {
+  font-family: font(display);
+  font-size: rem(40);
+  font-style: italic;
+  font-weight: 350;
+  line-height: 1;
+}
+
+.siteFooterText {
+  margin: 0;
+  max-inline-size: rem(300);
+  color: color(textMuted);
+}
+
+.siteFooterHeading {
+  margin: 0 0 space(1);
+  font-family: font(text);
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.siteFooterAddress {
+  font-style: normal;
+}
+
+.siteFooterHours {
+  display: grid;
+  gap: space(1);
+  margin: 0;
+}
+
+.siteFooterHoursRow {
+  display: grid;
+  grid-template-columns: rem(84) auto;
+  gap: space(2);
+}
+
+.siteFooterHoursTime {
+  margin: 0;
+}
+
+.siteFooterLink,
+.siteFooterTextButton {
+  @include flex(row, center);
+  min-block-size: rem(44);
+  color: inherit;
+  text-decoration: none;
+  border-radius: radius(xs);
+
+  @include on-hover {
+    color: color(accent);
+    text-decoration: underline;
+  }
+
+  @include focus-ring(0);
+}
+
+.siteFooterGiant {
+  display: block;
+  font-family: font(display);
+  font-size: fluid(90, 240);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: color(surfaceRaised);
+  user-select: none;
+
+  &::before {
+    content: attr(data-word);
+  }
+}
+
+.siteFooterBottom {
+  @include flex(row, center, space-between, space(2) space(6), wrap);
+  padding-block: space(4) space(7);
+  border-block-start: rem(1) solid color(border);
+  color: color(textMuted);
+  @include text(small);
+}
+
+.siteFooterSmall {
+  margin: 0;
+}
+
+.siteFooterLegal {
+  @include flex(row, center, flex-start, 0 space(5), wrap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -15,14 +15,14 @@ Status column: `todo` · `doing` · `done`
 
 | Item                                                                                           | Pri   | Size | Status |
 | ---------------------------------------------------------------------------------------------- | ----- | ---- | ------ |
-| npm workspaces root, `.nvmrc` 22, `engines`                                                    | MUST  | S    | todo   |
-| Next 16 app, React 19, versions pinned, TS strict                                              | MUST  | S    | todo   |
-| `.gitignore`, `.editorconfig`, Prettier, ESLint flat config                                    | MUST  | S    | todo   |
-| vitest + Testing Library + jsdom                                                               | MUST  | S    | todo   |
-| Playwright + axe config (360/768/1440, light/dark, en/ar projects)                             | MUST  | M    | todo   |
-| Scripts: `dev`, `build`, `check`, `setup`, `package`, `build:release`                          | MUST  | M    | todo   |
-| `check-i18n` (key parity, `needsTranslation` strict in release)                                | MUST  | S    | todo   |
-| `check-leaks` (assistant names, lorem, example.com, placeholder phones, TODO rule)             | MUST  | S    | todo   |
+| npm workspaces root, `.nvmrc` 22, `engines`                                                    | MUST  | S    | done   |
+| Next 16 app, React 19, versions pinned, TS strict                                              | MUST  | S    | done   |
+| `.gitignore`, `.editorconfig`, Prettier, ESLint flat config                                    | MUST  | S    | done   |
+| vitest + Testing Library + jsdom                                                               | MUST  | S    | done   |
+| Playwright + axe config (360/768/1440, light/dark, en/ar projects)                             | MUST  | M    | done   |
+| Scripts: `dev`, `build`, `check`, `setup`, `package`, `build:release`                          | MUST  | M    | done   |
+| `check-i18n` (key parity, `needsTranslation` strict in release)                                | MUST  | S    | done   |
+| `check-leaks` (assistant names, lorem, example.com, placeholder phones, TODO rule)             | MUST  | S    | done   |
 | `check-placeholders` (fails `build:release` while any remain)                                  | MUST  | S    | todo   |
 | `check-scss` (raw values, `!important`, IDs, tags, physical props, animated props, line count) | MUST  | M    | todo   |
 | `env.ts` + `.env.example`, zero secrets for demo, weak-secret refusal in prod                  | MUST  | S    | todo   |

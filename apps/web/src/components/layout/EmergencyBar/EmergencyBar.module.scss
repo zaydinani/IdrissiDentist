@@ -1,0 +1,35 @@
+@use "abstracts" as *;
+
+.emergencyBar {
+  background-color: color(page);
+  color: color(text);
+  @include text(small);
+}
+
+.emergencyBarInner {
+  @include flex(row, center, center, space(1) space(5), wrap);
+  padding-block: space(1);
+  text-align: center;
+}
+
+.emergencyBarText {
+  margin: 0;
+}
+
+.emergencyBarLinks {
+  @include flex(row, center, center, space(4));
+}
+
+.emergencyBarLink {
+  @include flex(row, center, center, space(1));
+  min-block-size: rem(44);
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+
+  @include on-hover {
+    text-decoration-thickness: rem(2);
+  }
+
+  @include focus-ring(0);
+}

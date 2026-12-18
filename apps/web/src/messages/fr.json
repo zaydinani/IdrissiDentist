@@ -39,7 +39,12 @@
     "label": "Language",
     "en": "English",
     "fr": "Français",
-    "ar": "العربية"
+    "ar": "العربية",
+    "short": {
+      "en": "EN",
+      "fr": "FR",
+      "ar": "ع"
+    }
   },
   "form": {
     "required": "Required",
@@ -161,5 +166,61 @@
   "home": {
     "placeholderNote": "The home page is built in step 5. Open the component kit to review the shared pieces.",
     "kitLink": "Open the component kit"
+  },
+  "emergency": {
+    "label": "Emergencies",
+    "toothache": "Toothache?",
+    "callNow": "Call now",
+    "openUntil": "open today until {time}",
+    "opensToday": "closed now, opens today at {time}",
+    "opensTomorrow": "closed now, opens tomorrow at {time}",
+    "opensOn": "closed now, opens {day} at {time}"
+  },
+  "header": {
+    "home": "{name}, home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Menu"
+  },
+  "footer": {
+    "about": "{name}. Calm, clear dental care in central {city} since {year}.",
+    "visit": "Visit",
+    "contact": "Contact",
+    "clinic": "Clinic",
+    "hours": "Opening hours",
+    "closed": "Closed",
+    "payment": "Payment at the clinic: {methods}",
+    "methods": {
+      "cash": "cash",
+      "card": "card",
+      "cheque": "cheque"
+    },
+    "legal": "Legal notice & terms",
+    "privacy": "Privacy & cookies",
+    "cookieSettings": "Cookie settings",
+    "languages": "Languages",
+    "map": "Open in a map"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "We use essential cookies to run the site and your booking. With your OK, we also count visits anonymously to improve the site.",
+    "accept": "Allow visit counting",
+    "reject": "Essential only",
+    "settings": "Settings",
+    "save": "Save choice",
+    "essential": "Essential",
+    "essentialHint": "Language, theme and booking. Always on.",
+    "analytics": "Visit counting",
+    "analyticsHint": "Anonymous page counts. Off unless you allow it.",
+    "policy": "Read the cookie policy"
+  },
+  "intro": {
+    "skip": "Skip intro"
+  },
+  "stickyBar": {
+    "label": "Quick actions"
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb"
   }
 }

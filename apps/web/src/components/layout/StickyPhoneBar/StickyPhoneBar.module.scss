@@ -1,0 +1,31 @@
+@use "abstracts" as *;
+
+.stickyPhoneBar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: z(sticky);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: space(3);
+  padding: space(3) space(4) calc(space(3) + env(safe-area-inset-bottom));
+  background-color: color(surface);
+  box-shadow: shadow(raised);
+  opacity: 0;
+  transform: translateY(100%);
+
+  @include mq(lg) {
+    display: none;
+  }
+
+  @include motion-ok {
+    transition:
+      transform duration(base) ease(out),
+      opacity duration(base) ease(out);
+  }
+}
+
+.stickyPhoneBarIsVisible {
+  opacity: 1;
+  transform: none;
+}

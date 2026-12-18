@@ -7,6 +7,21 @@ versions follow semantic versioning.
 
 ### Added
 
+- Global layout: emergency bar with live open/closed state, header (wordmark, nav with
+  smile underline, EN · FR · ع switch that keeps the page, theme toggle, Book), phone menu
+  (native modal dialog), sticky Call / Book bar on phones, footer (mirrored smile edge,
+  hours from the repository, contact, links, payment line, watermark), cookie banner
+  (first-party consent cookie, settings, reopen from footer), intro loader (first visit
+  per session, Skip, off with reduced motion), breadcrumbs.
+- Readex Pro (Arabic) font, loaded on /ar only.
+- Layout e2e tests: language switch, emergency bar, intro once per session, cookie choice,
+  phone menu focus handling.
+
+### Changed
+
+- `brand.config.ts` is plain typed data; its zod schema lives in `lib/brand/schema.ts`
+  and runs on the server, so zod no longer ships to the browser.
+
 - Planning: code plan (`roadmap/00-code-plan.md`), front-end backlog (`docs/finalFE.md`),
   decisions log (`docs/decisions.md`), source briefs and the approved home design.
 - npm workspaces with `apps/web` on Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3 strict.

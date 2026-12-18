@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
-import { THEME_STORAGE_KEY } from "@/lib/security/theme-script";
+import { THEME_STORAGE_KEY } from "@/lib/security/storage-keys";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./ThemeToggle.module.scss";
 

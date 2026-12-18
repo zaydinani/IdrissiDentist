@@ -1,0 +1,135 @@
+@use "abstracts" as *;
+
+// Hidden unless the head script marked this as the session's first visit.
+.introLoader {
+  display: none;
+}
+
+:global(html[data-intro]) .introLoader {
+  position: fixed;
+  inset: 0;
+  z-index: z(modal);
+  display: block;
+  cursor: pointer;
+  // Only the halves catch clicks, so nothing blocks the page once they have moved away.
+  pointer-events: none;
+}
+
+.introLoaderTop,
+.introLoaderBottom {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 50.5%;
+  background-color: color(page);
+  pointer-events: auto;
+}
+
+.introLoaderTop {
+  inset-block-start: 0;
+}
+
+.introLoaderBottom {
+  inset-block-end: 0;
+  @include flex(column, center, flex-end);
+  padding-block-end: space(8);
+}
+
+.introLoaderSkip {
+  @include touch-target;
+  padding-inline: space(5);
+  border-radius: radius(pill);
+  color: color(text);
+  font-weight: 700;
+
+  @include on-hover {
+    background-color: color(surface);
+  }
+
+  @include focus-ring(0);
+}
+
+.introLoaderLine {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: fluid(180, 320);
+  block-size: fluid(22, 38);
+  color: color(text);
+  transform: translate(-50%, -60%);
+}
+
+.introLoaderClip {
+  display: block;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.introLoaderSvg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+}
+
+// Timeline: line draws (fast → ~0.8s), fades, halves split (0.9s → ~1.54s).
+@include motion-ok {
+  .introLoaderClip {
+    animation: introClip duration(slow) ease(out) duration(fast) both;
+  }
+
+  .introLoaderSvg {
+    animation: introSvg duration(slow) ease(out) duration(fast) both;
+  }
+
+  .introLoaderLine {
+    animation: introFade duration(fast) ease(out) duration(draw) both;
+  }
+
+  .introLoaderTop {
+    animation: introUp duration(slow) ease(inOut) duration(draw) both;
+  }
+
+  .introLoaderBottom {
+    animation: introDown duration(slow) ease(inOut) duration(draw) both;
+  }
+}
+
+@include reduced-motion {
+  :global(html[data-intro]) .introLoader {
+    display: none;
+  }
+}
+
+@keyframes introClip {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes introSvg {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes introFade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes introUp {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes introDown {
+  to {
+    transform: translateY(100%);
+  }
+}

@@ -1,62 +1,14 @@
-import { z } from "zod";
+// Relative on purpose: next.config.ts loads this file and does not resolve "@/".
+import type { Brand } from "./lib/brand/schema";
 
 /**
  * One file a buyer edits to make the template theirs: identity, contact and switches.
  * Hours, practitioners and treatments live in the data layer because the dashboard edits them.
  */
-const brandSchema = z.object({
-  name: z.string().min(1),
-  shortName: z.string().min(1),
-  tagline: z.string(),
-  locales: z.tuple([z.literal("en"), z.literal("fr"), z.literal("ar")]),
-  defaultLocale: z.literal("en"),
-  timeZone: z.literal("Africa/Casablanca"),
-  contact: z.object({
-    /** E.164, no spaces. Shown formatted by lib/utils/phone. */
-    phone: z.string().regex(/^\+\d{8,15}$/),
-    whatsapp: z.string().regex(/^\+\d{8,15}$/),
-    email: z.string().min(3),
-  }),
-  address: z.object({
-    street: z.string(),
-    floor: z.string(),
-    district: z.string(),
-    city: z.string(),
-    postalCode: z.string(),
-    country: z.string().length(2),
-    geo: z.object({ lat: z.number(), lng: z.number() }),
-    mapUrl: z.string(),
-  }),
-  openedYear: z.number().int(),
-  languagesSpoken: z.array(z.enum(["darija", "fr", "ar", "en", "es"])),
-  insurance: z.array(z.string()),
-  payment: z.object({
-    onSiteOnly: z.literal(true),
-    methods: z.array(z.enum(["cash", "card"])),
-  }),
-  booking: z.object({
-    windowWeeks: z.number().int().min(1).max(26),
-    cancelCutoffHours: z.number().int().min(1),
-    noteMaxLength: z.number().int().max(500),
-    firstAvailable: z.boolean(),
-  }),
-  features: z.object({
-    showBeforeAfter: z.boolean(),
-    showTestimonials: z.boolean(),
-    introLoader: z.boolean(),
-  }),
-  social: z.object({
-    facebook: z.string().nullable(),
-    instagram: z.string().nullable(),
-  }),
-  /** True while contact details are template values; build:release fails until replaced. */
-  placeholder: z.boolean(),
-});
-
-export type Brand = z.infer<typeof brandSchema>;
+export type { Brand };
 export type Locale = Brand["locales"][number];
 
-export const brand: Brand = brandSchema.parse({
+export const brand: Brand = {
   name: "Cabinet Dentaire Dr. Idrissi",
   shortName: "Idrissi",
   tagline: "Cabinet dentaire",
@@ -86,4 +38,4 @@ export const brand: Brand = brandSchema.parse({
   features: { showBeforeAfter: true, showTestimonials: true, introLoader: true },
   social: { facebook: null, instagram: null },
   placeholder: true,
-});
+};

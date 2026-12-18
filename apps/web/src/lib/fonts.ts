@@ -2,8 +2,7 @@ import localFont from "next/font/local";
 
 /**
  * Self-hosted, committed font files (OFL, see CREDITS), so builds work offline.
- * Readex Pro (Arabic) is applied on /ar only; until its file is added, Arabic falls back
- * to the system Arabic stack defined in base/_typography.scss.
+ * Readex Pro (Arabic) is applied on /ar only.
  */
 export const fraunces = localFont({
   src: [
@@ -20,4 +19,16 @@ export const figtree = localFont({
   variable: "--font-text-latin",
   display: "swap",
   fallback: ["system-ui", "Segoe UI", "Roboto", "sans-serif"],
+});
+
+/**
+ * Arabic only. Not preloaded: the browser fetches it the first time Arabic text renders,
+ * so /en and /fr never download it.
+ */
+export const readexPro = localFont({
+  src: [{ path: "../styles/fonts/readex-pro-arabic.woff2", weight: "300 600", style: "normal" }],
+  variable: "--font-arabic-local",
+  display: "swap",
+  preload: false,
+  fallback: ["Segoe UI", "Tahoma", "sans-serif"],
 });

@@ -1,0 +1,66 @@
+@use "abstracts" as *;
+
+.siteHeader {
+  position: relative;
+  z-index: z(raised);
+  background-color: color(page);
+  color: color(text);
+}
+
+.siteHeaderInner {
+  @include flex(row, center, space-between, space(4));
+  padding-block: space(4);
+
+  @include mq(lg) {
+    gap: space(8);
+    padding-block: space(5);
+  }
+}
+
+.siteHeaderHome {
+  @include flex(row, center);
+  min-block-size: rem(44);
+  color: inherit;
+  text-decoration: none;
+  border-radius: radius(xs);
+
+  @include focus-ring;
+}
+
+.siteHeaderNav {
+  display: none;
+
+  @include mq(lg) {
+    display: flex;
+  }
+}
+
+.siteHeaderActions {
+  @include flex(row, center, flex-end, space(2));
+
+  @include mq(lg) {
+    gap: space(4);
+  }
+}
+
+.siteHeaderLanguages {
+  display: none;
+
+  @include mq(lg) {
+    display: flex;
+  }
+}
+
+.siteHeaderBook {
+  display: none;
+
+  @include mq(sm) {
+    display: inline-flex;
+  }
+}
+
+.siteHeaderMenu {
+  @include mq(lg) {
+    display: none;
+  }
+}

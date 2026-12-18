@@ -6,7 +6,6 @@ import { Section } from "@/components/layout/Section/Section";
 import { Button } from "@/components/ui/Button/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow/Eyebrow";
 import { Heading } from "@/components/ui/Heading/Heading";
-import { Wordmark } from "@/components/ui/Wordmark/Wordmark";
 import styles from "./page.module.scss";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -26,7 +25,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <Section tone="ink" spacing="lg">
       <div className={styles.homeHolding}>
-        <Wordmark />
         <Eyebrow>{home.hero.eyebrow}</Eyebrow>
         <Heading level={1} size="display" headline={home.hero.headline} smile />
         <p className={styles.homeIntro}>{home.hero.intro}</p>

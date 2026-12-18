@@ -56,3 +56,13 @@
   outline: rem(2) solid color(focus);
   outline-offset: rem(2);
 }
+
+.toggleText {
+  @include flex(column, flex-start, flex-start, space(1));
+  flex: 1;
+}
+
+.toggleHint {
+  @include text(small);
+  color: color(textMuted);
+}

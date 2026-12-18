@@ -4,7 +4,7 @@
 :root {
   --font-display: var(--font-display-latin), Georgia, serif;
   --font-text: var(--font-text-latin), system-ui, sans-serif;
-  --font-arabic: "Readex Pro", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+  --font-arabic: var(--font-arabic-local), "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
 }
 
 html {
@@ -52,4 +52,11 @@ em {
   em {
     font-style: normal;
   }
+}
+
+// Latin names inside Arabic pages (wordmark, footer name) keep the brand fonts.
+:lang(ar) [lang="fr"],
+:lang(ar) [lang="en"] {
+  --font-display: var(--font-display-latin), Georgia, serif;
+  --font-text: var(--font-text-latin), system-ui, sans-serif;
 }

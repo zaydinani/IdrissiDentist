@@ -1,0 +1,57 @@
+@use "abstracts" as *;
+
+.cookieBanner {
+  position: fixed;
+  inset-inline: space(3);
+  inset-block-end: space(3);
+  z-index: z(overlay);
+  @include flex(column, stretch, flex-start, space(3));
+  max-inline-size: rem(440);
+  padding: space(5);
+  border-radius: radius(md);
+  background-color: color(surface);
+  color: color(text);
+  box-shadow: shadow(raised);
+
+  @include mq(sm) {
+    inset-inline: space(6) auto;
+    inset-block-end: space(6);
+  }
+
+  @include motion-ok {
+    animation: cookieBannerIn duration(base) ease(out) both;
+  }
+}
+
+.cookieBannerTitle {
+  margin: 0;
+  @include text(h4);
+}
+
+.cookieBannerText {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}
+
+.cookieBannerLink {
+  color: color(accent);
+  font-weight: 600;
+
+  @include focus-ring(0);
+}
+
+.cookieBannerSettings {
+  @include flex(column, stretch, flex-start, space(3));
+}
+
+.cookieBannerActions {
+  @include flex(row, center, flex-start, space(2), wrap);
+}
+
+@keyframes cookieBannerIn {
+  from {
+    opacity: 0;
+    transform: translateY(space(4));
+  }
+}
