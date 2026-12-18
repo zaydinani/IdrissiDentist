@@ -11,8 +11,13 @@ export function shortName(name: string): string {
  * Work days in the page language: consecutive days become a range ("Mon – Sat"),
  * others are listed ("Tue & Thu"). Weekdays: 0 = Sunday … 6 = Saturday.
  */
-export function formatWorkDays(days: readonly number[], locale: Locale, joiner = " & "): string {
-  const fmt = new Intl.DateTimeFormat(intlLocale[locale], { weekday: "short", timeZone: "UTC" });
+export function formatWorkDays(
+  days: readonly number[],
+  locale: Locale,
+  joiner = " & ",
+  width: "short" | "long" = "short",
+): string {
+  const fmt = new Intl.DateTimeFormat(intlLocale[locale], { weekday: width, timeZone: "UTC" });
   // 1 Jan 2023 was a Sunday, so 1 + n is weekday n.
   const name = (d: number) => fmt.format(new Date(Date.UTC(2023, 0, 1 + d, 12)));
   // Monday-first order, so a Mon–Sat week reads as one range.

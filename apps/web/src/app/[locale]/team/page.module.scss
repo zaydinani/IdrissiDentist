@@ -1,0 +1,61 @@
+@use "abstracts" as *;
+
+.teamIntro {
+  @include text(body);
+  max-inline-size: 40ch;
+}
+
+.teamStripSection {
+  padding-block-end: space(4);
+}
+
+.teamDivider {
+  margin-block-start: space(12);
+}
+
+.teamDesk {
+  @include flex(column, stretch, flex-start, space(8));
+}
+
+.teamDeskHead {
+  @include flex(row, flex-end, space-between, space(3) space(10), wrap);
+}
+
+.teamDeskIntro {
+  @include text(small);
+  max-inline-size: 36ch;
+  color: color(textMuted);
+}
+
+.teamDeskGrid {
+  display: grid;
+  gap: space(4);
+
+  @include mq(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.teamDeskLanguages {
+  @include text(caption);
+  font-weight: 600;
+}
+
+.teamTogether {
+  display: grid;
+  gap: space(8);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: space(16);
+    align-items: start;
+  }
+}
+
+.teamTogetherHead {
+  @include flex(column, flex-start, flex-start, space(4));
+}
+
+.teamTogetherTitle {
+  font-weight: 400;
+}

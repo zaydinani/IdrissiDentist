@@ -352,6 +352,7 @@ export const clinic: PagesContent["clinic"] = {
     eyebrow: "Opening hours",
     headline: { before: "Open ", accent: "six days", after: "\na week" },
     text: "Outside these hours, call for emergencies: the message tells you what to do.",
+    closedDay: "Closed · emergencies by phone",
     closureLabel: "Upcoming closure",
     closureText: "Closed on {date} for {reason}.",
     closureNote: "Updated from the dashboard.",

@@ -1,0 +1,28 @@
+@use "abstracts" as *;
+
+.infoRows {
+  border-block-start: rem(1) solid color(border);
+}
+
+.infoRowsRow {
+  display: grid;
+  gap: space(1);
+  padding-block: space(4);
+  border-block-end: rem(1) solid color(border);
+
+  @include mq(sm) {
+    grid-template-columns: rem(110) minmax(0, 1fr);
+    gap: space(5);
+  }
+}
+
+.infoRowsLabel {
+  @include text(eyebrow);
+  padding-block-start: space(0.5);
+  color: color(accent);
+}
+
+.infoRowsText {
+  @include text(small);
+  color: color(textMuted);
+}

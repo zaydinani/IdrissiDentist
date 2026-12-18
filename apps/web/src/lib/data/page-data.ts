@@ -38,6 +38,24 @@ export function buildHoursRows(hours: WeeklyHours, locale: Locale, closedText: s
   }));
 }
 
+/** One row per weekday, Monday first, with full day names (clinic page). */
+export function buildDailyHoursRows(
+  hours: WeeklyHours,
+  locale: Locale,
+  closedText: string,
+): HoursRow[] {
+  const fmt = new Intl.DateTimeFormat(intlLocale[locale], { weekday: "long", timeZone: "UTC" });
+  // 1 Jan 2023 was a Sunday, so 1 + n is weekday n.
+  return [1, 2, 3, 4, 5, 6, 0].map((d) => {
+    const ranges = hours[String(d) as keyof WeeklyHours] ?? [];
+    return {
+      days: [d],
+      label: fmt.format(new Date(Date.UTC(2023, 0, 1 + d, 12))),
+      value: ranges.length ? ranges.map((r) => `${r.start}–${r.end}`).join(" · ") : closedText,
+    };
+  });
+}
+
 /**
  * The next free days for a treatment, first time of each, as shortcuts into /book
  * (step 5: details, since treatment, dentist, day and time are already chosen).

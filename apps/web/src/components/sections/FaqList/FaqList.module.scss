@@ -37,6 +37,11 @@
   font-weight: 500;
 }
 
+.faqListSerif .faqListQuestion {
+  font-family: font(display);
+  font-size: fluid(19, 23);
+}
+
 .faqListCategory {
   @include text(eyebrow);
   color: color(accent);

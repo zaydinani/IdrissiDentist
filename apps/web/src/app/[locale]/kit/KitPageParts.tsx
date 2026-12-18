@@ -11,7 +11,10 @@ import { Section } from "@/components/layout/Section/Section";
 import { CallCard } from "@/components/sections/CallCard/CallCard";
 import { CareLinkCards } from "@/components/sections/CareLinkCards/CareLinkCards";
 import { CtaBand } from "@/components/sections/CtaBand/CtaBand";
-import { DentistCard } from "@/components/sections/DentistCard/DentistCard";
+import { DentistProfile } from "@/components/sections/DentistProfile/DentistProfile";
+import { PanelCard } from "@/components/sections/PanelCard/PanelCard";
+import { PhotoMosaic } from "@/components/sections/PhotoMosaic/PhotoMosaic";
+import { TeamStrip } from "@/components/sections/TeamStrip/TeamStrip";
 import { FaqList } from "@/components/sections/FaqList/FaqList";
 import { HoursTable } from "@/components/sections/HoursTable/HoursTable";
 import { InfoColumns } from "@/components/sections/InfoColumns/InfoColumns";
@@ -25,6 +28,8 @@ import { CheckList } from "@/components/ui/CheckList/CheckList";
 import { DateBadge } from "@/components/ui/DateBadge/DateBadge";
 import { DurationTable } from "@/components/ui/DurationTable/DurationTable";
 import { FactGrid } from "@/components/ui/FactGrid/FactGrid";
+import { InfoRows } from "@/components/ui/InfoRows/InfoRows";
+import { MinutesBadge } from "@/components/ui/MinutesBadge/MinutesBadge";
 import { NumberedList } from "@/components/ui/NumberedList/NumberedList";
 import { StatGrid } from "@/components/ui/StatGrid/StatGrid";
 import { TemplateNotice } from "@/components/ui/TemplateNotice/TemplateNotice";
@@ -134,10 +139,10 @@ export async function KitPageParts({ locale }: { locale: Locale }) {
           <AlertBox lead={c.emergencies.redFlag.lead}>{c.emergencies.redFlag.text}</AlertBox>
           <div className={styles.kitGrid}>
             {salma ? (
-              <DentistCard
+              <PanelCard
                 eyebrow={c.treatment.whoDoesIt}
-                name={salma.name}
-                details={salma.role}
+                title={salma.name}
+                text={salma.role}
                 photo={salma.photo}
                 link={{ href: "/team", label: c.treatment.meetTeam }}
               />
@@ -172,14 +177,58 @@ export async function KitPageParts({ locale }: { locale: Locale }) {
               <p className={styles.kitBody}>{salma.bio}</p>
             </PersonCard>
           ) : null}
+          <TeamStrip
+            people={team.map((p) => ({ id: p.id, name: p.name, role: p.role, photo: p.photo }))}
+          />
           <div className={styles.kitGrid}>
-            {desk.map((p) => (
-              <PersonCard key={p.id} name={p.name} role={p.role} photo={p.photo} tone="sage">
-                <p className={styles.kitBody}>{c.team.desk.bios[p.id]}</p>
-              </PersonCard>
+            {desk.map((p, i) => (
+              <PanelCard
+                key={p.id}
+                layout="side"
+                tone={i % 2 === 0 ? "surface" : "sage"}
+                level={3}
+                eyebrow={p.role}
+                title={p.name}
+                text={c.team.desk.bios[p.id] ?? p.bio}
+                photo={p.photo}
+              />
             ))}
           </div>
+          <div className={styles.kitGrid}>
+            <MinutesBadge value={c.firstVisit.badge.value} label={c.firstVisit.badge.label} />
+            <InfoRows rows={c.clinic.gettingHere.rows} />
+          </div>
         </div>
+      </Section>
+
+      {salma ? (
+        <DentistProfile
+          id="kit-profile"
+          eyebrow={c.team.profiles[salma.id]?.eyebrow ?? salma.role}
+          name={salma.name}
+          quote={c.team.profiles[salma.id]?.quote ?? ""}
+          bio={c.team.profiles[salma.id]?.bio ?? salma.bio}
+          facts={[
+            { label: c.team.labels.trainedAt, value: c.team.profiles[salma.id]?.trainedAt ?? "" },
+          ]}
+          book={{
+            href: bookHref({ dentist: salma.id }),
+            label: `${c.team.labels.bookWith} ${shortName(salma.name)}`,
+          }}
+          photo={salma.photo}
+          tone="ink"
+        />
+      ) : null}
+
+      <Section spacing="sm">
+        <PhotoMosaic
+          photos={[
+            c.clinic.photos[0]!,
+            c.clinic.photos[1]!,
+            c.clinic.photos[2]!,
+            c.clinic.photos[3]!,
+          ]}
+        />
       </Section>
 
       <Section spacing="sm">

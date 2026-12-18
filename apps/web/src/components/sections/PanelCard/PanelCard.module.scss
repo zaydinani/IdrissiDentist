@@ -1,0 +1,66 @@
+@use "abstracts" as *;
+
+// Sage panels take the sage page colour; white cards use the surface.
+.panelCard {
+  display: grid;
+  gap: space(5);
+  padding: space(4) space(4) space(6);
+  border-radius: radius(lg);
+  background-color: color(surface);
+  color: color(text);
+
+  &[data-scheme] {
+    background-color: color(page);
+  }
+}
+
+.panelCardStack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panelCardSide {
+  @include mq(sm) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: space(6);
+    padding: space(4) space(6) space(4) space(4);
+  }
+}
+
+.panelCardPhoto {
+  max-inline-size: rem(320);
+
+  .panelCardSide & {
+    max-inline-size: rem(220);
+  }
+}
+
+.panelCardBody {
+  @include flex(column, flex-start, flex-start, space(2));
+  padding-inline: space(2);
+}
+
+.panelCardEyebrow {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.panelCardEyebrowAccent {
+  color: color(accent);
+}
+
+.panelCardTitle {
+  @include text(h3);
+}
+
+.panelCardText {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.panelCardLink {
+  @include flex(row, center, flex-start, space(1));
+  @include text(small);
+  margin-block-start: space(1);
+  font-weight: 600;
+}

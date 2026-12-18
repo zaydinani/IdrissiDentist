@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { Plus } from "lucide-react";
 import { Icon } from "@/components/ui/Icon/Icon";
@@ -20,6 +20,8 @@ export interface FaqListProps {
   idPrefix?: string;
   /** Open this item first (the first one in the design). */
   defaultOpen?: string;
+  /** Questions in the display serif (the FAQ page). */
+  serif?: boolean;
   className?: string;
 }
 
@@ -29,15 +31,28 @@ const hashId = () => decodeURIComponent(window.location.hash.slice(1));
  * Questions as disclosure buttons (aria-expanded + labelled region). Several can be open.
  * A link to /faq#question-id opens that question and scrolls to it.
  */
-export function FaqList({ items, idPrefix = "", defaultOpen, className }: FaqListProps) {
+export function FaqList({
+  items,
+  idPrefix = "",
+  defaultOpen,
+  serif = false,
+  className,
+}: FaqListProps) {
   const [open, setOpen] = useState<ReadonlySet<string>>(
     () => new Set(defaultOpen ? [defaultOpen] : []),
   );
 
+  // Read the latest items through a ref: filtering (FAQ search) must not re-run the
+  // hash effect, or every keystroke would scroll back to the linked question.
+  const itemsRef = useRef(items);
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
   useEffect(() => {
     const openFromHash = () => {
       const id = hashId();
-      const item = items.find((i) => `${idPrefix}${i.id}` === id);
+      const item = itemsRef.current.find((i) => `${idPrefix}${i.id}` === id);
       if (!item) return;
       setOpen((prev) => new Set(prev).add(item.id));
       document.getElementById(id)?.scrollIntoView({ block: "start" });
@@ -45,7 +60,7 @@ export function FaqList({ items, idPrefix = "", defaultOpen, className }: FaqLis
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
-  }, [items, idPrefix]);
+  }, [idPrefix]);
 
   const toggle = (id: string) =>
     setOpen((prev) => {
@@ -56,7 +71,7 @@ export function FaqList({ items, idPrefix = "", defaultOpen, className }: FaqLis
     });
 
   return (
-    <div className={clsx(styles.faqList, className)}>
+    <div className={clsx(styles.faqList, serif && styles.faqListSerif, className)}>
       {items.map((item) => {
         const id = `${idPrefix}${item.id}`;
         const isOpen = open.has(item.id);

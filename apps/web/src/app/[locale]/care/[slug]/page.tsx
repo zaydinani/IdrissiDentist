@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 import { formatDayRange, shortName } from "@/lib/utils/people";
 import { Section } from "@/components/layout/Section/Section";
 import { CareLinkCards } from "@/components/sections/CareLinkCards/CareLinkCards";
-import { DentistCard } from "@/components/sections/DentistCard/DentistCard";
+import { PanelCard } from "@/components/sections/PanelCard/PanelCard";
 import { FaqList } from "@/components/sections/FaqList/FaqList";
 import { InfoColumns } from "@/components/sections/InfoColumns/InfoColumns";
 import { NextTimesBand } from "@/components/sections/NextTimesBand/NextTimesBand";
@@ -176,10 +176,10 @@ export default async function TreatmentPage({ params }: PageProps<"/[locale]/car
       <Section spacing="lg" labelledBy="treatment-faq">
         <div className={styles.treatmentFaq}>
           {dentist ? (
-            <DentistCard
+            <PanelCard
               eyebrow={treatment.whoDoesIt}
-              name={dentist.name}
-              details={[
+              title={dentist.name}
+              text={[
                 dentist.role,
                 formatDayRange(dentist.workDays, locale),
                 dentist.languages.map((c) => home.team.spoken[c] ?? c).join(", "),

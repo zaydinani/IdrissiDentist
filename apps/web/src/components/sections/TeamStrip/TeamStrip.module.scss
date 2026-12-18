@@ -1,0 +1,54 @@
+@use "abstracts" as *;
+
+.teamStrip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(6) space(4);
+  align-items: end;
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: space(5);
+  }
+}
+
+// Staggered heights on wide screens: the arches step down then up, as in the design.
+.teamStripPerson {
+  @include flex(column, stretch, flex-start, space(3));
+
+  @include mq(lg) {
+    &:nth-child(1) {
+      padding-block-start: space(4);
+    }
+
+    &:nth-child(2) {
+      padding-block-end: space(6);
+    }
+
+    &:nth-child(3) {
+      padding-block-start: space(8);
+    }
+
+    &:nth-child(4) {
+      padding-block-end: space(12);
+    }
+  }
+}
+
+.teamStripText {
+  @include flex(column, flex-start, flex-start, space(0.5));
+}
+
+.teamStripName {
+  @include text(h4);
+  font-family: font(display);
+  color: color(text);
+  text-decoration: none;
+
+  @include focus-ring;
+}
+
+.teamStripRole {
+  @include text(caption);
+  color: color(textMuted);
+}

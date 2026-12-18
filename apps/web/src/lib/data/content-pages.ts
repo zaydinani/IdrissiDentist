@@ -222,6 +222,8 @@ const clinicSchema = z.object({
     eyebrow: text,
     headline: headlineSchema,
     text,
+    /** Value on closed days in the week table ("Closed · emergencies by phone"). */
+    closedDay: text,
     closureLabel: text,
     /** "{date}" and "{reason}" are replaced with the next closure from the repository. */
     closureText: text,

@@ -10,6 +10,8 @@ describe("people helpers", () => {
   it("writes work days as a range or a short list", () => {
     expect(formatWorkDays([1, 2, 3, 4, 5, 6], "en")).toBe("Mon – Sat");
     expect(formatWorkDays([2, 4], "en")).toBe("Tue & Thu");
+    expect(formatWorkDays([1, 2, 3, 4, 5, 6], "en", " & ", "long")).toBe("Monday – Saturday");
+    expect(formatWorkDays([2, 4], "en", " & ", "long")).toBe("Tuesday & Thursday");
     expect(formatWorkDays([], "en")).toBe("");
   });
 });

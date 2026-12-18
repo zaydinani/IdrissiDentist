@@ -1,0 +1,150 @@
+@use "abstracts" as *;
+
+// Hero row: big headline + search. Body row: topics + answers.
+.faqBrowser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(8);
+
+  @include mq(lg) {
+    grid-template-columns: rem(220) minmax(0, 1fr);
+    column-gap: space(12);
+    row-gap: space(10);
+  }
+}
+
+.faqBrowserHeading {
+  @include mq(lg) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-inline-size: 60%;
+  }
+}
+
+.faqBrowserSearch {
+  @include flex(column, stretch, flex-start, space(4));
+
+  @include mq(lg) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: end;
+    inline-size: min(100%, rem(400));
+  }
+}
+
+.faqBrowserIntro {
+  @include text(body);
+  color: color(textMuted);
+}
+
+.faqBrowserField {
+  position: relative;
+  @include flex(row, center);
+}
+
+.faqBrowserHidden {
+  @include visually-hidden;
+}
+
+.faqBrowserIcon {
+  position: absolute;
+  inset-inline-start: space(5);
+  color: color(textMuted);
+  pointer-events: none;
+}
+
+.faqBrowserInput {
+  inline-size: 100%;
+  min-block-size: rem(52);
+  padding-block: space(3);
+  padding-inline: space(12) space(5);
+  border: rem(1.5) solid color(text);
+  border-radius: radius(pill);
+  background-color: transparent;
+  color: color(text);
+  @include text(body);
+
+  &::placeholder {
+    color: color(textMuted);
+  }
+
+  @include focus-ring;
+}
+
+.faqBrowserTopics {
+  min-inline-size: 0;
+
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: space(24);
+    align-self: start;
+    padding-block-start: space(3);
+    border-block-start: rem(1.5) solid color(text, 0.7);
+  }
+}
+
+// Phones: topics scroll sideways as one row of chips.
+.faqBrowserTopicList {
+  @include flex(row, stretch, flex-start, space(2));
+  overflow-x: auto;
+  padding-block-end: space(2);
+
+  @include mq(lg) {
+    flex-direction: column;
+    overflow: visible;
+    gap: space(1);
+  }
+}
+
+.faqBrowserTopic {
+  @include flex(row, center, space-between, space(4));
+  @include touch-target;
+  inline-size: 100%;
+  padding-inline: space(4);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+  background-color: color(surface);
+  color: color(text);
+  white-space: nowrap;
+  cursor: pointer;
+  @include text(small);
+
+  @include on-hover {
+    color: color(accent);
+  }
+
+  @include focus-ring;
+
+  @include mq(lg) {
+    border-color: transparent;
+    border-radius: radius(sm);
+    background-color: transparent;
+    white-space: normal;
+    text-align: start;
+  }
+}
+
+.faqBrowserTopicIsActive {
+  &,
+  &:hover {
+    background-color: color(text);
+    color: color(page);
+  }
+}
+
+.faqBrowserCount {
+  @include text(caption);
+  opacity: 0.7;
+}
+
+.faqBrowserResults {
+  min-inline-size: 0;
+  border-block-start: rem(1.5) solid color(text, 0.7);
+}
+
+.faqBrowserEmpty {
+  @include flex(column, flex-start, flex-start, space(2));
+  padding-block: space(10);
+  @include text(body);
+}

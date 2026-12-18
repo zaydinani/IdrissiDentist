@@ -1,0 +1,91 @@
+@use "abstracts" as *;
+
+.clinicFind {
+  @include flex(column, flex-start, flex-start, space(2));
+  font-style: normal;
+}
+
+.clinicAddress {
+  font-family: font(display);
+  font-size: fluid(20, 24);
+  line-height: 1.3;
+  color: color(text);
+}
+
+.clinicInside {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.clinicInsideEyebrow {
+  padding-block-end: space(5);
+  border-block-end: rem(1.5) solid color(text, 0.7);
+  margin-block-end: space(-6);
+}
+
+.clinicHere {
+  padding-block: space(14);
+  background-color: color(page);
+  color: color(text);
+
+  @include mq(lg) {
+    padding-block: space(20);
+  }
+}
+
+.clinicHereGrid {
+  display: grid;
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: space(12);
+  }
+}
+
+.clinicHereText {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.clinicHereActions {
+  @include flex(row, center, flex-start, space(3), wrap);
+}
+
+.clinicMap {
+  align-self: stretch;
+}
+
+.clinicHours {
+  display: grid;
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: space(16);
+  }
+}
+
+.clinicHoursText {
+  @include flex(column, flex-start, flex-start, space(4));
+}
+
+.clinicMuted {
+  @include text(body);
+  max-inline-size: 36ch;
+  color: color(textMuted);
+}
+
+.clinicClosure {
+  @include flex(column, stretch, flex-start, space(1));
+  margin-block-start: space(2);
+  padding: space(4) space(5);
+  border-radius: radius(md);
+  background-color: color(page);
+  color: color(text);
+  @include text(small);
+}
+
+.clinicClosureLabel {
+  @include text(eyebrow);
+  color: color(sageDeep);
+}

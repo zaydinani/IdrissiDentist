@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+.minutesBadge {
+  position: relative;
+  @include flex(column, center, center, space(2));
+  inline-size: fluid(220, 320);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: color(page);
+  color: color(text);
+  text-align: center;
+  box-shadow: shadow(lift);
+}
+
+// The stitched ring sits just inside the edge.
+.minutesBadgeRing {
+  position: absolute;
+  inset: space(3);
+  border: rem(2) dashed color(accent);
+  border-radius: 50%;
+}
+
+.minutesBadgeValue {
+  font-family: font(display);
+  font-size: fluid(72, 104);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.minutesBadgeLabel {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.minutesBadgeSmile {
+  color: color(accent);
+}

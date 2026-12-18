@@ -1,0 +1,98 @@
+@use "abstracts" as *;
+
+.dentistProfile {
+  padding-block: space(14);
+  scroll-margin-block-start: space(20);
+
+  @include mq(lg) {
+    padding-block: space(20);
+  }
+}
+
+.dentistProfileInk {
+  background-color: color(page);
+  color: color(text);
+}
+
+.dentistProfileGrid {
+  display: grid;
+  gap: space(10);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: space(16);
+  }
+}
+
+// On the ink band the photo moves to the end, so the two profiles alternate.
+.dentistProfileInk .dentistProfilePhoto {
+  @include mq(lg) {
+    order: 2;
+  }
+}
+
+.dentistProfilePhoto {
+  max-inline-size: rem(420);
+}
+
+.dentistProfileBody {
+  @include flex(column, flex-start, flex-start, space(5));
+}
+
+.dentistProfileEyebrow {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.dentistProfileName {
+  @include text(display);
+  max-inline-size: 10ch;
+}
+
+.dentistProfileQuote {
+  padding-inline-start: space(5);
+  border-inline-start: rem(3) solid color(accent);
+  font-family: font(display);
+  font-size: fluid(20, 26);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.dentistProfileBio {
+  @include text(body);
+  max-inline-size: 60ch;
+  color: color(textMuted);
+}
+
+.dentistProfileFacts {
+  display: grid;
+  inline-size: 100%;
+  border-block-start: rem(1) solid color(border);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dentistProfileFact {
+  @include flex(column, flex-start, flex-start, space(1));
+  padding-block: space(4);
+  padding-inline-end: space(4);
+
+  @include mq(md) {
+    & + & {
+      padding-inline-start: space(4);
+      border-inline-start: rem(1) solid color(border);
+    }
+  }
+}
+
+.dentistProfileFactLabel {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.dentistProfileFactValue {
+  @include text(small);
+}

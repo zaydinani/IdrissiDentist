@@ -1,0 +1,13 @@
+@use "abstracts" as *;
+
+.faqTop {
+  padding-block: space(8) space(16);
+
+  @include mq(lg) {
+    padding-block-end: space(20);
+  }
+}
+
+.faqBrowser {
+  margin-block-start: space(8);
+}
