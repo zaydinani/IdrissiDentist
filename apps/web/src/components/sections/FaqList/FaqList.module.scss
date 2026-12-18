@@ -1,0 +1,73 @@
+@use "abstracts" as *;
+
+.faqList {
+  @include flex(column, stretch, flex-start);
+  border-block-start: rem(1) solid color(border);
+}
+
+.faqListItem,
+.faqListItemIsOpen {
+  border-block-end: rem(1) solid color(border);
+  // Deep links land below the sticky header.
+  scroll-margin-block-start: space(24);
+}
+
+.faqListHeading {
+  margin: 0;
+}
+
+.faqListButton {
+  @include flex(row, center, space-between, space(4));
+  inline-size: 100%;
+  min-block-size: rem(64);
+  padding: space(5) 0;
+  border: 0;
+  background: none;
+  color: color(text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  @include focus-ring(2);
+}
+
+.faqListQuestion {
+  @include flex(column, flex-start, flex-start, space(1.5));
+  @include text(lead);
+  font-weight: 500;
+}
+
+.faqListCategory {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.faqListIcon {
+  @include flex(row, center, center);
+  flex: none;
+  inline-size: rem(36);
+  block-size: rem(36);
+  border: rem(1.5) solid color(border);
+  border-radius: 50%;
+
+  @include motion-ok {
+    transition: transform duration(base) ease(soft);
+  }
+}
+
+.faqListItemIsOpen .faqListIcon {
+  border-color: color(accent);
+  background-color: color(accent);
+  color: color(onAccent);
+  transform: rotate(45deg);
+}
+
+.faqListAnswer {
+  padding-block-end: space(6);
+}
+
+.faqListAnswerText {
+  margin: 0;
+  max-inline-size: 64ch;
+  color: color(textMuted);
+}

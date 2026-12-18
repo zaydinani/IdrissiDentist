@@ -1,0 +1,80 @@
+@use "abstracts" as *;
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timelineItem,
+.timelineItemIsLast {
+  position: relative;
+  display: grid;
+  grid-template-columns: rem(64) rem(24) minmax(0, 1fr);
+  gap: space(3);
+  padding-block-end: space(7);
+
+  @include mq(md) {
+    grid-template-columns: rem(96) rem(24) minmax(0, 1fr);
+    gap: space(5);
+  }
+}
+
+// The sage rail between dots: centred under the dot column.
+.timelineItem::before {
+  content: "";
+  position: absolute;
+  inset-block: space(6) 0;
+  inset-inline-start: calc(#{rem(64)} + #{space(3)} + #{rem(11)});
+  inline-size: rem(2);
+  background-color: color(sageDeep, 0.3);
+
+  @include mq(md) {
+    inset-inline-start: calc(#{rem(96)} + #{space(5)} + #{rem(11)});
+  }
+}
+
+.timelineItemIsLast {
+  padding-block-end: 0;
+}
+
+.timelineTime {
+  font-family: font(display);
+  font-size: fluid(20, 26);
+  text-align: end;
+}
+
+.timelineDot {
+  position: relative;
+  z-index: z(raised);
+  inline-size: rem(16);
+  block-size: rem(16);
+  margin: space(1.5) auto 0;
+  border: rem(2) solid color(sageDeep);
+  border-radius: 50%;
+  background-color: color(page);
+}
+
+.timelineItemIsLast .timelineTime {
+  color: color(accent);
+}
+
+.timelineItemIsLast .timelineDot {
+  border-color: color(accent);
+  background-color: color(accent);
+}
+
+.timelineBody {
+  @include flex(column, stretch, flex-start, space(1.5));
+}
+
+.timelineTitle {
+  margin: 0;
+  @include text(h4);
+}
+
+.timelineText {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}

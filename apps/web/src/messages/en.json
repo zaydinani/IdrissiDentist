@@ -16,7 +16,9 @@
     "next": "Next",
     "loading": "Loading",
     "learnMore": "Learn more",
-    "placeholderImage": "Placeholder photo"
+    "placeholderImage": "Placeholder photo",
+    "bookTime": "Book {when}",
+    "today": "Today"
   },
   "nav": {
     "label": "Main",
@@ -88,7 +90,15 @@
       "accordion": "Accordion",
       "forms": "Form fields",
       "feedback": "Loading and toasts",
-      "ink": "On a dark band"
+      "ink": "On a dark band",
+      "pageHero": "Page hero",
+      "pageBlocks": "Page blocks",
+      "pageLists": "Steps and lists",
+      "pageBands": "Bands",
+      "people": "People",
+      "hours": "Opening hours and map",
+      "faqList": "Questions with deep links",
+      "legal": "Template notice"
     },
     "demo": {
       "primary": "Book a visit",

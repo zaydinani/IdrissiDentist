@@ -1,0 +1,29 @@
+@use "abstracts" as *;
+
+.templateNotice {
+  @include flex(row, center, flex-start, space(4));
+  padding: space(4) space(5);
+  border-radius: radius(md);
+  background-color: color(accent, 0.08);
+  box-shadow: inset 0 0 0 rem(1) color(accent, 0.25);
+}
+
+.templateNoticeIcon {
+  @include flex(row, center, center);
+  flex: none;
+  inline-size: rem(28);
+  block-size: rem(28);
+  border-radius: 50%;
+  background-color: color(accent);
+  color: color(onAccent);
+  font-weight: 700;
+}
+
+.templateNoticeText {
+  margin: 0;
+  @include text(small);
+}
+
+.templateNoticeLabel {
+  font-weight: 700;
+}

@@ -1,24 +1,26 @@
 import type { SiteContent } from "@/lib/data/content-schema";
-import type { Media } from "@/lib/data/schemas";
-
-/** Page photo slot waiting for a real, licensed photo (shows a tinted frame until then). */
-const slot = (
-  src: string,
-  alt: string,
-  ratio: Media["ratio"],
-  width: number,
-  height: number,
-): Media => ({
-  src,
-  alt,
-  width,
-  height,
-  ratio,
-  placeholder: true,
-  widths: [],
-});
+import { photoSlot } from "@/lib/data/content-media";
+import { book, confirmed, manage } from "./pages/booking";
+import { care, treatment } from "./pages/care";
+import { contact, faq, thankYou } from "./pages/faq";
+import { legal, privacy } from "./pages/legal";
+import { clinic, emergencies, firstVisit, team } from "./pages/visit";
 
 const content: SiteContent = {
+  care,
+  treatment,
+  emergencies,
+  team,
+  firstVisit,
+  clinic,
+  faq,
+  contact,
+  thankYou,
+  book,
+  confirmed,
+  manage,
+  legal,
+  privacy,
   meta: { locale: "en", needsTranslation: false },
   site: {
     title: "Cabinet Dentaire Dr. Idrissi · Tangier",
@@ -63,12 +65,10 @@ const content: SiteContent = {
         label: "No. 01 · Check-ups",
         title: "Check-ups",
         text: "A full look, a clean and a clear plan. Usually one visit.",
-        photo: slot(
+        photo: photoSlot(
           "/images/home/check-up",
           "A patient talking with the dentist during a check-up",
           "3:4",
-          1440,
-          1920,
         ),
       },
       fillings: {
@@ -80,13 +80,7 @@ const content: SiteContent = {
         label: "No. 03 · Orthodontics",
         title: "Braces & aligners",
         text: "Tuesdays and Thursdays, with Dr. Bennani",
-        photo: slot(
-          "/images/home/aligners",
-          "A teenager holding clear aligners",
-          "1:1",
-          1440,
-          1440,
-        ),
+        photo: photoSlot("/images/home/aligners", "A teenager holding clear aligners", "1:1"),
       },
       crowns: {
         label: "No. 04 · Crowns & implants",
@@ -182,12 +176,10 @@ const content: SiteContent = {
       sundayNote: "Closed",
       access: "Paid parking 2 min away · taxis stop at the door",
       directions: "Get directions",
-      photo: slot(
+      photo: photoSlot(
         "/images/home/waiting-room",
         "The clinic's waiting room in warm afternoon light",
         "4:5",
-        1440,
-        1800,
       ),
     },
     booking: {
@@ -197,7 +189,7 @@ const content: SiteContent = {
       reasonLabel: "What is it for?",
       reasons: [
         { id: "check-ups", label: "Check-up" },
-        { id: "fillings", label: "Filling" },
+        { id: "cleaning", label: "Cleaning" },
         { id: "children", label: "Children" },
         { id: "orthodontics", label: "Orthodontics" },
         { id: "emergencies", label: "Toothache" },

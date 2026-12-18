@@ -2,6 +2,8 @@
 
 .heading {
   color: color(text);
+  // Copy marks deliberate line breaks with \n ("Four people,\none way of caring.").
+  white-space: pre-line;
 }
 
 .headingCenter {

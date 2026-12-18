@@ -1,21 +1,17 @@
 import { z } from "zod";
-import { mediaSchema } from "./schemas/common";
+import { headlineSchema } from "./content-headline";
+import { pagesSchema } from "./content-pages";
+import { mediaSchema, serviceIdSchema } from "./schemas/common";
 
 /**
  * Shape of page copy in content/<locale>. Every locale must match it exactly; the
  * loader parses at build time, so a missing field fails the build, not the visitor.
  * Grows page by page (home in step 5, then the other pages).
  */
-export const headlineSchema = z.object({
-  /** Text before the italic clay word. */
-  before: z.string(),
-  /** The one italic clay word (or short phrase). */
-  accent: z.string(),
-  after: z.string(),
-});
-export type Headline = z.infer<typeof headlineSchema>;
+export { headlineSchema, type Headline } from "./content-headline";
 
 export const contentSchema = z.object({
+  ...pagesSchema.shape,
   meta: z.object({
     locale: z.enum(["en", "fr", "ar"]),
     /** True while this locale is a copy of EN waiting for a native translation. */
@@ -132,14 +128,7 @@ export const contentSchema = z.object({
       reasonLabel: z.string(),
       reasons: z.array(
         z.object({
-          id: z.enum([
-            "check-ups",
-            "fillings",
-            "children",
-            "orthodontics",
-            "crowns-implants",
-            "emergencies",
-          ]),
+          id: serviceIdSchema,
           label: z.string(),
         }),
       ),

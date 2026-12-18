@@ -1,0 +1,86 @@
+@use "abstracts" as *;
+
+.timedSteps {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.timedStepsBar {
+  display: flex;
+  gap: space(1.5);
+  block-size: rem(8);
+}
+
+.timedStepsSegment {
+  flex-basis: 0;
+  border-radius: radius(pill);
+  background-color: color(surfaceSoft);
+  transform-origin: 0 50%;
+
+  &[data-tone="1"] {
+    background-color: color(sageDeep, 0.45);
+  }
+
+  &[data-tone="2"] {
+    background-color: color(sageDeep, 0.8);
+  }
+
+  &[data-tone="3"] {
+    background-color: color(accent, 0.65);
+  }
+
+  &[data-tone="4"] {
+    background-color: color(accent);
+  }
+
+  @include motion-ok {
+    animation: timedStepsGrow duration(slow) ease(out) both;
+  }
+}
+
+@keyframes timedStepsGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.timedStepsList {
+  display: grid;
+  gap: space(3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(auto-fit, minmax(rem(150), 1fr));
+  }
+}
+
+.timedStepsCard,
+.timedStepsCardIsLast {
+  @include flex(column, stretch, flex-start, space(2));
+  padding: space(4);
+  border-radius: radius(md);
+  background-color: color(surface);
+  color: color(text);
+}
+
+.timedStepsCardIsLast {
+  background-color: color(page);
+}
+
+.timedStepsMinutes {
+  @include text(caption);
+  font-weight: 700;
+  color: color(textMuted);
+}
+
+.timedStepsTitle {
+  margin: 0;
+  @include text(h4);
+}
+
+.timedStepsText {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}

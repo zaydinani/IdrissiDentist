@@ -144,6 +144,16 @@ export const seedServices: SeedService[] = [
     order: 1,
   },
   {
+    id: "cleaning",
+    name: untranslated("Cleaning"),
+    summary: untranslated("Tartar removed and teeth polished, so your brushing can keep up."),
+    typicalVisits: untranslated("Usually one visit"),
+    durationMinutes: 40,
+    practitionerIds: ["salma-idrissi"],
+    bookableOnline: true,
+    order: 2,
+  },
+  {
     id: "fillings",
     name: untranslated("Fillings & root canals"),
     summary: untranslated("Repair a tooth and keep it, explained step by step."),
@@ -151,7 +161,7 @@ export const seedServices: SeedService[] = [
     durationMinutes: 60,
     practitionerIds: ["salma-idrissi"],
     bookableOnline: true,
-    order: 2,
+    order: 3,
   },
   {
     id: "orthodontics",
@@ -161,7 +171,7 @@ export const seedServices: SeedService[] = [
     durationMinutes: 30,
     practitionerIds: ["youssef-bennani"],
     bookableOnline: true,
-    order: 3,
+    order: 4,
   },
   {
     id: "crowns-implants",
@@ -171,7 +181,7 @@ export const seedServices: SeedService[] = [
     durationMinutes: 60,
     practitionerIds: ["salma-idrissi"],
     bookableOnline: true,
-    order: 4,
+    order: 5,
   },
   {
     id: "children",
@@ -181,7 +191,7 @@ export const seedServices: SeedService[] = [
     durationMinutes: 30,
     practitionerIds: ["salma-idrissi"],
     bookableOnline: true,
-    order: 5,
+    order: 6,
   },
   {
     id: "emergencies",
@@ -191,7 +201,7 @@ export const seedServices: SeedService[] = [
     durationMinutes: 30,
     practitionerIds: ["salma-idrissi"],
     bookableOnline: false,
-    order: 6,
+    order: 7,
   },
 ];
 

@@ -1,0 +1,72 @@
+@use "abstracts" as *;
+
+.infoColumns {
+  background-color: color(page);
+  color: color(text);
+}
+
+.infoColumnsInner {
+  @include flex(column, stretch, flex-start, space(10));
+  padding-block: space(16);
+
+  @include mq(lg) {
+    padding-block: space(20);
+  }
+}
+
+.infoColumnsHead {
+  @include flex(row, flex-end, space-between, space(4) space(12), wrap);
+}
+
+.infoColumnsIntro {
+  margin: 0;
+  max-inline-size: rem(400);
+  @include text(small);
+  color: color(textMuted);
+}
+
+.infoColumnsList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: rem(1) solid color(border);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.infoColumnsItem {
+  @include flex(column, stretch, flex-start, space(2));
+  padding: space(6) 0;
+
+  @include mq(md) {
+    padding-inline: space(6);
+
+    &:first-child {
+      padding-inline-start: 0;
+    }
+
+    & + & {
+      border-inline-start: rem(1) solid color(border);
+    }
+  }
+}
+
+.infoColumnsLabel {
+  margin: 0;
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.infoColumnsTitle {
+  margin: 0;
+  @include text(h3);
+}
+
+.infoColumnsText {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}

@@ -1,0 +1,64 @@
+@use "abstracts" as *;
+
+.factGrid {
+  display: grid;
+  gap: space(3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.factGridThree {
+  @include mq(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.factGridCard {
+  @include flex(column, stretch, flex-start, space(2));
+  padding: space(5) space(6);
+  border-radius: radius(md);
+  background-color: color(surface);
+}
+
+.factGridCardPage {
+  background-color: color(canvas);
+}
+
+.factGridCardSoft {
+  background-color: color(surfaceSoft);
+}
+
+.factGridValue {
+  font-family: font(display);
+  font-size: fluid(26, 32);
+  font-weight: 300;
+  line-height: 1.1;
+  color: color(accent);
+}
+
+.factGridTitle {
+  margin: 0;
+  @include text(h4);
+  font-family: font(text);
+  font-weight: 700;
+}
+
+.factGridTitleItalic {
+  margin: 0;
+  font-family: font(display);
+  font-size: rem(20);
+  font-style: italic;
+  font-weight: 400;
+  color: color(accent);
+}
+
+.factGridText {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}

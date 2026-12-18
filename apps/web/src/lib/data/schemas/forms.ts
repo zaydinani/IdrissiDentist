@@ -52,8 +52,18 @@ export const bookingInputSchema = z
   });
 export type BookingInput = z.infer<typeof bookingInputSchema>;
 
+export const contactTopicSchema = z.enum([
+  "question",
+  "appointment",
+  "insurance",
+  "children",
+  "other",
+]);
+export type ContactTopic = z.infer<typeof contactTopicSchema>;
+
 export const contactInputSchema = z
   .object({
+    topic: contactTopicSchema.default("question"),
     fullName: z.string().trim().min(2, "required").max(80, "tooLong"),
     phone: phoneSchema,
     email: optionalEmail,
@@ -65,7 +75,7 @@ export type ContactInput = z.infer<typeof contactInputSchema>;
 
 export const dataRequestInputSchema = z
   .object({
-    kind: z.enum(["access", "correction", "deletion"]),
+    kind: z.enum(["access", "correction", "deletion", "objection"]),
     fullName: z.string().trim().min(2, "required").max(80, "tooLong"),
     phone: phoneSchema,
     email: optionalEmail,

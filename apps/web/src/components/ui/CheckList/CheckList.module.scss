@@ -1,0 +1,33 @@
+@use "abstracts" as *;
+
+.checkList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkListItem {
+  @include flex(row, flex-start, flex-start, space(3));
+}
+
+.checkListIcon {
+  flex: none;
+  color: color(sageDeep);
+}
+
+.checkListTicks {
+  @include flex(column, stretch, flex-start, space(2.5));
+}
+
+.checkListRows {
+  .checkListItem {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    padding-block: space(3.5);
+    border-block-end: rem(1) solid color(border);
+  }
+
+  .checkListItem:first-child {
+    border-block-start: rem(1) solid color(border);
+  }
+}

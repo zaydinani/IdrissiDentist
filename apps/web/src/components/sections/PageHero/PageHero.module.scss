@@ -1,0 +1,53 @@
+@use "abstracts" as *;
+
+.pageHero {
+  padding-block: space(8) space(10);
+
+  @include mq(lg) {
+    padding-block: space(10) space(14);
+  }
+}
+
+.pageHeroInner {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.pageHeroGrid {
+  display: grid;
+  gap: space(8);
+}
+
+.pageHeroGridSplit {
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: space(12);
+  }
+}
+
+.pageHeroMain {
+  @include flex(column, flex-start, flex-start, space(5));
+}
+
+.pageHeroBody {
+  @include flex(column, flex-start, flex-start, space(5));
+  max-inline-size: rem(560);
+  color: color(textMuted);
+  @include text(lead);
+}
+
+.pageHeroAside {
+  @include flex(column, stretch, flex-start, space(4));
+  color: color(textMuted);
+}
+
+.pageHeroAsideEnd {
+  align-self: end;
+}
+
+.pageHeroAsideCenter {
+  align-self: center;
+}
+
+.pageHeroAsideStart {
+  align-self: start;
+}

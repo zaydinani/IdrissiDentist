@@ -58,6 +58,8 @@ export type Practitioner = z.infer<typeof practitionerSchema>;
 export const appointmentSchema = z.object({
   id: z.string(),
   token: z.string(),
+  /** Short reference shown to people and read over the phone, e.g. IDR-2612-0418. Not a secret. */
+  reference: z.string(),
   serviceId: serviceIdSchema,
   practitionerId: z.string(),
   startsAt: utcInstantSchema,

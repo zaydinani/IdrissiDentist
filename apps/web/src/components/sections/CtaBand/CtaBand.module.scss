@@ -1,0 +1,56 @@
+@use "abstracts" as *;
+
+.ctaBandOuter {
+  padding-block: space(10) space(16);
+}
+
+.ctaBand {
+  position: relative;
+  display: grid;
+  gap: space(6);
+  overflow: hidden;
+  padding: space(10) space(6);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+
+  @include mq(lg) {
+    padding: space(12) space(14);
+  }
+}
+
+.ctaBandCenter {
+  justify-items: center;
+  text-align: center;
+}
+
+.ctaBandSplit {
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.ctaBandSwoosh {
+  position: absolute;
+  inset-block-end: space(-12);
+  inset-inline: 20% 0;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.ctaBandText {
+  position: relative;
+  @include flex(column, stretch, flex-start, space(3));
+}
+
+.ctaBandLead {
+  margin: 0;
+  max-inline-size: rem(560);
+  color: color(textMuted);
+}
+
+.ctaBandActions {
+  position: relative;
+  @include flex(row, center, center, space(3), wrap);
+}

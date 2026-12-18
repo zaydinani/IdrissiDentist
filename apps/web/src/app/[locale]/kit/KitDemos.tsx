@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button/Button";
 import { Checkbox } from "@/components/ui/Checkbox/Checkbox";
 import { Chip } from "@/components/ui/Chip/Chip";
+import { ChipGroup } from "@/components/ui/ChipGroup/ChipGroup";
 import { Field } from "@/components/ui/Field/Field";
 import { Input } from "@/components/ui/Input/Input";
 import { Textarea } from "@/components/ui/Textarea/Textarea";
@@ -113,4 +114,16 @@ export function KitToastDemo({
       <ToastButtons labels={labels} />
     </ToastProvider>
   );
+}
+
+/** ChipGroup is controlled, so the kit needs a small stateful wrapper. */
+export function KitChipGroupDemo({
+  label,
+  options,
+}: {
+  label: string;
+  options: { value: string; label: string }[];
+}) {
+  const [value, setValue] = useState(options[0]?.value ?? "");
+  return <ChipGroup label={label} options={options} value={value} onChange={setValue} />;
 }

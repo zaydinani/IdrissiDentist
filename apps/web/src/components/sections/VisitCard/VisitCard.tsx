@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow/Eyebrow";
 import { Icon } from "@/components/ui/Icon/Icon";
 import { Media } from "@/components/ui/Media/Media";
-import { HoursToday, type HoursRow } from "../HoursToday/HoursToday";
+import { HoursTable, type HoursRow } from "../HoursTable/HoursTable";
 import styles from "./VisitCard.module.scss";
 
 export interface VisitCardProps {
@@ -33,7 +33,7 @@ export function VisitCard({ content, address, hours, mapUrl }: VisitCardProps) {
           <span className={styles.visitCardDistrict}>{address.district}</span>
         </address>
         <div className={styles.visitCardHours}>
-          <HoursToday rows={hours} todayLabel={content.today} />
+          <HoursTable rows={hours} todayLabel={content.today} />
         </div>
         <p className={styles.visitCardAccess}>{content.access}</p>
         <Button href={mapUrl} variant="secondary" icon={<Icon icon={MapPin} size="sm" />}>

@@ -1,0 +1,33 @@
+@use "abstracts" as *;
+
+.callCard {
+  @include flex(column, stretch, flex-start, space(4));
+  padding: space(7);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+
+  @include mq(lg) {
+    padding: space(9);
+  }
+}
+
+.callCardTitle {
+  margin: 0;
+  @include text(h3);
+}
+
+.callCardText {
+  margin: 0;
+  color: color(textMuted);
+}
+
+.callCardActions {
+  @include flex(column, stretch, flex-start, space(3));
+}
+
+.callCardFootnote {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}

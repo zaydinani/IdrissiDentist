@@ -87,3 +87,12 @@
   margin-block-end: space(3);
   font-weight: 600;
 }
+
+// Title for full-bleed demos, aligned with the page container.
+.kitSectionTitleInset {
+  @include text(eyebrow);
+  max-inline-size: rem(1280);
+  margin: space(8) auto space(5);
+  padding-inline: space(5);
+  color: color(textMuted);
+}

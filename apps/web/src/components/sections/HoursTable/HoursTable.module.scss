@@ -1,0 +1,61 @@
+@use "abstracts" as *;
+
+.hoursTable {
+  @include flex(column, stretch, flex-start, space(1));
+  margin: 0;
+}
+
+.hoursTableRow,
+.hoursTableRowIsToday {
+  @include flex(row, baseline, space-between, space(2) space(4), wrap);
+  padding: space(2) space(3);
+  border-radius: radius(xs);
+}
+
+.hoursTableRowIsToday {
+  background-color: color(surface);
+  font-weight: 700;
+}
+
+.hoursTableDays {
+  @include flex(row, center, flex-start, space(2));
+}
+
+.hoursTableTag {
+  padding: 0 space(2);
+  border-radius: radius(pill);
+  background-color: color(accent);
+  color: color(onAccent);
+  @include text(caption);
+  font-weight: 700;
+}
+
+.hoursTableValue {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hoursTableIsTable {
+  gap: 0;
+  border-block-start: rem(1) solid color(text);
+
+  .hoursTableRow,
+  .hoursTableRowIsToday {
+    padding: space(4) space(3);
+    border-radius: 0;
+    border-block-end: rem(1) solid color(border);
+  }
+
+  .hoursTableRowIsToday {
+    border-radius: radius(sm);
+    border-block-end-color: transparent;
+    background-color: color(accent);
+    color: color(onAccent);
+  }
+
+  .hoursTableTag {
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+}

@@ -1,0 +1,55 @@
+@use "abstracts" as *;
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(8) 0;
+  margin: 0;
+  border-block-start: rem(1) solid color(text);
+
+  @include mq(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.statGridItem {
+  @include flex(column, flex-start, flex-start, space(3));
+  padding-block-start: space(7);
+  padding-inline: space(4);
+
+  @include mq(lg) {
+    & + & {
+      border-inline-start: rem(1) solid color(border);
+    }
+  }
+}
+
+.statGridLabel {
+  @include flex(column, flex-start, flex-start, space(3));
+}
+
+.statGridValue,
+.statGridValueAccent {
+  @include text(number);
+}
+
+.statGridValueAccent {
+  color: color(accent);
+}
+
+.statGridUnit {
+  font-size: 0.5em;
+  font-style: italic;
+  color: color(accent);
+}
+
+.statGridTitle {
+  font-weight: 700;
+}
+
+.statGridCaption {
+  margin: 0;
+  max-inline-size: 26ch;
+  @include text(small);
+  color: color(textMuted);
+}

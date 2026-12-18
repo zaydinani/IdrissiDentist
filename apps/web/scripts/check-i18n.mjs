@@ -5,7 +5,7 @@
  * With --strict (build:release): no locale may still be marked needsTranslation, and no
  * seed text may still use untranslated().
  */
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { read, rel, report, walk, webRoot } from "./lib.mjs";
 
@@ -44,15 +44,23 @@ for (const locale of LOCALES.filter((l) => l !== "en")) {
 }
 
 const contentDir = path.join(webRoot, "src/content");
-const enFiles = readdirSync(path.join(contentDir, "en")).sort();
+// Same file tree in every locale (index.ts, pages/care.ts…), compared by relative path.
+const filesIn = (dir) =>
+  existsSync(dir)
+    ? walk(dir, () => true)
+        .map((f) => path.relative(dir, f).split(path.sep).join("/"))
+        .sort()
+    : [];
+const enFiles = filesIn(path.join(contentDir, "en"));
 for (const locale of LOCALES.filter((l) => l !== "en")) {
   const dir = path.join(contentDir, locale);
-  const files = existsSync(dir) ? readdirSync(dir).sort() : [];
+  const files = filesIn(dir);
   for (const f of enFiles)
     if (!files.includes(f)) problems.push(`content/${locale}/${f} is missing`);
   for (const f of files) {
     if (!enFiles.includes(f)) problems.push(`content/${locale}/${f} has no EN source`);
-    else if (/needsTranslation:\s*true/.test(read(path.join(dir, f))))
+    // Still the English copy: flagged needsTranslation, or re-exporting the EN page file.
+    else if (/needsTranslation:\s*true|from "\.\.\/\.\.\/en\//.test(read(path.join(dir, f))))
       (strict ? problems : warnings).push(`content/${locale}/${f} still needs translation`);
   }
 }

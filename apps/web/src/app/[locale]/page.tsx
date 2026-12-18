@@ -3,11 +3,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
 import { getContent } from "@/lib/data/content";
 import { getRepository } from "@/lib/data";
-import { groupWeeklyHours } from "@/lib/data/opening";
+import { bookHref, buildHoursRows } from "@/lib/data/page-data";
 import type { ServiceId } from "@/lib/data/schemas";
 import { intlLocale } from "@/lib/i18n/routing";
 import { addDays, formatClinicDate, toClinicDate } from "@/lib/utils/dates";
-import { formatDayRange, formatWorkDays, shortName } from "@/lib/utils/people";
+import { formatWorkDays, shortName } from "@/lib/utils/people";
 import { formatPhone, telHref, whatsappHref } from "@/lib/utils/phone";
 import { Container } from "@/components/layout/Container/Container";
 import { AboutStatement } from "@/components/sections/AboutStatement/AboutStatement";
@@ -77,18 +77,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         days.map((d) => {
           const weekday = formatClinicDate(d.date, lang, { weekday: "short" });
           const day = formatClinicDate(d.date, lang, { day: "numeric" });
-          const query = new URLSearchParams({
-            service: serviceId,
-            date: d.date,
-            time: d.firstSlot.time,
-          });
           return {
             key: d.date,
             weekday,
             day,
             time: d.firstSlot.time,
             detail: `${nameOf(d.firstSlot.practitionerIds[0])} · ${minutes} min`,
-            href: `/book?${query.toString()}`,
+            href: bookHref({
+              step: 5,
+              treatment: serviceId,
+              dentist: "any",
+              date: d.date,
+              time: d.firstSlot.time,
+            }),
             summary: `${formatClinicDate(d.date, lang, { weekday: "short", day: "numeric" })}, ${d.firstSlot.time}`,
           };
         }),
@@ -109,19 +110,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       ? {
           book: {
             label: `${home.team.bookWith} ${shortName(p.name)}`,
-            href: `/book?practitioner=${p.id}`,
+            href: bookHref({ dentist: p.id }),
           },
         }
       : {}),
   }));
 
-  const hoursRows = groupWeeklyHours(hours).map((g) => ({
-    days: g.days,
-    label: formatDayRange(g.days, locale),
-    value: g.ranges.length
-      ? g.ranges.map((r) => `${r.start}–${r.end}`).join(" · ")
-      : `${home.visit.sundayNote} · ${tFooter("emergencyByPhone")}`,
-  }));
+  const hoursRows = buildHoursRows(
+    hours,
+    locale,
+    `${home.visit.sundayNote} · ${tFooter("emergencyByPhone")}`,
+  );
 
   const phoneHref = telHref(brand.contact.phone);
   const firstVisitMinutes = services.find((s) => s.id === "check-ups")?.durationMinutes ?? 30;

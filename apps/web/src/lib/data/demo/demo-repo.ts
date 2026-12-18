@@ -61,8 +61,17 @@ function rng(seed: number) {
 
 const newToken = () => randomBytes(24).toString("base64url");
 
+/** IDR-<yymm>-<nnnn>, e.g. IDR-2612-0418: short enough to read over the phone. */
+export function bookingReference(store: { bookings: number }, now: Date): string {
+  store.bookings += 1;
+  const yymm = toClinicDate(now).slice(2, 7).replace("-", "");
+  return `IDR-${yymm}-${String(store.bookings).padStart(4, "0")}`;
+}
+
 interface DemoStore {
   appointments: Map<string, Appointment>;
+  /** Counter behind the short booking references. */
+  bookings: number;
   messages: number;
   dataRequests: number;
 }
@@ -75,7 +84,7 @@ export interface DemoRepoOptions {
 }
 
 export function createDemoStore(): DemoStore {
-  return { appointments: new Map(), messages: 0, dataRequests: 0 };
+  return { appointments: new Map(), bookings: 417, messages: 0, dataRequests: 0 };
 }
 
 export function createDemoRepo(options: DemoRepoOptions = {}): Repository {
@@ -286,6 +295,7 @@ export function createDemoRepo(options: DemoRepoOptions = {}): Repository {
       const appointment: Appointment = {
         id: randomUUID(),
         token: newToken(),
+        reference: bookingReference(store, clock()),
         serviceId: service.id,
         practitionerId,
         startsAt: slot.startsAt,
@@ -402,12 +412,13 @@ function seedDemoAppointments(store: DemoStore, now: Date) {
   const make = (token: string, startsAt: Date): Appointment => ({
     id: token,
     token,
+    reference: bookingReference(store, now),
     serviceId: "check-ups",
     practitionerId: "salma-idrissi",
     startsAt: startsAt.toISOString(),
     endsAt: new Date(startsAt.getTime() + 30 * 60_000).toISOString(),
     status: "confirmed",
-    patient: { fullName: "Demo Patient", phone: "+212612345678" },
+    patient: { fullName: "Nadia El Amrani", phone: "+212612345678" },
     reminderLocale: "en",
     consentAt: now.toISOString(),
     createdAt: now.toISOString(),

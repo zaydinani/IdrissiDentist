@@ -29,6 +29,7 @@ import { TextLink } from "@/components/ui/TextLink/TextLink";
 import { TimeBar } from "@/components/ui/TimeBar/TimeBar";
 import { Wordmark } from "@/components/ui/Wordmark/Wordmark";
 import { KitFormDemo, KitToastDemo } from "./KitDemos";
+import { KitPageParts } from "./KitPageParts";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -304,6 +305,8 @@ export default async function KitPage({ params }: PageProps<"/[locale]/kit">) {
         <TimeBar ticks={t.raw("demo.ticks")} label={t("demo.timeLabel")} />
         <SmileLine variant="edge" />
       </Section>
+
+      <KitPageParts locale={locale} />
     </>
   );
 }

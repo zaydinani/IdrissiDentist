@@ -1,0 +1,103 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import clsx from "clsx";
+import { Plus } from "lucide-react";
+import { Icon } from "@/components/ui/Icon/Icon";
+import styles from "./FaqList.module.scss";
+
+export interface FaqListItem {
+  id: string;
+  question: string;
+  answer: string;
+  /** Small clay label above the question (the group, on the FAQ page). */
+  category?: string;
+}
+
+export interface FaqListProps {
+  items: FaqListItem[];
+  /** Prefix for element ids, so two lists on a page never clash. */
+  idPrefix?: string;
+  /** Open this item first (the first one in the design). */
+  defaultOpen?: string;
+  className?: string;
+}
+
+const hashId = () => decodeURIComponent(window.location.hash.slice(1));
+
+/**
+ * Questions as disclosure buttons (aria-expanded + labelled region). Several can be open.
+ * A link to /faq#question-id opens that question and scrolls to it.
+ */
+export function FaqList({ items, idPrefix = "", defaultOpen, className }: FaqListProps) {
+  const [open, setOpen] = useState<ReadonlySet<string>>(
+    () => new Set(defaultOpen ? [defaultOpen] : []),
+  );
+
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = hashId();
+      const item = items.find((i) => `${idPrefix}${i.id}` === id);
+      if (!item) return;
+      setOpen((prev) => new Set(prev).add(item.id));
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [items, idPrefix]);
+
+  const toggle = (id: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  return (
+    <div className={clsx(styles.faqList, className)}>
+      {items.map((item) => {
+        const id = `${idPrefix}${item.id}`;
+        const isOpen = open.has(item.id);
+        return (
+          <div
+            key={item.id}
+            id={id}
+            className={isOpen ? styles.faqListItemIsOpen : styles.faqListItem}
+          >
+            <h3 className={styles.faqListHeading}>
+              <button
+                type="button"
+                id={`${id}-button`}
+                className={styles.faqListButton}
+                aria-expanded={isOpen}
+                aria-controls={`${id}-answer`}
+                onClick={() => toggle(item.id)}
+              >
+                <span className={styles.faqListQuestion}>
+                  {item.category ? (
+                    <span className={styles.faqListCategory}>{item.category}</span>
+                  ) : null}
+                  {item.question}
+                </span>
+                <span className={styles.faqListIcon} aria-hidden="true">
+                  <Icon icon={Plus} size="md" />
+                </span>
+              </button>
+            </h3>
+            <div
+              id={`${id}-answer`}
+              role="region"
+              aria-labelledby={`${id}-button`}
+              className={styles.faqListAnswer}
+              hidden={!isOpen}
+            >
+              <p className={styles.faqListAnswerText}>{item.answer}</p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

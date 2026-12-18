@@ -74,27 +74,3 @@
   stroke-width: var(--shape-stroke);
   stroke-linecap: round;
 }
-
-.aboutStatementStats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: space(8) 0;
-  border-block-start: rem(1) solid color(text);
-
-  > * {
-    padding-block-start: space(7);
-    padding-inline: space(4);
-  }
-
-  @include mq(lg) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-
-    > * + * {
-      border-inline-start: rem(1) solid color(border);
-    }
-  }
-}
-
-.aboutStatementStatAccent {
-  color: color(accent);
-}

@@ -1,0 +1,26 @@
+@use "abstracts" as *;
+
+.dateBadge {
+  @include flex(column, center, center, space(0.5));
+  inline-size: rem(120);
+  block-size: rem(132);
+  padding-block-start: space(4);
+  border-radius: radius(pill) radius(pill) 0 0;
+  background-color: color(accent);
+  color: color(onAccent);
+}
+
+.dateBadgeSmall {
+  @include text(eyebrow);
+}
+
+.dateBadgeDay {
+  font-family: font(display);
+  font-size: rem(52);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dateBadgeHidden {
+  @include visually-hidden;
+}

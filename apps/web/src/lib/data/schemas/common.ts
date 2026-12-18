@@ -39,6 +39,7 @@ export type AppointmentStatus = z.infer<typeof appointmentStatusSchema>;
 
 export const serviceIdSchema = z.enum([
   "check-ups",
+  "cleaning",
   "fillings",
   "children",
   "orthodontics",

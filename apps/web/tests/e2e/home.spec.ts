@@ -37,11 +37,11 @@ test.describe("home", () => {
     const cta = peek.getByRole("link", { name: /^Book / });
     await expect(cta).toHaveAttribute(
       "href",
-      /\/en\/book\?service=check-ups&date=\d{4}-\d{2}-\d{2}&time=\d{2}%3A\d{2}/,
+      /\/en\/book\?step=5&treatment=check-ups&dentist=any&date=\d{4}-\d{2}-\d{2}&time=\d{2}%3A\d{2}/,
     );
 
     await peek.getByRole("button", { name: "Orthodontics" }).click();
-    await expect(cta).toHaveAttribute("href", /service=orthodontics/);
+    await expect(cta).toHaveAttribute("href", /treatment=orthodontics/);
 
     await peek.getByRole("button", { name: "Toothache" }).click();
     await expect(peek.getByText("In pain? Don't wait for a slot.")).toBeVisible();

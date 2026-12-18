@@ -1,0 +1,87 @@
+@use "abstracts" as *;
+
+.nextTimesOuter {
+  padding-block: space(10) space(16);
+}
+
+.nextTimes {
+  position: relative;
+  display: grid;
+  gap: space(6);
+  overflow: hidden;
+  padding: space(8) space(6);
+  border-radius: radius(lg);
+  background-color: color(page);
+  color: color(text);
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    padding: space(10) space(12);
+  }
+}
+
+.nextTimesSwoosh {
+  position: absolute;
+  inset-block-end: space(-12);
+  inset-inline: 0 40%;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.nextTimesText,
+.nextTimesPick {
+  position: relative;
+  @include flex(column, stretch, flex-start, space(3));
+}
+
+.nextTimesLead {
+  margin: 0;
+  @include text(small);
+  color: color(textMuted);
+}
+
+.nextTimesList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: space(2.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nextTimesSlot {
+  @include flex(column, flex-start, flex-start, space(1));
+  min-block-size: rem(64);
+  padding: space(3) space(4);
+  border-radius: radius(sm);
+  // Light chips on the clay band: the sand scheme gives them their own readable palette.
+  background-color: color(page);
+  color: color(text);
+  text-decoration: none;
+
+  @include focus-ring(2);
+
+  @include on-hover {
+    box-shadow: inset 0 0 0 rem(2) color(text);
+  }
+}
+
+.nextTimesDay {
+  @include text(caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: color(accent);
+}
+
+.nextTimesTime {
+  font-family: font(display);
+  font-size: rem(26);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.nextTimesEmpty {
+  margin: 0;
+  font-weight: 600;
+}

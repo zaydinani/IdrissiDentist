@@ -2,7 +2,7 @@ import type { HomeContent } from "@/lib/data/content-schema";
 import { SMILE_PATH, SMILE_VIEWBOX } from "@/lib/brand/smile";
 import { Container } from "@/components/layout/Container/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow/Eyebrow";
-import { Stat } from "@/components/ui/Stat/Stat";
+import { StatGrid } from "@/components/ui/StatGrid/StatGrid";
 import styles from "./AboutStatement.module.scss";
 
 export interface AboutStatementProps {
@@ -42,17 +42,18 @@ export function AboutStatement({ content, numbers }: AboutStatementProps) {
             {content.end}
           </p>
         </div>
-        <div className={styles.aboutStatementStats}>
-          <Stat value={String(numbers.since)} caption={content.stats.since} />
-          <Stat value={String(numbers.dentists)} caption={content.stats.dentists} />
-          <Stat value={String(numbers.languages)} caption={content.stats.languages} />
-          <Stat
-            className={styles.aboutStatementStatAccent}
-            value={String(numbers.firstVisitMinutes)}
-            unit={content.stats.minutesUnit}
-            caption={content.stats.firstVisit}
-          />
-        </div>
+        <StatGrid
+          items={[
+            { value: String(numbers.since), caption: content.stats.since },
+            { value: String(numbers.dentists), caption: content.stats.dentists },
+            { value: String(numbers.languages), caption: content.stats.languages },
+            {
+              value: String(numbers.firstVisitMinutes),
+              unit: content.stats.minutesUnit,
+              caption: content.stats.firstVisit,
+            },
+          ]}
+        />
       </Container>
     </section>
   );
