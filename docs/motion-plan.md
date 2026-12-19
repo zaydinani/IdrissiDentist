@@ -53,7 +53,7 @@ the `/kit` "Reduce motion" switch (`<html data-reduce-motion>`, kept for the ses
 
 "Before" is the photos-round commit (72bac82). LCP on this throttled profile is mostly the photo
 download. Team and Clinic stay slower than before (their page-top arch fades in with the wiggle).
-Lighthouse itself was not run (not installed; needs the owner's OK).
+Lighthouse mobile scores for every key page are in `docs/project-status.md` §4.
 
 New client JS: about 7 KB gzip for the motion layer (reveal observer, lean, loop guard, count-up,
 magnetic, cursor) and about 10 KB for the opening status chunk, within the 50 KB own-code budget

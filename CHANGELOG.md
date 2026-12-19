@@ -7,6 +7,7 @@ versions follow semantic versioning.
 
 ### Added
 
+- `docs/project-status.md`: what is done, measured quality, what is left and what comes next.
 - Photos in every designed slot (24 Pexels photos, one warm grade, one model per person),
   Dr. Idrissi cut out and breaking over the hero arch with a clay shadow, credits in CREDITS.
 - Live opening status wherever the hours appear (emergency bar from tablets up, hero, Clinic
@@ -70,6 +71,9 @@ versions follow semantic versioning.
   space of the booking flow while it loads (layout shift under 0.05 on every page; /ar was
   0.15).
 - The hero cut-out no longer shows the photo-frame tint behind it.
+- /book sends its first step in the first HTML (no loading placeholder), Clinic loads its
+  page-top photos right away, and FAQ and Privacy no longer skip a heading level
+  (Lighthouse mobile ≥95 on every key page).
 
 - The header toggle reapplies the saved theme on 404 and 500, which Next sends without the
   head script.

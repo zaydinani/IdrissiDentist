@@ -16,7 +16,7 @@ booking, in English, French and Arabic (RTL). The clinic is fictional (a case st
 | 6b   | Photos + motion round (photos, live opening status, motion everywhere, extras)                       | **done, waiting for owner OK** |
 | 7    | Admin dashboard (UI on the demo repository)                                                          | not started                    |
 
-Decisions: `docs/decisions.md`. Review screenshots: `npm run screenshots -w apps/web` (server on
+Full status and next steps: `docs/project-status.md`. Decisions: `docs/decisions.md`. Review screenshots: `npm run screenshots -w apps/web` (server on
 port 3100) writes 360/768/1440 × light/dark × LTR/RTL captures to `apps/web/screenshots/`.
 
 ## Run it
@@ -79,8 +79,7 @@ apps/web/
 - Photos are demo placeholders (`placeholder: true`). Slots the designs have no place for were
   left out (Emergencies, team group shot, First visit). The map is a tinted frame with an
   OpenStreetMap link (D-23).
-- Lighthouse has not been run: it is not installed and needs the owner's OK. Lab numbers were
-  measured with Playwright instead (docs/motion-plan.md, "Measured").
+- Lighthouse mobile: every key page meets the targets (`docs/project-status.md` §4).
 - Dashboard motion and staff avatars wait for the dashboard itself.
 - `[Bracketed]` placeholders (address, registration numbers, CNDP number, retention periods)
   stay until a real clinic's details go in; `build:release` fails while any remain.
