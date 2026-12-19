@@ -1,0 +1,190 @@
+{
+  "sources": {
+    "37458347": {
+      "author": "Emily Gaibor",
+      "url": "https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/",
+      "title": "Confident woman in burgundy uniform smiling"
+    },
+    "37458350": {
+      "author": "Emily Gaibor",
+      "url": "https://www.pexels.com/photo/37458350/",
+      "title": "Dentist in burgundy scrubs, arms crossed"
+    },
+    "37458130": {
+      "author": "Emily Gaibor",
+      "url": "https://www.pexels.com/photo/confident-female-dentist-in-a-modern-clinic-37458130/",
+      "title": "Confident female dentist in a modern clinic"
+    },
+    "6812449": {
+      "author": "Pavel Danilyuk",
+      "url": "https://www.pexels.com/photo/6812449/",
+      "title": "Male dentist in a modern clinic holding a folder"
+    },
+    "6812450": {
+      "author": "Pavel Danilyuk",
+      "url": "https://www.pexels.com/photo/dentist-holding-a-file-6812450/",
+      "title": "Dentist holding a file"
+    },
+    "6812508": {
+      "author": "Pavel Danilyuk",
+      "url": "https://www.pexels.com/photo/dentist-sitting-by-desk-and-showing-teeth-on-screen-6812508/",
+      "title": "Dentist sitting by desk and showing teeth on screen"
+    },
+    "6812426": {
+      "author": "Pavel Danilyuk",
+      "url": "https://www.pexels.com/photo/6812426/",
+      "title": "Smiling woman holding a notebook at a dentist office reception"
+    },
+    "6809656": {
+      "author": "Pavel Danilyuk",
+      "url": "https://www.pexels.com/photo/6809656/",
+      "title": "A man and woman at an office reception desk"
+    },
+    "6809636": {
+      "author": "Pavel Danilyuk",
+      "url": "https://www.pexels.com/photo/6809636/",
+      "title": "A grey leather couch and wall art"
+    },
+    "6809642": {
+      "author": "Pavel Danilyuk",
+      "url": "https://www.pexels.com/photo/dental-clinic-with-white-walls-and-gray-floor-6809642/",
+      "title": "Dental clinic with white walls and grey floor"
+    },
+    "6812461": {
+      "author": "Pavel Danilyuk",
+      "url": "https://www.pexels.com/photo/empty-dentist-office-6812461/",
+      "title": "Empty dentist office"
+    },
+    "4269271": {
+      "author": "Cedric Fauntleroy",
+      "url": "https://www.pexels.com/photo/a-receptionist-holding-a-tablet-4269271/",
+      "title": "A receptionist holding a tablet"
+    },
+    "4269360": {
+      "author": "Cedric Fauntleroy",
+      "url": "https://www.pexels.com/photo/4269360/",
+      "title": "Dental assistant showing a teeth model to a patient"
+    },
+    "4269363": {
+      "author": "Cedric Fauntleroy",
+      "url": "https://www.pexels.com/photo/dentist-with-a-patient-4269363/",
+      "title": "Dentist with a patient"
+    },
+    "7800561": {
+      "author": "Nadezhda Moryak",
+      "url": "https://www.pexels.com/photo/girl-in-purple-hoodie-sitting-on-blue-chair-7800561/",
+      "title": "Girl in purple hoodie sitting on blue chair"
+    },
+    "28470229": {
+      "author": "Roberto Junior",
+      "url": "https://www.pexels.com/photo/person-holding-clear-orthodontic-aligner-28470229/",
+      "title": "Person holding clear orthodontic aligner"
+    },
+    "39482498": {
+      "author": "Elmostafa Farouk",
+      "url": "https://www.pexels.com/photo/traditional-moroccan-arch-doorway-in-tangier-39482498/",
+      "title": "Traditional Moroccan arch doorway in Tangier"
+    },
+    "12474261": {
+      "author": "Towfiqu Barbhuiya",
+      "url": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-s-teeth-12474261/",
+      "title": "A close-up shot of a person's teeth"
+    },
+    "39842791": {
+      "author": "silverkblack",
+      "url": "https://www.pexels.com/photo/close-up-of-a-smiling-mouth-showing-teeth-39842791/",
+      "title": "Close-up of a smiling mouth showing teeth"
+    },
+    "7298650": {
+      "author": "Kindel Media",
+      "url": "https://www.pexels.com/photo/close-up-photo-of-person-s-smile-7298650/",
+      "title": "Close-up photo of a person's smile"
+    }
+  },
+  "retouch": {
+    "37458347": [
+      [1330, 2005, 265, 190],
+      [755, 2168, 130, 46]
+    ],
+    "37458350": [
+      [1315, 1945, 285, 195],
+      [778, 2118, 95, 46]
+    ],
+    "37458130": [
+      [1030, 1995, 200, 115],
+      [552, 2060, 205, 46]
+    ]
+  },
+  "images": [
+    {
+      "out": "home/hero-salma-idrissi",
+      "source": "37458347",
+      "ratio": "4:5",
+      "focus": [0.5, 0.52],
+      "zoom": 1,
+      "flip": true,
+      "cutout": true
+    },
+    { "out": "home/check-up", "source": "4269363", "ratio": "3:4", "focus": [0.5, 0.5] },
+    { "out": "home/aligners", "source": "28470229", "ratio": "1:1", "focus": [0.5, 0.42] },
+    { "out": "home/waiting-room", "source": "6809636", "ratio": "4:5", "focus": [0.5, 0.5] },
+    { "out": "care/check-ups", "source": "4269363", "ratio": "3:4", "focus": [0.5, 0.5] },
+    { "out": "care/fillings", "source": "4269360", "ratio": "3:4", "focus": [0.66, 0.5] },
+    { "out": "care/children", "source": "7800561", "ratio": "3:4", "focus": [0.42, 0.5] },
+    { "out": "care/orthodontics", "source": "6812508", "ratio": "3:4", "focus": [0.42, 0.5] },
+    { "out": "care/crowns-implants", "source": "6812461", "ratio": "3:4", "focus": [0.5, 0.55] },
+    {
+      "out": "team/salma-idrissi",
+      "source": "37458350",
+      "ratio": "3:4",
+      "focus": [0.5, 0.42],
+      "zoom": 0.9
+    },
+    { "out": "team/youssef-bennani", "source": "6812449", "ratio": "3:4", "focus": [0.24, 0.5] },
+    { "out": "team/imane", "source": "4269271", "ratio": "3:4", "focus": [0.6, 0.5] },
+    { "out": "team/khadija", "source": "6812426", "ratio": "3:4", "focus": [0.66, 0.5] },
+    {
+      "out": "team/salma-idrissi-explaining",
+      "source": "37458130",
+      "ratio": "4:5",
+      "focus": [0.5, 0.42],
+      "zoom": 0.85
+    },
+    {
+      "out": "team/youssef-bennani-plan",
+      "source": "6812450",
+      "ratio": "4:5",
+      "focus": [0.5, 0.55],
+      "zoom": 0.85
+    },
+    { "out": "first-visit/child", "source": "7800561", "ratio": "3:4", "focus": [0.42, 0.5] },
+    { "out": "clinic/waiting-room", "source": "6809636", "ratio": "3:4", "focus": [0.5, 0.5] },
+    { "out": "clinic/treatment-room", "source": "6809642", "ratio": "4:3", "focus": [0.5, 0.5] },
+    { "out": "clinic/reception", "source": "6809656", "ratio": "4:3", "focus": [0.5, 0.45] },
+    { "out": "clinic/entrance", "source": "39482498", "ratio": "3:4", "focus": [0.5, 0.55] },
+    {
+      "out": "before-after/front-crown-before",
+      "source": "12474261",
+      "ratio": "4:3",
+      "focus": [0.5, 0.5]
+    },
+    {
+      "out": "before-after/front-crown-after",
+      "source": "39842791",
+      "ratio": "4:3",
+      "focus": [0.5, 0.6]
+    },
+    {
+      "out": "before-after/aligners-before",
+      "source": "7298650",
+      "ratio": "4:3",
+      "focus": [0.5, 0.5]
+    },
+    {
+      "out": "before-after/aligners-after",
+      "source": "39842791",
+      "ratio": "4:3",
+      "focus": [0.5, 0.45]
+    }
+  ]
+}

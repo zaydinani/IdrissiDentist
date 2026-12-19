@@ -49,12 +49,39 @@
 
 .homeHeroPhoto {
   position: relative;
-  inline-size: min(100%, rem(360));
+  z-index: z(raised);
+  inline-size: min(78%, rem(360));
+  margin-block-start: space(20);
   margin-inline: auto;
 
   @include mq(lg) {
-    margin-block-start: fluid(-150, -70);
+    inline-size: 100%;
+    margin-block-start: fluid(-70, 10);
   }
+}
+
+// The arch is the frame behind her; she is taller than it, anchored to its bottom edge.
+.homeHeroPortrait {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  block-size: 138%;
+  aspect-ratio: 4 / 5;
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  &:dir(rtl) {
+    // Mirrored so she still turns toward the headline, which now sits on the right.
+    transform: translateX(50%) scaleX(-1);
+  }
+}
+
+.homeHeroPortraitImage {
+  object-fit: contain;
+  object-position: bottom center;
+  background-color: transparent;
+  // A soft warm shadow from the clay accent, never grey.
+  filter: drop-shadow(0 rem(18) rem(32) color-mix(in srgb, color(accent) 38%, transparent));
 }
 
 .homeHeroBadge {

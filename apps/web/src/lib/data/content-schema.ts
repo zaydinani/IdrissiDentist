@@ -34,6 +34,8 @@ export const contentSchema = z.object({
       sideEyebrow: z.string(),
       sideTitle: z.string(),
       trust: z.string(),
+      /** Dr. Idrissi cut out on a transparent background; she breaks over the arch top. */
+      portrait: mediaSchema,
     }),
     about: z.object({
       eyebrow: z.string(),
@@ -91,6 +93,7 @@ export const contentSchema = z.object({
       after: z.string(),
       handle: z.string(),
       withConsent: z.string(),
+      demoImages: z.string(),
     }),
     team: z.object({
       headline: headlineSchema,

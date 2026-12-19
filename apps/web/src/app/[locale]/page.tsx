@@ -132,7 +132,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <JsonLd data={dentistJsonLd(locale, hours, site.description)} />
       <HomeHero
         content={home.hero}
-        photo={team[0]!.photo}
+        photo={home.hero.portrait}
         nextFree={nextFree}
         labels={{ book: tCommon("bookVisit"), call: tCommon("call") }}
         phoneHref={phoneHref}

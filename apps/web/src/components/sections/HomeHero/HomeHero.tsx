@@ -37,9 +37,18 @@ export function HomeHero({ content, photo, nextFree, labels, phoneHref }: HomeHe
           </div>
 
           <div className={styles.homeHeroPhoto} data-reveal="settle">
-            <Arch ratio="4:5" tone="sand" bottom="none">
-              <Media media={photo} sizes="(min-width: 1024px) 360px, 80vw" priority fill />
-            </Arch>
+            <Arch ratio="4:5" tone="sand" bottom="none" />
+            {/* The portrait sits in front of the arch, not inside it, so her head and
+                shoulders can rise over its top edge. */}
+            <div className={styles.homeHeroPortrait}>
+              <Media
+                media={photo}
+                sizes="(min-width: 1024px) 500px, 110vw"
+                priority
+                fill
+                className={styles.homeHeroPortraitImage}
+              />
+            </div>
             {nextFree ? (
               <div className={styles.homeHeroBadge} data-scheme="sand">
                 <RoundBadge

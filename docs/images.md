@@ -1,103 +1,107 @@
-# Images plan (DRAFT, waiting for owner OK)
+# Images
 
-Nothing is downloaded yet. All sources are **Pexels** (Pexels License: free for commercial use,
-no attribution required, but we credit every image anyway). Pexels forbids showing identifiable
-people "in a bad light" or implying they endorse something; naming them as fictional staff of a
-demo clinic is normal stock use, and every photo is `placeholder: true`, so `build:release` fails
-until the buyer replaces it.
+Every photo comes from **Pexels** (Pexels License: free for commercial use). We still credit
+every image, in `apps/web/assets/credits.json` and `CREDITS`. Every demo photo is
+`placeholder: true`, so `build:release` fails until the buyer replaces it. Decisions: D-27 to D-29.
 
-## 1. One model per person
+## 1. One model per person (D-27)
 
-No single free shoot has all four people. The plan uses **three shoots**, one per person or
-pair, so a face never changes between slots. The warm grade (section 4) makes the three shoots
-look like one.
+| Person              | Shoot                                    | Used in                                                   |
+| ------------------- | ---------------------------------------- | --------------------------------------------------------- |
+| Dr. Salma Idrissi   | Emily Gaibor (burgundy scrubs)           | Hero cut-out, team portrait, "in the room", dentist cards |
+| Dr. Youssef Bennani | Pavel Danilyuk                           | Team portrait, "with a plan", orthodontics                |
+| Imane               | Cedric Fauntleroy (woman in grey scrubs) | Team portrait, check-ups, fillings, home check-up tile    |
+| Khadija             | Pavel Danilyuk (same shoot as Bennani)   | Team portrait, clinic reception                           |
 
-| Person                                       | Shoot (recommended)                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Why                                                                                                                                | Other candidates                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Dr. Salma Idrissi** (~40, general dentist) | **A. Emily Gaibor**, 38 shots, burgundy scrubs, plain wall + treatment room: [37458347](https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/), [37458343](https://www.pexels.com/photo/37458343/), [37458350](https://www.pexels.com/photo/37458350/), [37458130](https://www.pexels.com/photo/confident-female-dentist-in-a-modern-clinic-37458130/), [37458351](https://www.pexels.com/photo/female-dentist-in-modern-dental-clinic-37458351/) | Right age, warm and calm, warm-toned scrubs as asked. The plain-wall shots are ideal for the hero cut-out.                         | **B. Juliane Monari** (São Paulo, white coat, already warm, but ~30 and a clinic name on the wall): [20596937](https://www.pexels.com/photo/portrait-of-smiling-woman-in-white-shirt-20596937/), [20596946](https://www.pexels.com/photo/portrait-of-smiling-dentist-in-white-shirt-20596946/), [20596944](https://www.pexels.com/photo/portrait-of-businesswoman-in-dress-sitting-by-desk-20596944/) · **C. iamluisao**, one shot only: [12917343](https://www.pexels.com/photo/woman-in-blue-attire-sitting-beside-dental-chair-12917343/)                                                                |
-| **Dr. Youssef Bennani** (orthodontist)       | **A. Pavel Danilyuk**, bearded, ~45, explaining on screen, with patients: [6812508](https://www.pexels.com/photo/dentist-sitting-by-desk-and-showing-teeth-on-screen-6812508/), [6812450](https://www.pexels.com/photo/dentist-holding-a-file-6812450/), [6812510](https://www.pexels.com/photo/dentist-sitting-and-working-6812510/)                                                                                                                                          | Has the scenes the pages need (plan on screen, greeting a patient), and the same shoot gives Khadija and the clinic interiors.     | **B. Emily Gaibor** (same shoot as Idrissi A, white coat, glasses; portraits only, no scenes): [37458046](https://www.pexels.com/photo/confident-dentist-in-modern-dental-clinic-37458046/), [37458050](https://www.pexels.com/photo/dentist-in-a-modern-dental-office-37458050/), [37458081](https://www.pexels.com/photo/friendly-dental-professionals-in-modern-clinic-37458081/) (both dentists together) · **C. khezez** (Baghdad, candid, ~32): [34007071](https://www.pexels.com/photo/middle-eastern-dentist-concentrating-in-clinic-34007071/), [34007070](https://www.pexels.com/photo/34007070/) |
-| **Imane** (dental assistant)                 | **A. Cedric Fauntleroy**, ~118 shots, grey scrubs, reception + chairside: [4269271](https://www.pexels.com/photo/a-receptionist-holding-a-tablet-4269271/), [4269363](https://www.pexels.com/photo/dentist-with-a-patient-4269363/), [4269372](https://www.pexels.com/photo/dentist-at-work-4269372/)                                                                                                                                                                          | Many calm chairside scenes with her face, so treatment photos can show Imane instead of a stranger.                                | **B. khezez**: [34007057](https://www.pexels.com/photo/female-dentist-treating-patient-in-dental-clinic-34007057/), [34007062](https://www.pexels.com/photo/34007062/)                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **Khadija** (reception)                      | **A. Pavel Danilyuk** (same shoot as Bennani A): [6812434](https://www.pexels.com/photo/woman-working-at-dental-clinic-6812434/), [6809657](https://www.pexels.com/photo/woman-at-reception-desk-showing-a-calendar-to-a-man-6809657/), [6809660](https://www.pexels.com/photo/woman-at-reception-desk-writing-patient-data-in-a-notebook-6809660/)                                                                                                                            | Same desk and clinic as Bennani. **Caveat:** a real clinic logo ("DEK+") is on the wall in most shots; every crop must cut it out. | **B. khezez** (beige headscarf): [34007065](https://www.pexels.com/photo/middle-eastern-woman-in-professional-setting-34007065/), [34007087](https://www.pexels.com/photo/34007087/)                                                                                                                                                                                                                                                                                                                                                                                                                        |
+The other photos show no identifiable staff face: a child in the chair, an aligner, empty
+rooms, a Tangier door and the before/after smiles.
 
-Rules I'll keep:
+**Retouching.** The Gaibor scrubs carry a real clinic logo and an embroidered name. The image
+script paints both out (`retouch` boxes in `assets/images.json`, filled by diffusion plus a little
+grain). The Pavel shots that show the "DEK+" wall logo are cropped so it is out of frame.
 
-- Scene photos either show one of these four models or show **no identifiable staff face**
-  (patient-centred, back view, masked clinician, empty room).
-- Avoided on purpose: khezez shots with a film crew in frame, any shot with instruments in an
-  open mouth, gloves-and-drill close-ups, blue clinical light I can't warm up.
+## 2. The hero cut-out (D-28)
 
-## 2. The hero cut-out
-
-- No free photo of a ~40-year-old dentist with a transparent background exists in either library.
-- **Source:** Idrissi A, plain-wall shot [37458347](https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/)
-  (alternative [37458343](https://www.pexels.com/photo/37458343/)), waist-up, arms crossed.
-  She faces the camera; for the "turned toward the headline" feel I'd flip her so her body leans
-  toward the text (LTR: she stands right, faces left; RTL: the page mirrors her back).
-- **Background removal (needs your OK, nothing installed yet):** `rembg` (open source, MIT) run
-  once from a throwaway Python environment in a temp folder outside the repo. It downloads a
-  ~170 MB model the first time. Not an app or repo dependency. Then a small step in
-  `scripts/optimize-images.mjs` with `sharp` (already a dev dependency) softens the alpha edge
-  1–2 px and removes the light halo, and outputs WebP with alpha at 640/960/1440.
-  - Alternative: you cut her out yourself in Photoshop or Photopea and I take it from there.
-- Shadow: a CSS radial gradient made from the clay/sand tokens under her feet line, not a grey
-  drop-shadow, so it follows the theme.
+- Source: Gaibor [37458347](https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/),
+  flipped so she turns toward the headline. In Arabic the page mirrors her back.
+- The background was removed once with the `isnet-general-use` model from rembg (Apache-2.0).
+  **Change from the plan:** rembg itself would not install on this machine's Python 3.15, so the
+  same model ran through `onnxruntime-node` in a throwaway folder outside the repo. Nothing was
+  added to the repo or the app. The cut-out PNG sits in `assets/originals/cutout/`, git-ignored.
+- `optimize-images.mjs` then cleans the mask (`softAlpha`):
+  - softens the edge;
+  - fills the holes the model left inside her (forehead shine, teeth);
+  - takes the studio-wall colour out of the hair edge, so no grey halo shows on the dark hero;
+  - writes WebP with transparency.
+- In the hero she stands **in front of** the arch, at 138 % of its height and aligned to its
+  bottom, so her head and shoulders rise over its top edge. A clay-tinted `drop-shadow`, made
+  from the accent token, sits under her.
 
 ## 3. Slot table
 
-Ratio = the slot's fixed frame. "Same file" means one image serves both slots.
+| Where                                                     | File (`public/images/…`)          | Ratio       | Source                                                                                               | Author            |
+| --------------------------------------------------------- | --------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------- | ----------------- |
+| Home · hero cut-out                                       | `home/hero-salma-idrissi`         | 4:5 (alpha) | [37458347](https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/)       | Emily Gaibor      |
+| Home · What we do, check-up                               | `home/check-up`                   | 3:4         | [4269363](https://www.pexels.com/photo/dentist-with-a-patient-4269363/)                              | Cedric Fauntleroy |
+| Home · What we do, orthodontics                           | `home/aligners`                   | 1:1         | [28470229](https://www.pexels.com/photo/person-holding-clear-orthodontic-aligner-28470229/)          | Roberto Junior    |
+| Home · Visit us card                                      | `home/waiting-room`               | 4:5         | [6809636](https://www.pexels.com/photo/6809636/)                                                     | Pavel Danilyuk    |
+| Care + treatment hero · check-ups                         | `care/check-ups`                  | 3:4         | [4269363](https://www.pexels.com/photo/dentist-with-a-patient-4269363/)                              | Cedric Fauntleroy |
+| Care + treatment hero · fillings                          | `care/fillings`                   | 3:4         | [4269360](https://www.pexels.com/photo/4269360/)                                                     | Cedric Fauntleroy |
+| Care + treatment hero · children                          | `care/children`                   | 3:4         | [7800561](https://www.pexels.com/photo/girl-in-purple-hoodie-sitting-on-blue-chair-7800561/)         | Nadezhda Moryak   |
+| Care + treatment hero · orthodontics                      | `care/orthodontics`               | 3:4         | [6812508](https://www.pexels.com/photo/dentist-sitting-by-desk-and-showing-teeth-on-screen-6812508/) | Pavel Danilyuk    |
+| Care + treatment hero · crowns & implants                 | `care/crowns-implants`            | 3:4         | [6812461](https://www.pexels.com/photo/empty-dentist-office-6812461/)                                | Pavel Danilyuk    |
+| Team portrait, home team list, dentist card · Dr. Idrissi | `team/salma-idrissi`              | 3:4         | [37458350](https://www.pexels.com/photo/37458350/)                                                   | Emily Gaibor      |
+| Team portrait, home team list, dentist card · Dr. Bennani | `team/youssef-bennani`            | 3:4         | [6812449](https://www.pexels.com/photo/6812449/)                                                     | Pavel Danilyuk    |
+| Team portrait, home team list · Imane                     | `team/imane`                      | 3:4         | [4269271](https://www.pexels.com/photo/a-receptionist-holding-a-tablet-4269271/)                     | Cedric Fauntleroy |
+| Team portrait, home team list · Khadija                   | `team/khadija`                    | 3:4         | [6812426](https://www.pexels.com/photo/6812426/)                                                     | Pavel Danilyuk    |
+| Team · Dr. Idrissi in the room                            | `team/salma-idrissi-explaining`   | 4:5         | [37458130](https://www.pexels.com/photo/confident-female-dentist-in-a-modern-clinic-37458130/)       | Emily Gaibor      |
+| Team · Dr. Bennani with a plan                            | `team/youssef-bennani-plan`       | 4:5         | [6812450](https://www.pexels.com/photo/dentist-holding-a-file-6812450/)                              | Pavel Danilyuk    |
+| First visit · children card                               | `first-visit/child`               | 3:4         | [7800561](https://www.pexels.com/photo/girl-in-purple-hoodie-sitting-on-blue-chair-7800561/)         | Nadezhda Moryak   |
+| Clinic · waiting room                                     | `clinic/waiting-room`             | 3:4         | [6809636](https://www.pexels.com/photo/6809636/)                                                     | Pavel Danilyuk    |
+| Clinic · treatment room                                   | `clinic/treatment-room`           | 4:3         | [6809642](https://www.pexels.com/photo/dental-clinic-with-white-walls-and-gray-floor-6809642/)       | Pavel Danilyuk    |
+| Clinic · reception desk                                   | `clinic/reception`                | 4:3         | [6809656](https://www.pexels.com/photo/6809656/)                                                     | Pavel Danilyuk    |
+| Clinic · getting here                                     | `clinic/entrance`                 | 3:4         | [39482498](https://www.pexels.com/photo/traditional-moroccan-arch-doorway-in-tangier-39482498/)      | Elmostafa Farouk  |
+| Home before/after (off) · pair 1 before                   | `before-after/front-crown-before` | 4:3         | [12474261](https://www.pexels.com/photo/a-close-up-shot-of-a-person-s-teeth-12474261/)               | Towfiqu Barbhuiya |
+| Home before/after (off) · pair 1 after                    | `before-after/front-crown-after`  | 4:3         | [39842791](https://www.pexels.com/photo/close-up-of-a-smiling-mouth-showing-teeth-39842791/)         | silverkblack      |
+| Home before/after (off) · pair 2 before                   | `before-after/aligners-before`    | 4:3         | [7298650](https://www.pexels.com/photo/close-up-photo-of-person-s-smile-7298650/)                    | Kindel Media      |
+| Home before/after (off) · pair 2 after                    | `before-after/aligners-after`     | 4:3         | [39842791](https://www.pexels.com/photo/close-up-of-a-smiling-mouth-showing-teeth-39842791/)         | silverkblack      |
 
-| Page                            | Slot                      | What it shows                                                | Ratio       | Source                                                                                                                                                                                                                                                                                  | Author                                          |
-| ------------------------------- | ------------------------- | ------------------------------------------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Home                            | Hero cut-out              | Dr. Idrissi, waist-up, transparent                           | 4:5 (alpha) | [37458347](https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/)                                                                                                                                                                                          | Emily Gaibor                                    |
-| Home                            | What we do · check-up     | Imane with a patient in the chair, talking                   | 3:4         | [4269363](https://www.pexels.com/photo/dentist-with-a-patient-4269363/) (same file as Care · check-ups)                                                                                                                                                                                 | Cedric Fauntleroy                               |
-| Home                            | What we do · orthodontics | Young woman holding a clear aligner, smiling                 | 1:1         | [28470229](https://www.pexels.com/photo/person-holding-clear-orthodontic-aligner-28470229/) · alt [35000862](https://www.pexels.com/photo/smiling-girl-holding-dental-retainer-and-case-35000862/)                                                                                      | Roberto Junior · Tuan Dang Quoc                 |
-| Home                            | What we do · children     | Girl in the chair, smiling, clinician masked                 | 3:4         | [7800561](https://www.pexels.com/photo/girl-in-purple-hoodie-sitting-on-blue-chair-7800561/) (same file as Care · children)                                                                                                                                                             | Nadezhda Moryak                                 |
-| Home                            | First visit band          | Khadija welcoming a patient at the desk                      | 3:4         | [6809657](https://www.pexels.com/photo/woman-at-reception-desk-showing-a-calendar-to-a-man-6809657/) (logo cropped)                                                                                                                                                                     | Pavel Danilyuk                                  |
-| Home                            | Team list (4)             | The four portraits below                                     | 3:4         | same files as Team                                                                                                                                                                                                                                                                      | —                                               |
-| Home                            | Visit us card             | Waiting room, warm light                                     | 4:5         | [6809642](https://www.pexels.com/photo/dental-clinic-with-white-walls-and-gray-floor-6809642/) · alt [8459996](https://www.pexels.com/photo/waiting-room-in-a-hospital-8459996/)                                                                                                        | Pavel Danilyuk · Cristian Rojas                 |
-| Care + treatment hero           | Check-ups                 | Imane with a patient, chairside                              | 3:4         | [4269363](https://www.pexels.com/photo/dentist-with-a-patient-4269363/)                                                                                                                                                                                                                 | Cedric Fauntleroy                               |
-| Care + treatment hero           | Fillings                  | Imane at work by the chair                                   | 3:4         | [4269372](https://www.pexels.com/photo/dentist-at-work-4269372/)                                                                                                                                                                                                                        | Cedric Fauntleroy                               |
-| Care + treatment hero           | Children                  | Girl in the chair, smiling                                   | 3:4         | [7800561](https://www.pexels.com/photo/girl-in-purple-hoodie-sitting-on-blue-chair-7800561/) · alt [7800558](https://www.pexels.com/photo/cute-girl-sitting-in-a-blue-dental-chair-7800558/)                                                                                            | Nadezhda Moryak                                 |
-| Care + treatment hero           | Orthodontics              | Dr. Bennani showing teeth on screen                          | 3:4         | [6812508](https://www.pexels.com/photo/dentist-sitting-by-desk-and-showing-teeth-on-screen-6812508/)                                                                                                                                                                                    | Pavel Danilyuk                                  |
-| Care + treatment hero           | Crowns & implants         | Treatment room, empty, calm                                  | 3:4         | [6812461](https://www.pexels.com/photo/empty-dentist-office-6812461/)                                                                                                                                                                                                                   | Pavel Danilyuk                                  |
-| Care                            | Emergencies               | Khadija at the desk, on the phone or writing                 | 3:4         | Pavel series, phone shot to confirm at download · fallback [6809660](https://www.pexels.com/photo/woman-at-reception-desk-writing-patient-data-in-a-notebook-6809660/)                                                                                                                  | Pavel Danilyuk                                  |
-| Treatment pages                 | Dentist card              | Idrissi portrait (4 pages) · Bennani portrait (orthodontics) | 1:1         | same files as Team                                                                                                                                                                                                                                                                      | —                                               |
-| Team                            | Portrait · Dr. Idrissi    | Plain wall, arms relaxed                                     | 3:4         | [37458350](https://www.pexels.com/photo/37458350/)                                                                                                                                                                                                                                      | Emily Gaibor                                    |
-| Team                            | Portrait · Dr. Bennani    | Holding a file, smiling                                      | 3:4         | [6812450](https://www.pexels.com/photo/dentist-holding-a-file-6812450/)                                                                                                                                                                                                                 | Pavel Danilyuk                                  |
-| Team                            | Portrait · Imane          | Grey scrubs, tablet                                          | 3:4         | [4269271](https://www.pexels.com/photo/a-receptionist-holding-a-tablet-4269271/)                                                                                                                                                                                                        | Cedric Fauntleroy                               |
-| Team                            | Portrait · Khadija        | At the desk (logo cropped)                                   | 3:4         | [6812434](https://www.pexels.com/photo/woman-working-at-dental-clinic-6812434/)                                                                                                                                                                                                         | Pavel Danilyuk                                  |
-| Team                            | Dr. Idrissi in the room   | Standing by the chair                                        | 4:5         | [37458130](https://www.pexels.com/photo/confident-female-dentist-in-a-modern-clinic-37458130/)                                                                                                                                                                                          | Emily Gaibor                                    |
-| Team                            | Dr. Bennani's plan        | Working at the desk screen                                   | 4:5         | [6812510](https://www.pexels.com/photo/dentist-sitting-and-working-6812510/)                                                                                                                                                                                                            | Pavel Danilyuk                                  |
-| Team                            | Candid team shot          | See question 3                                               | 16:9        | [37458081](https://www.pexels.com/photo/friendly-dental-professionals-in-modern-clinic-37458081/) **or** a Pavel desk scene                                                                                                                                                             | —                                               |
-| First visit                     | Reception welcome         | Khadija with a patient at the desk                           | 4:3         | [6809660](https://www.pexels.com/photo/woman-at-reception-desk-writing-patient-data-in-a-notebook-6809660/)                                                                                                                                                                             | Pavel Danilyuk                                  |
-| First visit                     | Chair conversation        | Dr. Bennani explaining on screen                             | 4:3         | [6812508](https://www.pexels.com/photo/dentist-sitting-by-desk-and-showing-teeth-on-screen-6812508/) (second crop)                                                                                                                                                                      | Pavel Danilyuk                                  |
-| First visit                     | Nervous patients          | Imane talking calmly with a patient                          | 3:4         | Cedric series, chosen at download (no instruments in view)                                                                                                                                                                                                                              | Cedric Fauntleroy                               |
-| Clinic                          | Waiting room              | Seats, plants, daylight                                      | 3:4         | [6809642](https://www.pexels.com/photo/dental-clinic-with-white-walls-and-gray-floor-6809642/)                                                                                                                                                                                          | Pavel Danilyuk                                  |
-| Clinic                          | Treatment room            | Chair and window                                             | 4:3         | [6812461](https://www.pexels.com/photo/empty-dentist-office-6812461/)                                                                                                                                                                                                                   | Pavel Danilyuk                                  |
-| Clinic                          | Reception desk            | Desk, logo cropped                                           | 4:3         | [6809645](https://www.pexels.com/photo/a-dental-clinic-reception-desk-6809645/)                                                                                                                                                                                                         | Pavel Danilyuk                                  |
-| Clinic                          | Getting here              | Central Tangier street, white facades                        | 3:4         | [10258027](https://www.pexels.com/photo/a-white-concrete-building-10258027/) · alt [39482498](https://www.pexels.com/photo/traditional-moroccan-arch-doorway-in-tangier-39482498/), [10205137](https://www.pexels.com/photo/people-walking-on-the-sidewalk-between-buildings-10205137/) | droosmo · Elmostafa Farouk                      |
-| Home (off)                      | Before/after × 2 pairs    | Neutral smile close-ups, label "Demo images"                 | 4:3         | [12474261](https://www.pexels.com/photo/a-close-up-shot-of-a-person-s-teeth-12474261/), [39842791](https://www.pexels.com/photo/close-up-of-a-smiling-mouth-showing-teeth-39842791/), [7298650](https://www.pexels.com/photo/close-up-photo-of-person-s-smile-7298650/)                 | Towfiqu Barbhuiya · silverkblack · Kindel Media |
-| Testimonials                    | —                         | Initials in a small arch, no photos                          | —           | —                                                                                                                                                                                                                                                                                       | —                                               |
-| Contact · Thank you · 404 · 500 | —                         | None: the designs have no photo there                        | —           | —                                                                                                                                                                                                                                                                                       | —                                               |
-| Clinic / Contact                | Map                       | Stays a tinted frame + "Open in Maps" (D-23)                 | 4:3         | —                                                                                                                                                                                                                                                                                       | —                                               |
-| Dashboard                       | Staff avatars             | Square crops of the four portraits                           | 1:1         | same files as Team                                                                                                                                                                                                                                                                      | —                                               |
+The before/after slider labels these photos "Demo images, not patient results" and keeps the
+"results vary" note.
 
-About **27 files** to download (originals 2–8 MB each, kept in `assets/originals/`, which stays
-out of the shipped site).
+**Slots from the brief that have no place in the approved page designs (not added):**
+
+- the Emergencies photo (the Pavel series also has no shot of Khadija on the phone);
+- the team candid shot: D-29 picked one, but the Team design has no slot for it;
+- the three First visit photos: the design has only the children card;
+- the home first-visit band: the design has no photo there.
+
+**No photo by design:**
+
+- testimonials, which show initials in a small arch instead;
+- Contact, Thank you, 404 and 500;
+- the map: a tinted frame plus "Open in Maps" (D-23).
+
+The dashboard doesn't exist yet. Its avatars will reuse the four team portraits.
 
 ## 4. One look: the warm grade
 
-Added to `scripts/optimize-images.mjs`, applied to every photo the same way, with `sharp` only:
+`optimize-images.mjs` applies the same grade to every photo, with `sharp`:
 
-1. White balance a little warmer (red +4 %, blue −5 %).
-2. Softer contrast: blacks lifted toward the page cream, highlights eased 3 %.
-3. A touch of cream in the shadows (shadows tinted toward `#FBF6EF`).
-4. Saturation −6 % so the three shoots meet in the middle.
+1. White balance a little warmer (red ×1.04, blue ×0.95).
+2. Saturation −6 %, so the shoots meet in the middle.
+3. Softer contrast with a touch of cream in the shadows: values ×0.94, lifted toward the page
+   cream `#FBF6EF`.
 
-The step 2 report will show before/after pairs for one photo from each shoot.
+Before/after examples: `apps/web/screenshots/photos/grade-before-after.jpg` (git-ignored).
 
-## 5. Output
+## 5. Output and how to rebuild
 
-WebP at 640/960/1440/1920, quality 80, through `Media`, a real alt text, a fixed ratio per slot,
-the hero preloaded with `priority`, everything else lazy. Credits go to `assets/credits.json` →
-`npm run credits`. Every demo photo keeps `placeholder: true`.
+- WebP at 640/960/1440/1920 (only the widths the crop can fill), quality 80, alpha quality 90.
+- `npm run images` rebuilds every photo from `assets/images.json` and the originals in
+  `assets/originals/` (git-ignored; download them from the links above). It also writes
+  `src/lib/data/media-widths.ts` and `assets/credits.json`. Then `npm run credits` updates
+  `CREDITS`.
+- `node scripts/optimize-images.mjs <part-of-name>` rebuilds only the matching images.
+- Components show photos only through `Media`: a fixed ratio per slot, real alt text, the hero
+  with `priority`, the rest lazy.

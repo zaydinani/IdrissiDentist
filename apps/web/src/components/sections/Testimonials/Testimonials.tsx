@@ -9,7 +9,19 @@ export interface TestimonialsProps {
   items: Testimonial[];
 }
 
-/** Three quotes about care: first name and initial, no stars, no scores. Off with features.showTestimonials. */
+/** "Laila B." → "LB". Initials only: a face on an invented quote would mislead. */
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+/**
+ * Three quotes about care: first name and initial in a small arch, no photos, no stars, no
+ * scores. Off with features.showTestimonials.
+ */
 export function Testimonials({ content, items }: TestimonialsProps) {
   if (items.length === 0) return null;
   return (
@@ -22,8 +34,13 @@ export function Testimonials({ content, items }: TestimonialsProps) {
               <figure className={i === 1 ? styles.testimonialsCardSoft : styles.testimonialsCard}>
                 <blockquote className={styles.testimonialsQuote}>“{item.quote}”</blockquote>
                 <figcaption className={styles.testimonialsAuthor}>
-                  {item.author}
-                  {item.context ? `, ${item.context}` : null}
+                  <span className={styles.testimonialsInitials} aria-hidden="true">
+                    {initialsOf(item.author)}
+                  </span>
+                  <span>
+                    {item.author}
+                    {item.context ? `, ${item.context}` : null}
+                  </span>
                 </figcaption>
               </figure>
             </li>

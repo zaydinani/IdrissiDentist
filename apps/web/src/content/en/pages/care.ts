@@ -72,7 +72,11 @@ const checkUps: PagesContent["treatment"]["items"]["check-ups"] = {
   summary: "A full look at teeth and gums, a gentle clean, and a clear plan in plain words.",
   facts: ["Usually 1 visit", "30–40 min", "Every 6–12 months"],
   tags: ["Check-up", "Cleaning", "X-rays", "Gum care"],
-  photo: photoSlot("/images/care/check-ups", "Patient during a check-up", "3:4"),
+  photo: photoSlot(
+    "/images/care/check-ups",
+    "Imane explaining a check-up with a model of the teeth",
+    "3:4",
+  ),
   whatItIs: {
     lead: {
       before: "A check-up catches small problems ",
@@ -193,7 +197,11 @@ const fillings: PagesContent["treatment"]["items"]["fillings"] = {
   summary: "Stop decay early and save the tooth, with numbing first and checks along the way.",
   facts: ["1–3 visits", "30–60 min", "Numbing first"],
   tags: ["Tooth-coloured fillings", "Root canal", "Extraction"],
-  photo: photoSlot("/images/care/fillings", "Dentist explaining a filling", "3:4"),
+  photo: photoSlot(
+    "/images/care/fillings",
+    "Imane showing where a filling goes on a model of the teeth",
+    "3:4",
+  ),
   whatItIs: {
     lead: {
       before: "A filling repairs a small hole. A root canal ",
@@ -299,7 +307,7 @@ const children: PagesContent["treatment"]["items"]["children"] = {
   summary: "Short, playful first visits from age 3, so going to the dentist becomes normal.",
   facts: ["From age 3", "20–30 min", "Parent in the room"],
   tags: ["First visit", "Check-ups", "Sealants", "Fluoride"],
-  photo: photoSlot("/images/care/children", "Child in the chair, parent nearby", "3:4"),
+  photo: photoSlot("/images/care/children", "A girl smiling in the dental chair", "3:4"),
   whatItIs: {
     lead: {
       before: "A first visit is about ",
@@ -405,7 +413,11 @@ const orthodontics: PagesContent["treatment"]["items"]["orthodontics"] = {
   summary: "Braces and clear aligners for children, teens and adults, with short regular checks.",
   facts: ["12–18 months", "20 min checks", "Tue & Thu"],
   tags: ["Braces", "Clear aligners", "Retainers"],
-  photo: photoSlot("/images/care/orthodontics", "Teen with clear aligners", "3:4"),
+  photo: photoSlot(
+    "/images/care/orthodontics",
+    "Dr. Bennani pointing at a scan of the teeth on screen",
+    "3:4",
+  ),
   whatItIs: {
     lead: {
       before: "Straighter teeth are easier to clean and ",
@@ -505,7 +517,11 @@ const crowns: PagesContent["treatment"]["items"]["crowns-implants"] = {
   summary: "Rebuild a damaged tooth or replace a missing one, planned together step by step.",
   facts: ["2 visits or more", "60 min", "Planned on screen"],
   tags: ["Crowns", "Bridges", "Implants", "Dentures"],
-  photo: photoSlot("/images/care/crowns-implants", "Planning a crown on screen", "3:4"),
+  photo: photoSlot(
+    "/images/care/crowns-implants",
+    "The treatment room, chair and screen ready",
+    "3:4",
+  ),
   whatItIs: {
     lead: {
       before: "A crown covers a weak tooth like a cap. A bridge or an implant ",

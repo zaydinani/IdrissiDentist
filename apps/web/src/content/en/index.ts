@@ -41,6 +41,11 @@ const content: SiteContent = {
       sideEyebrow: "Book in a minute",
       sideTitle: "Pick the day that suits you.",
       trust: "AMO · CNOPS · mutuelles · Darija, FR, AR, EN, ES",
+      portrait: photoSlot(
+        "/images/home/hero-salma-idrissi",
+        "Dr. Salma Idrissi, smiling, arms folded",
+        "4:5",
+      ),
     },
     about: {
       eyebrow: "About the clinic",
@@ -67,7 +72,7 @@ const content: SiteContent = {
         text: "A full look, a clean and a clear plan. Usually one visit.",
         photo: photoSlot(
           "/images/home/check-up",
-          "A patient talking with the dentist during a check-up",
+          "Imane talking a patient through her check-up",
           "3:4",
         ),
       },
@@ -80,7 +85,7 @@ const content: SiteContent = {
         label: "No. 03 · Orthodontics",
         title: "Braces & aligners",
         text: "Tuesdays and Thursdays, with Dr. Bennani",
-        photo: photoSlot("/images/home/aligners", "A teenager holding clear aligners", "1:1"),
+        photo: photoSlot("/images/home/aligners", "A young woman holding a clear aligner", "1:1"),
       },
       crowns: {
         label: "No. 04 · Crowns & implants",
@@ -133,6 +138,7 @@ const content: SiteContent = {
       after: "After",
       handle: "Compare before and after",
       withConsent: "with consent",
+      demoImages: "Demo images, not patient results",
     },
     team: {
       headline: { before: "The people who'll ", accent: "look after", after: " you" },
@@ -178,7 +184,7 @@ const content: SiteContent = {
       directions: "Get directions",
       photo: photoSlot(
         "/images/home/waiting-room",
-        "The clinic's waiting room in warm afternoon light",
+        "The waiting area: a grey sofa under framed tooth drawings",
         "4:5",
       ),
     },

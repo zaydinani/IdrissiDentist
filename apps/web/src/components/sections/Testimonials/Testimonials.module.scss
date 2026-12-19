@@ -47,5 +47,24 @@
 }
 
 .testimonialsAuthor {
+  @include flex(row, center, flex-start, space(3));
   font-weight: 700;
+}
+
+.testimonialsInitials {
+  @include arch(sm);
+  @include flex(row, center, center);
+  flex: none;
+  inline-size: rem(40);
+  block-size: rem(48);
+  padding-block-start: space(1);
+  background-color: color(surfaceSoft);
+  color: color(accent);
+  font-family: font(display);
+  font-size: rem(15);
+  font-weight: 500;
+
+  .testimonialsCardSoft & {
+    background-color: color(surface);
+  }
 }

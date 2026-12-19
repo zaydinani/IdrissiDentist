@@ -138,7 +138,7 @@ export const team: PagesContent["team"] = {
       trainedAt: "[Faculty of Dental Medicine]",
       photo: photoSlot(
         "/images/team/salma-idrissi-explaining",
-        "Dr. Idrissi with a patient, explaining",
+        "Dr. Idrissi in the treatment room",
         "4:5",
       ),
     },
@@ -150,7 +150,7 @@ export const team: PagesContent["team"] = {
       trainedAt: "[Faculty, specialty in orthodontics]",
       photo: photoSlot(
         "/images/team/youssef-bennani-plan",
-        "Dr. Bennani showing an aligner plan",
+        "Dr. Bennani reading a patient file by the chair",
         "4:5",
       ),
     },
@@ -268,7 +268,7 @@ export const firstVisit: PagesContent["firstVisit"] = {
     title: "A first visit that feels like a game",
     text: "From age 3. A short visit, a ride in the chair, counting teeth together. A parent stays in the room the whole time.",
     link: "Children's care",
-    photo: photoSlot("/images/first-visit/child", "Child in the chair, smiling", "3:4"),
+    photo: photoSlot("/images/first-visit/child", "A girl smiling in the dental chair", "3:4"),
   },
   leaveWith: {
     eyebrow: "After the visit",
@@ -298,10 +298,10 @@ export const clinic: PagesContent["clinic"] = {
   findUs: "Find us",
   floor: "first floor",
   photos: [
-    photoSlot("/images/clinic/waiting-room", "Waiting room, warm light", "3:4"),
-    photoSlot("/images/clinic/treatment-room", "Treatment room", "4:3"),
-    photoSlot("/images/clinic/reception", "Reception desk", "4:3"),
-    photoSlot("/images/clinic/entrance", "Building entrance", "3:4"),
+    photoSlot("/images/clinic/waiting-room", "The waiting area's grey sofa", "3:4"),
+    photoSlot("/images/clinic/treatment-room", "Treatment room with the blue chair", "4:3"),
+    photoSlot("/images/clinic/reception", "Khadija at the reception desk with a patient", "4:3"),
+    photoSlot("/images/clinic/entrance", "A carved wooden door in Tangier", "3:4"),
   ],
   inside: {
     eyebrow: "Inside the clinic",

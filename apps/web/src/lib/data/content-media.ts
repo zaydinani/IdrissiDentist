@@ -1,3 +1,4 @@
+import { MEDIA_WIDTHS } from "./media-widths";
 import type { Media } from "./schemas";
 
 const SIZES: Record<Media["ratio"], [number, number]> = {
@@ -9,11 +10,12 @@ const SIZES: Record<Media["ratio"], [number, number]> = {
 };
 
 /**
- * A page photo slot waiting for a real, licensed photo. Until `npm run images` fills
- * `widths`, Media shows a tinted frame with the alt text; `placeholder: true` keeps
- * build:release failing until the buyer's own photo replaces it.
+ * A demo photo slot. `npm run images` writes the sizes it made into media-widths.ts; with
+ * none yet, Media shows a tinted frame with the alt text. Always `placeholder: true`: the
+ * demo photos are stock, so build:release fails until the buyer's own photos replace them.
  */
 export function photoSlot(src: string, alt: string, ratio: Media["ratio"]): Media {
   const [width, height] = SIZES[ratio];
-  return { src, alt, width, height, ratio, placeholder: true, widths: [] };
+  const widths = (MEDIA_WIDTHS[src] ?? []) as Media["widths"];
+  return { src, alt, width, height, ratio, placeholder: true, widths: [...widths] };
 }

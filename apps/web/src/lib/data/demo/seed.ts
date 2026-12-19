@@ -2,6 +2,7 @@
  * Demo seed for the fictional Cabinet Dentaire Dr. Idrissi. Every person, photo and
  * quote is invented and marked placeholder: true; build:release fails until replaced.
  */
+import { photoSlot } from "../content-media";
 import type { LocalizedText, Media, ServiceId, Weekday, WeeklyHours } from "../schemas";
 import { untranslated } from "./localize";
 
@@ -28,17 +29,8 @@ export interface SeedPerson {
   placeholder: boolean;
 }
 
-const placeholderPhoto = (slug: string, alt: string, ratio: Media["ratio"] = "3:4"): Media => {
-  const sizes: Record<Media["ratio"], [number, number]> = {
-    "4:5": [1440, 1800],
-    "3:4": [1440, 1920],
-    "1:1": [1440, 1440],
-    "16:9": [1920, 1080],
-    "4:3": [1440, 1080],
-  };
-  const [width, height] = sizes[ratio];
-  return { src: `/images/${slug}`, alt, width, height, ratio, placeholder: true, widths: [] };
-};
+const placeholderPhoto = (slug: string, alt: string, ratio: Media["ratio"] = "3:4"): Media =>
+  photoSlot(`/images/${slug}`, alt, ratio);
 
 export const seedHours: WeeklyHours = {
   "0": [],
@@ -242,18 +234,30 @@ export const seedBeforeAfter = [
     visits: untranslated("2 visits"),
     before: placeholderPhoto(
       "before-after/front-crown-before",
-      "Front tooth before the crown",
+      "Demo image, not a patient result: a smile close-up",
       "4:3",
     ),
-    after: placeholderPhoto("before-after/front-crown-after", "Front tooth after the crown", "4:3"),
+    after: placeholderPhoto(
+      "before-after/front-crown-after",
+      "Demo image, not a patient result: a smile close-up",
+      "4:3",
+    ),
     placeholder: true,
   },
   {
     id: "clear-aligners",
     treatment: untranslated("Clear aligners"),
     visits: untranslated("14 months"),
-    before: placeholderPhoto("before-after/aligners-before", "Teeth before clear aligners", "4:3"),
-    after: placeholderPhoto("before-after/aligners-after", "Teeth after clear aligners", "4:3"),
+    before: placeholderPhoto(
+      "before-after/aligners-before",
+      "Demo image, not a patient result: a smile close-up",
+      "4:3",
+    ),
+    after: placeholderPhoto(
+      "before-after/aligners-after",
+      "Demo image, not a patient result: a smile close-up",
+      "4:3",
+    ),
     placeholder: true,
   },
 ];

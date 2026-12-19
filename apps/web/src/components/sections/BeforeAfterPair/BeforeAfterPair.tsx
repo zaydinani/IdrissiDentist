@@ -45,7 +45,9 @@ export function BeforeAfterPair({ content, cases }: BeforeAfterPairProps) {
               <div className={styles.beforeAfterPairCaption}>
                 <h3 className={styles.beforeAfterPairTitle}>{item.treatment}</h3>
                 <span className={styles.beforeAfterPairTag}>
-                  {item.visits} · {content.withConsent}
+                  {item.placeholder
+                    ? content.demoImages
+                    : `${item.visits} · ${content.withConsent}`}
                 </span>
               </div>
             </li>

@@ -1,1 +1,194 @@
-[]
+[
+  {
+    "file": "images/home/hero-salma-idrissi",
+    "title": "Confident woman in burgundy uniform smiling",
+    "author": "Emily Gaibor",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/home/check-up",
+    "title": "Dentist with a patient",
+    "author": "Cedric Fauntleroy",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/dentist-with-a-patient-4269363/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/home/aligners",
+    "title": "Person holding clear orthodontic aligner",
+    "author": "Roberto Junior",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/person-holding-clear-orthodontic-aligner-28470229/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/home/waiting-room",
+    "title": "A grey leather couch and wall art",
+    "author": "Pavel Danilyuk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/6809636/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/care/check-ups",
+    "title": "Dentist with a patient",
+    "author": "Cedric Fauntleroy",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/dentist-with-a-patient-4269363/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/care/fillings",
+    "title": "Dental assistant showing a teeth model to a patient",
+    "author": "Cedric Fauntleroy",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/4269360/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/care/children",
+    "title": "Girl in purple hoodie sitting on blue chair",
+    "author": "Nadezhda Moryak",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/girl-in-purple-hoodie-sitting-on-blue-chair-7800561/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/care/orthodontics",
+    "title": "Dentist sitting by desk and showing teeth on screen",
+    "author": "Pavel Danilyuk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/dentist-sitting-by-desk-and-showing-teeth-on-screen-6812508/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/care/crowns-implants",
+    "title": "Empty dentist office",
+    "author": "Pavel Danilyuk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/empty-dentist-office-6812461/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/team/salma-idrissi",
+    "title": "Dentist in burgundy scrubs, arms crossed",
+    "author": "Emily Gaibor",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/37458350/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/team/youssef-bennani",
+    "title": "Male dentist in a modern clinic holding a folder",
+    "author": "Pavel Danilyuk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/6812449/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/team/imane",
+    "title": "A receptionist holding a tablet",
+    "author": "Cedric Fauntleroy",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/a-receptionist-holding-a-tablet-4269271/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/team/khadija",
+    "title": "Smiling woman holding a notebook at a dentist office reception",
+    "author": "Pavel Danilyuk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/6812426/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/team/salma-idrissi-explaining",
+    "title": "Confident female dentist in a modern clinic",
+    "author": "Emily Gaibor",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/confident-female-dentist-in-a-modern-clinic-37458130/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/team/youssef-bennani-plan",
+    "title": "Dentist holding a file",
+    "author": "Pavel Danilyuk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/dentist-holding-a-file-6812450/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/first-visit/child",
+    "title": "Girl in purple hoodie sitting on blue chair",
+    "author": "Nadezhda Moryak",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/girl-in-purple-hoodie-sitting-on-blue-chair-7800561/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/clinic/waiting-room",
+    "title": "A grey leather couch and wall art",
+    "author": "Pavel Danilyuk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/6809636/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/clinic/treatment-room",
+    "title": "Dental clinic with white walls and grey floor",
+    "author": "Pavel Danilyuk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/dental-clinic-with-white-walls-and-gray-floor-6809642/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/clinic/reception",
+    "title": "A man and woman at an office reception desk",
+    "author": "Pavel Danilyuk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/6809656/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/clinic/entrance",
+    "title": "Traditional Moroccan arch doorway in Tangier",
+    "author": "Elmostafa Farouk",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/traditional-moroccan-arch-doorway-in-tangier-39482498/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/before-after/front-crown-before",
+    "title": "A close-up shot of a person's teeth",
+    "author": "Towfiqu Barbhuiya",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-s-teeth-12474261/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/before-after/front-crown-after",
+    "title": "Close-up of a smiling mouth showing teeth",
+    "author": "silverkblack",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-a-smiling-mouth-showing-teeth-39842791/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/before-after/aligners-before",
+    "title": "Close-up photo of a person's smile",
+    "author": "Kindel Media",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-photo-of-person-s-smile-7298650/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "images/before-after/aligners-after",
+    "title": "Close-up of a smiling mouth showing teeth",
+    "author": "silverkblack",
+    "source": "Pexels",
+    "url": "https://www.pexels.com/photo/close-up-of-a-smiling-mouth-showing-teeth-39842791/",
+    "licence": "Pexels License"
+  }
+]
