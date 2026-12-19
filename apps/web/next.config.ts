@@ -9,6 +9,8 @@ const withNextIntl = createNextIntlPlugin("./src/lib/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Shared schemas and rules ship as TypeScript source (packages/shared).
+  transpilePackages: ["@template-dental/shared"],
   reactStrictMode: true,
   // Images are pre-sized WebP files served by the Media component (see scripts/optimize-images.mjs).
   images: { unoptimized: true },
