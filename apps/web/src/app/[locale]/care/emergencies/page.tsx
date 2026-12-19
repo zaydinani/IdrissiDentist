@@ -15,7 +15,8 @@ import { Section } from "@/components/layout/Section/Section";
 import { CallCard } from "@/components/sections/CallCard/CallCard";
 import { EmergencyPicker } from "@/components/sections/EmergencyPicker/EmergencyPicker";
 import { HoursTable } from "@/components/sections/HoursTable/HoursTable";
-import { OpenBadge } from "@/components/sections/OpenBadge/OpenBadge";
+import { OpeningStatus } from "@/components/layout/OpeningStatus/OpeningStatus";
+import { clinicClosures } from "@/lib/data/opening";
 import { AlertBox } from "@/components/ui/AlertBox/AlertBox";
 import { Eyebrow } from "@/components/ui/Eyebrow/Eyebrow";
 import { Heading } from "@/components/ui/Heading/Heading";
@@ -53,7 +54,7 @@ export default async function EmergenciesPage({ params }: PageProps<"/[locale]/c
     repo.getOpeningHours(),
     repo.getClosures({ from: today, to: addDays(today, 60) }, locale),
   ]);
-  const closedDates = closures.map((c) => c.date);
+  const closedDays = clinicClosures(closures);
   const phone = formatPhone(brand.contact.phone);
   const tel = telHref(brand.contact.phone);
   const name = care.emergency.name;
@@ -90,7 +91,7 @@ export default async function EmergenciesPage({ params }: PageProps<"/[locale]/c
           />
           <div className={styles.emergencyHeroGrid}>
             <div className={styles.emergencyHeroMain} data-reveal="rise">
-              <OpenBadge hours={hours} closedDates={closedDates} showUntil variant="pill" />
+              <OpeningStatus hours={hours} closures={closedDays} variant="pill" emergency />
               <Heading
                 level={1}
                 size="displayXl"

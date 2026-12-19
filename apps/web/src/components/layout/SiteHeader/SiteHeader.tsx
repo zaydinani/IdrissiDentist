@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
 import { getRepository } from "@/lib/data";
 import { Link } from "@/lib/i18n/navigation";
+import { clinicClosures } from "@/lib/data/opening";
 import { addDays, toClinicDate } from "@/lib/utils/dates";
 import { telHref } from "@/lib/utils/phone";
 import { Button } from "@/components/ui/Button/Button";
@@ -35,7 +36,7 @@ export async function SiteHeader({ locale }: SiteHeaderProps) {
 
   return (
     <HeaderFrame>
-      <EmergencyBar locale={locale} hours={hours} closedDates={closures.map((c) => c.date)} />
+      <EmergencyBar locale={locale} hours={hours} closures={clinicClosures(closures)} />
       <Container className={styles.siteHeaderInner}>
         <Link
           href="/"

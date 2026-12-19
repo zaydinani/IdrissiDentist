@@ -57,3 +57,12 @@ export function groupWeeklyHours(hours: WeeklyHours): HoursGroup[] {
   }
   return groups;
 }
+
+/** Only whole-clinic, whole-day closures close the clinic; a dentist's day off does not. */
+export function clinicClosures<
+  T extends { date: string; reason: string; practitionerId?: string; range?: unknown },
+>(closures: readonly T[]): { date: string; reason: string }[] {
+  return closures
+    .filter((c) => !c.practitionerId && !c.range)
+    .map(({ date, reason }) => ({ date, reason }));
+}

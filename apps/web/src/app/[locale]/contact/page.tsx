@@ -4,9 +4,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
 import { getContent } from "@/lib/data/content";
 import { getRepository } from "@/lib/data";
+import { clinicClosures } from "@/lib/data/opening";
 import { bookHref, buildHoursRows } from "@/lib/data/page-data";
 import { Link } from "@/lib/i18n/navigation";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { addDays, toClinicDate } from "@/lib/utils/dates";
 import { formatPhone, telHref, whatsappHref } from "@/lib/utils/phone";
 import { Section } from "@/components/layout/Section/Section";
 import { ContactForm } from "@/components/forms/ContactForm/ContactForm";
@@ -29,10 +31,13 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   const { locale } = (await params) as { locale: Locale };
   setRequestLocale(locale);
   const { contact: c, home } = getContent(locale);
-  const [tNav, tCommon, hours] = await Promise.all([
+  const repo = getRepository();
+  const today = toClinicDate(new Date());
+  const [tNav, tCommon, hours, closures] = await Promise.all([
     getTranslations({ locale, namespace: "nav" }),
     getTranslations({ locale, namespace: "common" }),
-    getRepository().getOpeningHours(),
+    repo.getOpeningHours(),
+    repo.getClosures({ from: today, to: addDays(today, 60) }, locale),
   ]);
   const phone = formatPhone(brand.contact.phone);
   const [introBefore, introAfter] = c.intro.split("{link}");
@@ -123,6 +128,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               <p className={styles.contactHoursTitle}>{c.hoursTitle}</p>
               <HoursTable
                 rows={buildHoursRows(hours, locale, home.visit.sundayNote)}
+                live={{ hours, closures: clinicClosures(closures) }}
                 todayLabel={tCommon("today")}
                 label={c.hoursTitle}
               />

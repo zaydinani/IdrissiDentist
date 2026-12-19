@@ -12,7 +12,12 @@ test.describe("global layout", () => {
     await page.goto("/en");
     const banner = page.getByRole("banner");
     await expect(banner.getByRole("link", { name: /\+212/ })).toHaveAttribute("href", /^tel:\+212/);
-    await expect(banner.getByText(/open today until|closed now/)).toBeVisible();
+    // The live opening status joins the bar from tablets up (phones keep it to one line).
+    if (test.info().project.name !== "phone-360") {
+      await expect(
+        banner.getByText(/Open now|Open ·|Closing soon|Back at|Opens today|Closed/),
+      ).toBeVisible();
+    }
   });
 
   test("intro plays once per session and never with reduced motion", async ({ browser }) => {

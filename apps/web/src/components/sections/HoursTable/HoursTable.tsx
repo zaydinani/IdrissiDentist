@@ -1,8 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import clsx from "clsx";
+import type { WeeklyHours } from "@/lib/data/schemas";
+import { useMinuteClock } from "@/lib/motion/minute-clock";
 import { toClinicDate, weekdayOf } from "@/lib/utils/dates";
+import { OpeningStatus } from "@/components/layout/OpeningStatus/OpeningStatus";
 import styles from "./HoursTable.module.scss";
 
 export interface HoursRow {
@@ -22,16 +24,10 @@ export interface HoursTableProps {
   variant?: HoursTableVariant;
   /** Accessible name of the list. */
   label?: string;
+  /** Show the live status, with its countdown, under the hours of the current day. */
+  live?: { hours: WeeklyHours; closures: readonly { date: string; reason: string }[] };
   className?: string;
 }
-
-const MINUTE = 60_000;
-function subscribe(onChange: () => void) {
-  const id = window.setInterval(onChange, MINUTE);
-  return () => window.clearInterval(id);
-}
-const clinicWeekday = () => weekdayOf(toClinicDate(new Date()));
-const serverWeekday = () => -1;
 
 /**
  * Weekly opening hours. Today's row is marked in the browser, in Africa/Casablanca
@@ -42,9 +38,11 @@ export function HoursTable({
   todayLabel,
   variant = "compact",
   label,
+  live,
   className,
 }: HoursTableProps) {
-  const today = useSyncExternalStore(subscribe, clinicWeekday, serverWeekday);
+  const now = useMinuteClock();
+  const today = now ? weekdayOf(toClinicDate(now)) : -1;
   return (
     <dl
       className={clsx(
@@ -67,6 +65,14 @@ export function HoursTable({
             </dt>
             <dd className={styles.hoursTableValue} dir="auto">
               {row.value}
+              {isToday && live ? (
+                <OpeningStatus
+                  hours={live.hours}
+                  closures={live.closures}
+                  variant="inline"
+                  className={styles.hoursTableLive}
+                />
+              ) : null}
             </dd>
           </div>
         );

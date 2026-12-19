@@ -15,7 +15,7 @@ import { Section } from "@/components/layout/Section/Section";
 import { CtaBand } from "@/components/sections/CtaBand/CtaBand";
 import { HoursTable } from "@/components/sections/HoursTable/HoursTable";
 import { MapBlock } from "@/components/sections/MapBlock/MapBlock";
-import { OpenBadge } from "@/components/sections/OpenBadge/OpenBadge";
+import { OpeningStatus } from "@/components/layout/OpeningStatus/OpeningStatus";
 import { PageHero } from "@/components/sections/PageHero/PageHero";
 import { PhotoMosaic } from "@/components/sections/PhotoMosaic/PhotoMosaic";
 import { Button } from "@/components/ui/Button/Button";
@@ -71,7 +71,7 @@ export default async function ClinicPage({ params }: PageProps<"/[locale]/clinic
               <br />
               {brand.address.district}
             </span>
-            <OpenBadge hours={hours} closedDates={clinicClosures.map((x) => x.date)} showUntil />
+            <OpeningStatus hours={hours} closures={clinicClosures} />
           </address>
         }
       />
@@ -154,6 +154,7 @@ export default async function ClinicPage({ params }: PageProps<"/[locale]/clinic
             todayLabel={tCommon("today")}
             variant="table"
             label={c.hours.eyebrow}
+            live={{ hours, closures: clinicClosures }}
           />
         </div>
       </Section>

@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/Button/Button";
 import { Icon } from "@/components/ui/Icon/Icon";
 import { Media } from "@/components/ui/Media/Media";
 import { SMILE_PATH } from "@/lib/brand/smile";
-import { OpenBadge } from "../OpenBadge/OpenBadge";
+import { OpeningStatus } from "@/components/layout/OpeningStatus/OpeningStatus";
 import styles from "./CareBento.module.scss";
 
 export interface CareBentoProps {
   content: HomeContent["care"];
   hours: WeeklyHours;
-  closedDates: string[];
+  closures: { date: string; reason: string }[];
 }
 
 const Lines = ({ lines }: { lines: string[] }) =>
@@ -25,7 +25,7 @@ const Lines = ({ lines }: { lines: string[] }) =>
   ));
 
 /** Six treatments as a bento of tiles, each one a link to its care page. No prices, no "most popular". */
-export function CareBento({ content, hours, closedDates }: CareBentoProps) {
+export function CareBento({ content, hours, closures }: CareBentoProps) {
   const c = content;
   return (
     <section className={styles.careBento} aria-labelledby="care-title">
@@ -49,7 +49,7 @@ export function CareBento({ content, hours, closedDates }: CareBentoProps) {
 
         <ul className={styles.careBentoGrid}>
           <li className={styles.careBentoCheckUps} data-reveal="rise">
-            <Link href="/care/check-ups" className={styles.careBentoTile}>
+            <Link href="/care/check-ups" className={styles.careBentoTile} data-lift="">
               <Media
                 media={c.checkUps.photo}
                 sizes="(min-width: 1024px) 25vw, 90vw"
@@ -65,7 +65,7 @@ export function CareBento({ content, hours, closedDates }: CareBentoProps) {
           </li>
 
           <li className={styles.careBentoFillings} data-scheme="clay" data-reveal="rise">
-            <Link href="/care/fillings" className={styles.careBentoTile}>
+            <Link href="/care/fillings" className={styles.careBentoTile} data-lift="">
               <span className={styles.careBentoLabel}>{c.fillings.label}</span>
               <span className={styles.careBentoFigureRow}>
                 <span className={styles.careBentoFigure} dir="auto">
@@ -77,7 +77,7 @@ export function CareBento({ content, hours, closedDates }: CareBentoProps) {
           </li>
 
           <li className={styles.careBentoOrtho} data-scheme="sage" data-reveal="rise">
-            <Link href="/care/orthodontics" className={styles.careBentoSplit}>
+            <Link href="/care/orthodontics" className={styles.careBentoSplit} data-lift="">
               <span className={styles.careBentoSplitText}>
                 <span className={styles.careBentoLabel}>{c.orthodontics.label}</span>
                 <span className={styles.careBentoStack}>
@@ -92,7 +92,7 @@ export function CareBento({ content, hours, closedDates }: CareBentoProps) {
           </li>
 
           <li className={styles.careBentoCrowns} data-scheme="ink" data-reveal="rise">
-            <Link href="/care/crowns-implants" className={styles.careBentoTile}>
+            <Link href="/care/crowns-implants" className={styles.careBentoTile} data-lift="">
               <span className={styles.careBentoLabelAccent}>{c.crowns.label}</span>
               <svg
                 className={styles.careBentoArt}
@@ -117,7 +117,7 @@ export function CareBento({ content, hours, closedDates }: CareBentoProps) {
           </li>
 
           <li className={styles.careBentoChildren} data-scheme="sand" data-reveal="rise">
-            <Link href="/care/children" className={styles.careBentoTile}>
+            <Link href="/care/children" className={styles.careBentoTile} data-lift="">
               <span className={styles.careBentoLabel}>{c.children.label}</span>
               <span className={styles.careBentoStack}>
                 <span className={styles.careBentoNameSm}>
@@ -129,8 +129,8 @@ export function CareBento({ content, hours, closedDates }: CareBentoProps) {
           </li>
 
           <li className={styles.careBentoEmergency} data-reveal="rise">
-            <Link href="/care/emergencies" className={styles.careBentoTile}>
-              <OpenBadge hours={hours} closedDates={closedDates} />
+            <Link href="/care/emergencies" className={styles.careBentoTile} data-lift="">
+              <OpeningStatus hours={hours} closures={closures} compact />
               <span className={styles.careBentoStack}>
                 <span className={styles.careBentoNameSm}>
                   <Lines lines={c.emergencies.titleLines} />

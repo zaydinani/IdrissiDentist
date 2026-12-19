@@ -59,3 +59,11 @@
     color: inherit;
   }
 }
+
+// The live countdown under the current day's hours.
+.hoursTableLive {
+  display: flex;
+  margin-block-start: space(1);
+  @include text(small);
+  font-weight: 600;
+}

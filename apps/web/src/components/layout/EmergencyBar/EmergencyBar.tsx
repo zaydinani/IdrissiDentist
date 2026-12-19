@@ -5,20 +5,21 @@ import type { WeeklyHours } from "@/lib/data/schemas";
 import { formatPhone, telHref, whatsappHref } from "@/lib/utils/phone";
 import { Icon } from "@/components/ui/Icon/Icon";
 import { Container } from "../Container/Container";
-import { OpenNow } from "../OpenNow/OpenNow";
+import { OpeningStatus } from "../OpeningStatus/OpeningStatus";
 import styles from "./EmergencyBar.module.scss";
 
 export interface EmergencyBarProps {
   locale: Locale;
   hours: WeeklyHours;
-  closedDates: string[];
+  /** Whole-day clinic closures with their reason. */
+  closures: { date: string; reason: string }[];
 }
 
 /**
  * Top of every public page. Emergencies are never booked online: the bar sends people
  * to the phone, with today's real open/closed state (computed live in the browser).
  */
-export async function EmergencyBar({ locale, hours, closedDates }: EmergencyBarProps) {
+export async function EmergencyBar({ locale, hours, closures }: EmergencyBarProps) {
   const [t, tc] = await Promise.all([
     getTranslations({ locale, namespace: "emergency" }),
     getTranslations({ locale, namespace: "common" }),
@@ -28,7 +29,10 @@ export async function EmergencyBar({ locale, hours, closedDates }: EmergencyBarP
       <Container className={styles.emergencyBarInner}>
         <p className={styles.emergencyBarText}>
           <strong>{t("toothache")}</strong> {t("callNow")}
-          <OpenNow hours={hours} closedDates={closedDates} />
+          <span className={styles.emergencyBarStatus}>
+            {" · "}
+            <OpeningStatus hours={hours} closures={closures} variant="inline" />
+          </span>
         </p>
         <div className={styles.emergencyBarLinks}>
           <a className={styles.emergencyBarLink} href={telHref(brand.contact.phone)}>
