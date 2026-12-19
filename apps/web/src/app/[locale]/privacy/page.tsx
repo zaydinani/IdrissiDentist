@@ -49,7 +49,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
       </Section>
 
       <Section spacing="none" className={styles.privacyCards}>
-        <FactGrid items={c.cards} columns={3} tone="split" italicTitles />
+        <FactGrid items={c.cards} columns={3} tone="split" italicTitles headingLevel={2} />
       </Section>
 
       <Section spacing="none" className={styles.privacyCookies}>

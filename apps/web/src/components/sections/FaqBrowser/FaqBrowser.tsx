@@ -125,7 +125,9 @@ export function FaqBrowser({ groups, labels, ask, heading, intro, className }: F
       </nav>
 
       <div className={styles.faqBrowserResults}>
-        {items.length > 0 ? <FaqList items={items} defaultOpen={items[0]?.id} serif /> : null}
+        {items.length > 0 ? (
+          <FaqList items={items} defaultOpen={items[0]?.id} serif headingLevel={2} />
+        ) : null}
         {/* Live only for the empty state: announcing every match list would be noise. */}
         <div aria-live="polite">
           {items.length === 0 ? (

@@ -18,6 +18,8 @@ export interface FactGridProps {
   tone?: FactGridTone;
   /** Italic display titles (privacy cards). */
   italicTitles?: boolean;
+  /** Heading level of each card title: 2 where the grid sits right under the page H1. */
+  headingLevel?: 2 | 3;
   className?: string;
 }
 
@@ -27,8 +29,10 @@ export function FactGrid({
   columns = 2,
   tone = "surface",
   italicTitles = false,
+  headingLevel = 3,
   className,
 }: FactGridProps) {
+  const TitleHeading = headingLevel === 2 ? "h2" : "h3";
   const half = Math.ceil(items.length / 2);
   return (
     <ul className={clsx(styles.factGrid, columns === 3 && styles.factGridThree, className)}>
@@ -50,9 +54,11 @@ export function FactGrid({
               </span>
             ) : null}
             {item.title ? (
-              <h3 className={italicTitles ? styles.factGridTitleItalic : styles.factGridTitle}>
+              <TitleHeading
+                className={italicTitles ? styles.factGridTitleItalic : styles.factGridTitle}
+              >
                 {item.title}
-              </h3>
+              </TitleHeading>
             ) : null}
             <p className={styles.factGridText}>{item.text}</p>
           </li>

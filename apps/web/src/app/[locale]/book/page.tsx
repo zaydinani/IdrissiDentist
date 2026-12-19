@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import { Skeleton } from "@/components/ui/Skeleton/Skeleton";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -80,28 +78,19 @@ export default async function BookPage({ params }: PageProps<"/[locale]/book">) 
         size="display"
         aside={<p className={styles.bookSide}>{book.side}</p>}
       />
+      {/* Rendered per request, so the flow (it reads the URL) is in the first HTML chunk. */}
       <Section spacing="none" className={styles.bookBody}>
-        {/* The flow renders in the browser (it reads the URL); hold its space meanwhile so the
-            footer does not jump up and back down. */}
-        <Suspense
-          fallback={
-            <div className={styles.bookFallback} aria-busy="true">
-              <Skeleton shape="block" count={3} />
-            </div>
-          }
-        >
-          <BookingFlow
-            locale={locale}
-            intl={intlLocale[locale]}
-            copy={book}
-            services={options}
-            dentists={dentists}
-            window={window}
-            call={{ href: telHref(brand.contact.phone), label: tCommon("callClinic") }}
-            whatsapp={{ href: whatsappHref(brand.contact.whatsapp), label: tCommon("whatsapp") }}
-            confirm={confirmBooking}
-          />
-        </Suspense>
+        <BookingFlow
+          locale={locale}
+          intl={intlLocale[locale]}
+          copy={book}
+          services={options}
+          dentists={dentists}
+          window={window}
+          call={{ href: telHref(brand.contact.phone), label: tCommon("callClinic") }}
+          whatsapp={{ href: whatsappHref(brand.contact.whatsapp), label: tCommon("whatsapp") }}
+          confirm={confirmBooking}
+        />
       </Section>
     </>
   );

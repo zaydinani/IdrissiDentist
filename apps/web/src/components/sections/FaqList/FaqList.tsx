@@ -22,6 +22,8 @@ export interface FaqListProps {
   defaultOpen?: string;
   /** Questions in the display serif (the FAQ page). */
   serif?: boolean;
+  /** Heading level of each question: 2 where the list sits right under the page H1. */
+  headingLevel?: 2 | 3;
   className?: string;
 }
 
@@ -36,8 +38,10 @@ export function FaqList({
   idPrefix = "",
   defaultOpen,
   serif = false,
+  headingLevel = 3,
   className,
 }: FaqListProps) {
+  const QuestionHeading = headingLevel === 2 ? "h2" : "h3";
   const [open, setOpen] = useState<ReadonlySet<string>>(
     () => new Set(defaultOpen ? [defaultOpen] : []),
   );
@@ -81,7 +85,7 @@ export function FaqList({
             id={id}
             className={isOpen ? styles.faqListItemIsOpen : styles.faqListItem}
           >
-            <h3 className={styles.faqListHeading}>
+            <QuestionHeading className={styles.faqListHeading}>
               <button
                 type="button"
                 id={`${id}-button`}
@@ -100,7 +104,7 @@ export function FaqList({
                   <Icon icon={Plus} size="md" />
                 </span>
               </button>
-            </h3>
+            </QuestionHeading>
             <div
               id={`${id}-answer`}
               role="region"

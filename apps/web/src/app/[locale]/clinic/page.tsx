@@ -77,7 +77,7 @@ export default async function ClinicPage({ params }: PageProps<"/[locale]/clinic
       />
 
       <Section spacing="none">
-        <PhotoMosaic photos={[c.photos[0]!, c.photos[1]!, c.photos[2]!, c.photos[3]!]} />
+        <PhotoMosaic photos={[c.photos[0]!, c.photos[1]!, c.photos[2]!, c.photos[3]!]} priority />
       </Section>
 
       <Section spacing="lg" labelledBy="inside-title">
