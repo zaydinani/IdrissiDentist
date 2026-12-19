@@ -14,7 +14,7 @@ export interface DateBadgeProps {
 export function DateBadge({ date, locale, className }: DateBadgeProps) {
   const part = (options: Intl.DateTimeFormatOptions) => formatClinicDate(date, locale, options);
   return (
-    <span className={clsx(styles.dateBadge, className)}>
+    <span className={clsx(styles.dateBadge, className)} data-arch="" data-reveal="wiggle">
       <span className={styles.dateBadgeHidden}>
         {part({ weekday: "long", day: "numeric", month: "long" })}
       </span>

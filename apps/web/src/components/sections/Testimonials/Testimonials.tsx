@@ -34,7 +34,12 @@ export function Testimonials({ content, items }: TestimonialsProps) {
               <figure className={i === 1 ? styles.testimonialsCardSoft : styles.testimonialsCard}>
                 <blockquote className={styles.testimonialsQuote}>“{item.quote}”</blockquote>
                 <figcaption className={styles.testimonialsAuthor}>
-                  <span className={styles.testimonialsInitials} aria-hidden="true">
+                  <span
+                    className={styles.testimonialsInitials}
+                    aria-hidden="true"
+                    data-arch=""
+                    data-reveal="wiggle"
+                  >
                     {initialsOf(item.author)}
                   </span>
                   <span>

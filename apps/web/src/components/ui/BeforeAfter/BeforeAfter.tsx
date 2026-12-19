@@ -67,6 +67,7 @@ export function BeforeAfter({ before, after, labels, className }: BeforeAfterPro
     <div
       ref={frame}
       className={clsx(styles.beforeAfter, className)}
+      data-cursor-drag=""
       style={{ "--split": `${value}%` } as React.CSSProperties}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

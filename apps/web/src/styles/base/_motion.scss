@@ -66,23 +66,23 @@
     opacity: 0;
   }
 
-  [data-reveal][data-inview="true"] {
+  [data-reveal]:is([data-inview="true"], [data-reveal-now] *) {
     animation-duration: duration(slow);
     animation-timing-function: ease(out);
     animation-fill-mode: both;
     animation-delay: calc(var(--reveal-index, 0) * 80ms);
   }
 
-  [data-reveal="rise"][data-inview="true"] {
+  [data-reveal="rise"]:is([data-inview="true"], [data-reveal-now] *) {
     animation-name: rise;
   }
 
-  [data-reveal="settle"][data-inview="true"] {
+  [data-reveal="settle"]:is([data-inview="true"], [data-reveal-now] *) {
     animation-name: settle;
     animation-duration: duration(draw);
   }
 
-  [data-reveal="fade"][data-inview="true"] {
+  [data-reveal="fade"]:is([data-inview="true"], [data-reveal-now] *) {
     animation-name: fade;
   }
 }
@@ -90,4 +90,333 @@
 // Without JS the observer never runs: never leave content hidden.
 html:not([data-js]) [data-reveal] {
   opacity: 1;
+}
+
+// ---- Motion foundation ------------------------------------------------------------------
+// Individual transform properties (translate, rotate, scale) let a reveal, the scroll lean
+// and a hover lift stack on one element without overwriting each other.
+
+// Soft rubber arch: rises, overshoots once, settles.
+@keyframes arch-wiggle {
+  0% {
+    opacity: 0;
+    rotate: -3deg;
+    scale: 0.9;
+    translate: 0 space(4);
+  }
+  55% {
+    opacity: 1;
+    rotate: 2deg;
+    scale: 1.03;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 1;
+    rotate: 0deg;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  50% {
+    scale: 1.7;
+    opacity: 0.45;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1 1.25;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes pop {
+  0% {
+    scale: 0.92;
+  }
+  60% {
+    scale: 1.06;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes curtain-off {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    translate: var(--slide-from, #{space(8)}) 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes parallax {
+  from {
+    translate: 0 -5%;
+  }
+  to {
+    translate: 0 5%;
+  }
+}
+
+@keyframes rise-line {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@include motion-ok {
+  // A group that comes into view together staggers on its own (RevealRoot sets the order).
+  [data-reveal]:is([data-inview="true"], [data-reveal-now] *) {
+    animation-delay: calc(var(--reveal-index, var(--reveal-stagger, 0)) * 80ms);
+  }
+
+  [data-reveal="wiggle"]:is([data-inview="true"], [data-reveal-now] *) {
+    opacity: 1;
+    animation-name: arch-wiggle;
+    animation-duration: 700ms;
+    animation-timing-function: ease(out);
+    // backwards: once settled, the scroll lean (rotate) takes over.
+    animation-fill-mode: backwards;
+    animation-delay: calc(var(--reveal-index, var(--reveal-stagger, 0)) * 70ms);
+  }
+
+  // Headlines: the heading itself stays, its lines rise one after another, the clay word last.
+  [data-reveal="lines"] {
+    opacity: 1;
+  }
+
+  [data-reveal="lines"] [data-line] {
+    opacity: 0;
+  }
+
+  [data-reveal="lines"]:is([data-inview="true"], [data-reveal-now] *) [data-line] {
+    animation: rise-line duration(slow) ease(out) both;
+    animation-delay: calc(var(--line, 0) * 90ms);
+  }
+
+  // Arches lean a touch with the scroll and straighten when it stops (ScrollLean writes --lean).
+  [data-arch] {
+    rotate: calc(var(--lean, 0) * 1deg);
+  }
+
+  [dir="rtl"] [data-arch] {
+    rotate: calc(var(--lean, 0) * -1deg);
+  }
+
+  // Photos arrive through a cream panel that slides away.
+  [data-arch]:has(> img)::after {
+    position: absolute;
+    z-index: z(raised);
+    inset: 0;
+    background-color: color(page);
+    content: "";
+    pointer-events: none;
+  }
+
+  [data-arch]:is([data-inview="true"], [data-reveal-now] *):has(> img)::after {
+    animation: curtain-off duration(draw) ease(inOut) both;
+    animation-delay: calc(var(--reveal-index, var(--reveal-stagger, 0)) * 70ms + 120ms);
+  }
+
+  // Desktop hover: the frame lifts, the photo moves closer inside it.
+  @media (hover: hover) and (pointer: fine) {
+    [data-arch] {
+      transition: translate duration(base) ease(out);
+    }
+
+    [data-arch] > img {
+      transition: scale duration(slow) ease(out);
+    }
+
+    a:hover [data-arch],
+    [data-arch]:hover {
+      translate: 0 rem(-4);
+    }
+
+    a:hover [data-arch] > img,
+    [data-arch]:hover > img {
+      scale: 1.06;
+    }
+  }
+
+  // The photo drifts a little slower than the page, inside its frame.
+  @supports (animation-timeline: view()) {
+    [data-arch] > img {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      scale: 1.12;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      a:hover [data-arch] > img,
+      [data-arch]:hover > img {
+        scale: 1.18;
+      }
+    }
+  }
+
+  // Loops pause off-screen, in hidden tabs and beyond the two allowed (LoopGuard).
+  [data-loop-paused],
+  [data-loop-paused] * {
+    animation-play-state: paused;
+  }
+}
+
+// The kit's reduced-motion switch, for testing without changing the OS setting.
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduce-motion] [data-reveal],
+html[data-reduce-motion] [data-reveal] [data-line] {
+  opacity: 1 !important;
+}
+
+html[data-reduce-motion] [data-arch]:has(> img)::after {
+  display: none;
+}
+
+html:not([data-js]) [data-arch]::after {
+  display: none;
+}
+
+@keyframes open-down {
+  from {
+    opacity: 0;
+    transform: translateY(-#{space(2)});
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes day-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+// ---- Cards lift on hover -----------------------------------------------------------------
+// The card rises 4px (translate) and a warm shadow fades in on a pseudo-element (opacity), so
+// nothing but transform and opacity moves.
+[data-lift] {
+  position: relative;
+}
+
+[data-lift]::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: shadow(lift);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  a[data-lift]:hover,
+  [data-lift]:has(a:hover) {
+    translate: 0 rem(-4);
+  }
+
+  a[data-lift]:hover::after,
+  [data-lift]:has(a:hover)::after {
+    opacity: 1;
+  }
+}
+
+@include motion-ok {
+  [data-lift] {
+    transition: translate duration(base) ease(out);
+  }
+
+  [data-lift]::after {
+    transition: opacity duration(base) ease(out);
+  }
+}
+
+// ---- Page transitions ----------------------------------------------------------------------
+// React's <ViewTransition> around the page content: a soft cross-fade, and the care photo
+// morphing into the treatment hero (share="morph"). The header and footer stay put.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: duration(base);
+  animation-timing-function: ease(out);
+}
+
+::view-transition-group(.morph) {
+  animation-duration: duration(slow);
+  animation-timing-function: ease(out);
+}
+
+@include reduced-motion {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+html[data-reduce-motion]::view-transition-group(*),
+html[data-reduce-motion]::view-transition-old(*),
+html[data-reduce-motion]::view-transition-new(*) {
+  animation: none;
+}
+
+// Loader handoff: entrances under the intro screen hold their first frame until it opens.
+html[data-intro]:not([data-intro-open]) [data-reveal],
+html[data-intro]:not([data-intro-open]) [data-reveal] [data-line],
+html[data-intro]:not([data-intro-open]) [data-reveal] *,
+html[data-intro]:not([data-intro-open]) [data-arch]::after {
+  animation-play-state: paused;
+}
+
+// Page-top photos are the largest paint: no cream panel over them, they settle in directly.
+[data-reveal-now] [data-arch]::after {
+  display: none;
 }

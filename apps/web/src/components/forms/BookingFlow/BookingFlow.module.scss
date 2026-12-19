@@ -200,3 +200,23 @@
   background-color: color(page);
   color: color(text);
 }
+
+// Each step slides in from the side you are moving towards (mirrored in Arabic).
+@include motion-ok {
+  .bookingFlowStep {
+    --slide-from: #{space(8)};
+    animation: slide-in duration(slow) ease(out) both;
+  }
+
+  .bookingFlowStep[data-direction="back"] {
+    --slide-from: -#{space(8)};
+  }
+
+  .bookingFlowStep:dir(rtl) {
+    --slide-from: -#{space(8)};
+  }
+
+  .bookingFlowStep[data-direction="back"]:dir(rtl) {
+    --slide-from: #{space(8)};
+  }
+}

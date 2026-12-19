@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -112,14 +113,16 @@ export default async function TreatmentPage({ params }: PageProps<"/[locale]/car
         asideAlign="center"
         className={styles.treatmentHero}
         aside={
-          <Arch
-            ratio="4:5"
-            tone={
-              item.category === "children" || item.category === "straightening" ? "sage" : "tan"
-            }
-          >
-            <Media media={item.photo} sizes="(min-width: 1024px) 34vw, 90vw" priority fill />
-          </Arch>
+          <ViewTransition name={`care-photo-${slug}`} share="morph" default="none">
+            <Arch
+              ratio="4:5"
+              tone={
+                item.category === "children" || item.category === "straightening" ? "sage" : "tan"
+              }
+            >
+              <Media media={item.photo} sizes="(min-width: 1024px) 34vw, 90vw" priority fill />
+            </Arch>
+          </ViewTransition>
         }
       >
         <p>{item.intro}</p>

@@ -34,6 +34,7 @@ export function CareUrgentCard({
       data-category="urgent"
       data-scheme="clay"
       data-reveal="rise"
+      data-lift=""
     >
       <Arch ratio="1:1" tone="ink" bottom="none" className={styles.careUrgentCardArch}>
         <span className={styles.careUrgentCardIcon} aria-hidden="true">

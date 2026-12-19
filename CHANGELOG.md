@@ -7,6 +7,26 @@ versions follow semantic versioning.
 
 ### Added
 
+- Photos in every designed slot (24 Pexels photos, one warm grade, one model per person),
+  Dr. Idrissi cut out and breaking over the hero arch with a clay shadow, credits in CREDITS.
+- Live opening status wherever the hours appear (emergency bar from tablets up, hero, Clinic
+  table with a countdown on today, Contact, Emergencies): one pure `getOpeningStatus`
+  computed in Africa/Casablanca, minute-aligned updates that pause in hidden tabs, FR/AR
+  wording with plurals, 21 unit tests (lunch, Saturday, holidays, Ramadan offset, other time
+  zones).
+- Motion: headlines rise line by line with the clay word last and its smile drawing; arches
+  wiggle in with a stagger, lean with the scroll, lift and zoom on hover, drift inside their
+  frame, and photos arrive through a cream panel; hero and footer edges breathe (the footer
+  draws first); numbers count up; magnetic primary buttons, press-in, sliding arrows; card
+  lift; smooth FAQ open; turning ring on the next-free badge; pulsing open dot; booking steps
+  slide by direction, calendar days fade in, the chosen time pops; cross-fade between pages
+  and the care photo morphing into the treatment hero (React view transitions).
+- Extras: paper grain, desktop custom cursor ("Drag" over the before/after slider), reading
+  progress smile on Care/Legal/Privacy, scroll-to-top arch, 404 smile that turns into a real
+  smile, sticky phone bar that hides while scrolling down, loader handoff to the hero.
+- Loop guard (loops run only on screen, in visible tabs, two at most), reduced-motion switch
+  in `/kit`, motion e2e tests (stagger, lean, count-up, loops, reduced motion, kit switch).
+
 - Global layout: emergency bar with live open/closed state, header (wordmark, nav with
   smile underline, EN · FR · ع switch that keeps the page, theme toggle, Book), phone menu
   (native modal dialog), sticky Call / Book bar on phones, footer (mirrored smile edge,
@@ -44,6 +64,12 @@ versions follow semantic versioning.
   phone menu focus handling.
 
 ### Fixed
+
+- Page tops start their entrance on first paint instead of waiting for scripts (better LCP).
+- The phone emergency bar no longer re-wraps when the web font arrives, and /book holds the
+  space of the booking flow while it loads (layout shift under 0.05 on every page; /ar was
+  0.15).
+- The hero cut-out no longer shows the photo-frame tint behind it.
 
 - The header toggle reapplies the saved theme on 404 and 500, which Next sends without the
   head script.

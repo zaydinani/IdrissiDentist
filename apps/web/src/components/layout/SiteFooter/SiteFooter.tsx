@@ -9,6 +9,7 @@ import { SmileLine } from "@/components/ui/SmileLine/SmileLine";
 import { Container } from "../Container/Container";
 import { LanguageSwitch } from "../LanguageSwitch/LanguageSwitch";
 import { NAV_ITEMS } from "../NavLinks/navItems";
+import { ScrollTop } from "../ScrollTop/ScrollTop";
 import { CookieSettingsButton } from "./CookieSettingsButton";
 import styles from "./SiteFooter.module.scss";
 
@@ -17,9 +18,10 @@ export interface SiteFooterProps {
 }
 
 export async function SiteFooter({ locale }: SiteFooterProps) {
-  const [t, tNav] = await Promise.all([
+  const [t, tNav, tc] = await Promise.all([
     getTranslations({ locale, namespace: "footer" }),
     getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "common" }),
   ]);
   const hours = groupWeeklyHours(await getRepository().getOpeningHours());
   const methods = brand.payment.methods.map((m) => t(`methods.${m}`)).join(", ");
@@ -28,7 +30,8 @@ export async function SiteFooter({ locale }: SiteFooterProps) {
 
   return (
     <footer className={styles.siteFooter} data-scheme="ink">
-      <SmileLine variant="edge" mirrored className={styles.siteFooterEdge} />
+      <SmileLine variant="edge" mirrored draw breathe className={styles.siteFooterEdge} />
+      <ScrollTop label={tc("backToTop")} />
       <Container className={styles.siteFooterGrid}>
         <div className={styles.siteFooterAbout}>
           <span className={styles.siteFooterName} lang="fr" translate="no">

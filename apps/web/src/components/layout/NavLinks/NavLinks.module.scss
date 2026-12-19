@@ -50,3 +50,59 @@
 .navLinksLinkIsActive {
   color: color(text);
 }
+
+// The smile underline: a window that opens (wipe), with the line held still inside it.
+.navLinksSmile {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -0.3em;
+  overflow: hidden;
+  block-size: 0.3em;
+  pointer-events: none;
+}
+
+.navLinksSmileInner {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+// The line fills the window instead of hanging under its parent as it does under a headline.
+.navLinksSmile .navLinksSmileInner > * {
+  inset: 0;
+  block-size: 100%;
+}
+
+.navLinksLinkIsActive .navLinksSmileInner {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .navLinksLink:hover .navLinksSmileInner {
+    opacity: 1;
+  }
+}
+
+@include motion-ok {
+  @media (hover: hover) {
+    .navLinksLink:not(.navLinksLinkIsActive) .navLinksSmileInner {
+      transform: translateX(-101%);
+      transition:
+        transform duration(slow) ease(out),
+        opacity duration(fast) ease(out);
+    }
+
+    .navLinksLink:not(.navLinksLinkIsActive):dir(rtl) .navLinksSmileInner {
+      transform: translateX(101%);
+    }
+
+    .navLinksLink:not(.navLinksLinkIsActive):hover .navLinksSmileInner {
+      transform: none;
+    }
+  }
+}
+
+// The stacked phone menu keeps a plain look.
+.navLinksStacked .navLinksSmile {
+  display: none;
+}

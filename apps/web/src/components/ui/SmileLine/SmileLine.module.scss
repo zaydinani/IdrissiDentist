@@ -6,7 +6,15 @@
   color: color(accent);
 }
 
+.smileLineBody {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
 .smileLineClip {
+  position: relative;
   display: block;
   overflow: hidden;
   inline-size: 100%;
@@ -18,6 +26,12 @@
   inline-size: 100%;
   block-size: 100%;
   overflow: visible;
+}
+
+// The canvas fill under an edge sits behind the stroke and never draws in.
+.smileLineBody > .smileLineSvg {
+  position: absolute;
+  inset: 0;
 }
 
 .smileLineStroke {
@@ -71,21 +85,49 @@
   }
 }
 
-.smileLineIsMirrored .smileLineSvg {
+.smileLineIsMirrored .smileLineBody {
   transform: scaleY(-1);
 }
 
 // Right-to-left pages draw the line from the other side.
-.smileLine:dir(rtl) .smileLineSvg {
+.smileLine:dir(rtl) .smileLineBody {
   transform: scaleX(-1);
 }
 
-.smileLineIsMirrored:dir(rtl) .smileLineSvg {
+.smileLineIsMirrored:dir(rtl) .smileLineBody {
   transform: scale(-1, -1);
 }
 
-// Draw-in: the clip window slides open while the line stays put (transform only).
+// Breathing grows the curve from the edge it is attached to.
+.smileLineBreathes .smileLineBody {
+  transform-origin: 50% 100%;
+}
+
+.smileLineBreathes.smileLineIsMirrored .smileLineBody {
+  transform-origin: 50% 0;
+}
+
+@keyframes smile-clip {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes smile-svg {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @include motion-ok {
+  // Draw-in: the clip window slides open while the line stays put (transform only).
+  // An animation, not a transition, so it also plays when the line is visible on first paint.
   .smileLine[data-reveal="draw"] {
     opacity: 1;
 
@@ -93,28 +135,48 @@
       transform: translateX(-100%);
     }
 
-    .smileLineSvg {
+    .smileLineStrokeSvg {
       transform: translateX(100%);
-    }
-
-    &:dir(rtl) .smileLineClip {
-      transform: translateX(100%);
-    }
-
-    &:dir(rtl) .smileLineSvg {
-      transform: translateX(-100%) scaleX(-1);
     }
   }
 
-  .smileLine[data-reveal="draw"][data-inview="true"] {
-    .smileLineClip,
-    .smileLineSvg {
-      transition: transform duration(draw) ease(inOut);
-      transform: none;
+  .smileLine[data-reveal="draw"]:is([data-inview="true"], :global([data-reveal-now]) *) {
+    .smileLineClip {
+      animation: smile-clip duration(draw) ease(inOut) both;
+      animation-delay: var(--draw-delay);
     }
 
-    &:dir(rtl) .smileLineSvg {
-      transform: scaleX(-1);
+    .smileLineStrokeSvg {
+      animation: smile-svg duration(draw) ease(inOut) both;
+      animation-delay: var(--draw-delay);
     }
   }
+
+  .smileLineBreathes .smileLineBody {
+    animation: breathe duration(breathe) ease(inOut) infinite;
+  }
+
+  // The footer edge draws in first, then starts breathing.
+  .smileLineBreathes[data-reveal="draw"] .smileLineBody {
+    animation-delay: duration(draw);
+  }
+
+  .smileLineFlips .smileLineBody {
+    transition: transform duration(slow) ease(out);
+  }
+}
+
+// 404: the upside-down line becomes a real smile when you point at it or tap it.
+.smileLineFlips {
+  pointer-events: auto;
+}
+
+.smileLineFlips:hover .smileLineBody,
+.smileLineFlips:active .smileLineBody {
+  transform: none;
+}
+
+.smileLineFlips:dir(rtl):hover .smileLineBody,
+.smileLineFlips:dir(rtl):active .smileLineBody {
+  transform: scaleX(-1);
 }

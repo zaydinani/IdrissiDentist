@@ -54,6 +54,7 @@ export function PanelCard({
       className={clsx(styles.panelCard, layoutClass[layout], className)}
       {...(tone === "sage" ? { "data-scheme": "sage" } : {})}
       data-reveal="settle"
+      data-lift=""
     >
       <div className={styles.panelCardPhoto}>
         <Arch

@@ -25,6 +25,7 @@ import { JsonLd } from "@/components/ui/JsonLd/JsonLd";
 import { NumberedList } from "@/components/ui/NumberedList/NumberedList";
 import { SmileLine } from "@/components/ui/SmileLine/SmileLine";
 import styles from "./page.module.scss";
+import { ScrollProgress } from "@/components/layout/ScrollProgress/ScrollProgress";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/care">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -77,6 +78,7 @@ export default async function CarePage({ params }: PageProps<"/[locale]/care">) 
 
   return (
     <>
+      <ScrollProgress />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
           { name: tNav("home"), path: "/" },
@@ -124,6 +126,7 @@ export default async function CarePage({ params }: PageProps<"/[locale]/care">) 
             return (
               <CareRow
                 key={slug}
+                morphName={`care-photo-${slug}`}
                 category={item.category}
                 eyebrow={`${pad(index)} · ${care.filters[item.category]}`}
                 tone={sage ? "sage" : "sand"}

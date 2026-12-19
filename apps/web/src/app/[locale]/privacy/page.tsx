@@ -13,6 +13,7 @@ import { Heading } from "@/components/ui/Heading/Heading";
 import { TemplateNotice } from "@/components/ui/TemplateNotice/TemplateNotice";
 import { sendDataRequest } from "./actions";
 import styles from "./page.module.scss";
+import { ScrollProgress } from "@/components/layout/ScrollProgress/ScrollProgress";
 
 export async function generateMetadata({
   params,
@@ -33,6 +34,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
 
   return (
     <>
+      <ScrollProgress />
       <PageHero
         locale={locale}
         breadcrumbs={[{ label: tNav("home"), href: "/" }, { label: tFooter("privacy") }]}

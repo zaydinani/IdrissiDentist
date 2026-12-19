@@ -18,7 +18,9 @@
     "learnMore": "Learn more",
     "placeholderImage": "Placeholder photo",
     "bookTime": "Book {when}",
-    "today": "Today"
+    "today": "Today",
+    "backToTop": "Haut de page",
+    "drag": "Glisser"
   },
   "nav": {
     "label": "Main",
@@ -103,7 +105,8 @@
       "faqList": "Questions with deep links",
       "legal": "Template notice",
       "booking": "Booking parts: step bar, appointment card",
-      "cookies": "Cookie table (live consent switches)"
+      "cookies": "Cookie table (live consent switches)",
+      "motion": "Mouvement"
     },
     "demo": {
       "primary": "Book a visit",
@@ -165,7 +168,19 @@
         "before": "Your first visit, ",
         "accent": "step by step",
         "after": "."
-      }
+      },
+      "statSince": "Ouvert depuis",
+      "statDentists": "Dentistes",
+      "statFirstVisit": "Minutes pour une première visite"
+    },
+    "motion": {
+      "reduce": "Réduire les animations",
+      "reduceHint": "Coupe toutes les animations pour cette session, comme le réglage du système.",
+      "replay": "Rejouer",
+      "arches": "Les arches montent avec un léger rebond, penchent au défilement et se soulèvent au survol.",
+      "edges": "Les bords du haut et du pied de page respirent lentement ; les autres traits se dessinent.",
+      "numbers": "Les chiffres comptent une seule fois.",
+      "loops": "Deux boucles au plus, seulement à l’écran."
     }
   },
   "notFound": {
@@ -250,5 +265,25 @@
   },
   "breadcrumbs": {
     "label": "Breadcrumb"
+  },
+  "opening": {
+    "openUntil": "Ouvert · jusqu’à {time}",
+    "closesIn": "Ouvert · ferme dans {left}",
+    "closingSoon": "Ferme bientôt · dans {left}",
+    "backAtIn": "De retour à {time} · dans {left}",
+    "backAt": "De retour à {time}",
+    "opensTodayIn": "Ouvre aujourd’hui à {time} · dans {left}",
+    "opensToday": "Ouvre aujourd’hui à {time}",
+    "closed": "Fermé · ouvre {when}",
+    "closedOnly": "Fermé",
+    "holiday": "Fermé aujourd’hui ({reason}) · ouvre {when}",
+    "holidayOnly": "Fermé aujourd’hui ({reason})",
+    "whenTomorrow": "demain à {time}",
+    "whenDay": "{day} à {time}",
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "hoursMinutes": "{hours} {minutes}",
+    "callNow": "Ouvert : appelez-nous",
+    "closedNight": "Fermé : voyez ci-dessous quoi faire ce soir"
   }
 }

@@ -1,54 +1,60 @@
-# Motion plan (DRAFT, waiting for owner OK)
+# Motion (as built)
 
-No new dependency. Everything is CSS first, transform/opacity only, inside `motion-ok`, and off
-with `prefers-reduced-motion`.
+No new dependency. CSS first, transform/opacity only (including the individual `translate`,
+`rotate` and `scale` properties), inside `motion-ok`, and off with `prefers-reduced-motion` or
+the `/kit` "Reduce motion" switch (`<html data-reduce-motion>`, kept for the session).
 
-## Shared foundation (step 3, all shown in `/kit` with a reduced-motion toggle)
+## Shared foundation
 
-| Piece                               | Where it lives                                             | What it does                                                                                                                                                                                                                                                                                                                                                                                            |
-| ----------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RevealRoot` (extended)             | `components/ui/Reveal`                                     | The one IntersectionObserver that exists today. Gains named effects through `data-reveal="rise \| settle \| wiggle \| draw \| curtain \| count"` and `--reveal-i` for staggers. Each element runs once, then is unobserved.                                                                                                                                                                             |
-| `useScrollLean` → `ScrollLean` leaf | `lib/motion/scroll-lean.ts`                                | One passive scroll listener + one rAF per frame writes `--lean` (−3°…3°) on `<html>`, easing back to 0 about 150 ms after scrolling stops. Arches read it with `rotate: calc(var(--lean) * 1deg)`. Mirrored in RTL. Skipped on reduced motion.                                                                                                                                                          |
-| Arch wiggle                         | `arch-wiggle` keyframes in `styles/abstracts/_motion.scss` | rotate −3° → 2° → 0°, scale 0.9 → 1.03 → 1, 700 ms, 70 ms stagger per arch in a row.                                                                                                                                                                                                                                                                                                                    |
-| Arch photo hover + parallax         | `Arch` / `Media` styles                                    | Hover: image scales 1.05 inside the frame, frame lifts 4 px. Parallax: `animation-timeline: view()` moves the image −6 % → 6 % inside the frame, in `@supports`, static elsewhere.                                                                                                                                                                                                                      |
-| Breathing smile edges               | `SmileLine` `breathe` prop                                 | scaleY 1 → 1.25 → 1, 6.5 s ease-in-out, `vector-effect: non-scaling-stroke`. Footer edge: draws in once, then breathes.                                                                                                                                                                                                                                                                                 |
-| Loop guard                          | `lib/motion/loops.ts`                                      | Pauses every loop when the tab is hidden or the element is off-screen (`animation-play-state` via a data attribute), and caps visible loops at 2 (priority: open-now dot, hero edge, badge).                                                                                                                                                                                                            |
-| `CountUp` leaf                      | `components/ui/Stat`                                       | Counts once when visible, rAF, 900 ms ease-out. Server renders the final number, so no layout shift and nothing wrong without JS.                                                                                                                                                                                                                                                                       |
-| `Magnetic` leaf                     | `components/ui/Button`                                     | Primary pills follow the pointer up to 6 px (fine pointers only), press-in on click (scale 0.97).                                                                                                                                                                                                                                                                                                       |
-| `getOpeningStatus()`                | `lib/utils/opening-status.ts`                              | Pure function on top of today's `lib/data/opening.ts` (lunch break, closures, holidays). Returns state, next change and minutes left. `OpeningStatus` client leaf replaces `OpenNow`: minute-aligned timer, paused when hidden, same-size static line before mount, `aria-live="polite"` only on a state change. Full vitest list from the brief, FR and AR plurals via `Intl.PluralRules` in messages. |
+| Piece                 | Where it lives                                 | What it does                                                                                                                                                                                                                |
+| --------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RevealRoot`          | `components/ui/Reveal/RevealRoot.tsx`          | The one IntersectionObserver. Sets `data-inview` once; elements that arrive together get a stagger order in reading order (mirrored in Arabic). Effects: `rise`, `settle`, `fade`, `wiggle`, `lines`, `draw`, `grow`.       |
+| First-paint reveals   | `data-reveal-now` on `HomeHero` and `PageHero` | Page tops animate from first paint in CSS, without waiting for scripts, so the largest paint is not held back. No cream panel over page-top photos.                                                                         |
+| `MotionRoot`          | `components/layout/MotionRoot/MotionRoot.tsx`  | Scroll lean (max 2.5°, written only on arches on screen, eases back ~150 ms after scrolling stops, mirrored in RTL), loop guard, count-up, magnetic buttons. Mounted once in the layout; nothing runs with reduced motion.  |
+| Arch wiggle           | `arch-wiggle` in `styles/base/_motion.scss`    | rotate −3° → 2° → 0°, scale 0.9 → 1.03 → 1, 700 ms, 70 ms stagger. Every `Arch` (opt out with `motion="none"`), date badges, about-sentence arch, testimonial initials, scroll-to-top arch.                                 |
+| Arch hover + parallax | `[data-arch]` rules in `_motion.scss`          | Hover (fine pointers): frame lifts 4 px, photo scales inside it. Parallax: `animation-timeline: view()` moves the photo −5 % → 5 % inside the frame, in `@supports`, static elsewhere. Photos arrive through a cream panel. |
+| Breathing edges       | `SmileLine` `breathe`                          | scaleY 1 → 1.25 → 1 over 6.5 s from the attached edge, non-scaling stroke. Footer edge draws in first, then breathes.                                                                                                       |
+| Loop guard            | `MotionRoot`                                   | Loops (`data-loop`) run only on screen and in a visible tab, at most two at once: open-now dot, then hero edge, then badge.                                                                                                 |
+| Count-up              | `StatGrid` + `MotionRoot`                      | Plain numbers count once when revealed (years from value − 30). The server renders the final value; screen readers get a hidden copy.                                                                                       |
+| Opening status        | `lib/utils/opening-status.ts`, `OpeningStatus` | Pure `getOpeningStatus(now, schedule, locale)` in Africa/Casablanca; client leaf with a minute-aligned clock that pauses in hidden tabs; static weekly line before mount; live region only on a state change.               |
 
-## Where each effect goes (step 4)
+## Where each effect goes
 
-- **Every page:** headline lines rise with a 90 ms stagger, the italic clay word last with its
-  smile underline drawing; photos come in through a cream curtain panel (`translateX` on the
-  panel); cards lift with a warm shadow; link arrows slide 4 px; the active nav underline draws,
-  and draws on hover.
-- **Home:** hero after the loader (the loader dispatches `intro:done`, the hero starts on that
-  or right away if no loader); badge turns once per 40 s; hero bottom edge breathes; about-sentence
-  arch pills, care bento, team arches wiggle in rows; stats count up; FAQ "+" turns into "×" with
-  a smooth open (grid-rows trick is layout, so the panel content fades and rises instead).
-- **Care / treatment / team / clinic:** arch rows wiggle; arch photos parallax; timed steps and
-  time bar grow (`scaleX`).
-- **Booking:** steps slide sideways by direction (mirrored in Arabic); calendar days fade in one
-  after another (12 ms each, capped); the chosen time pill pops; confirmation smile draws.
-- **Dashboard:** status chips cross-fade, rows slide in, counters, smile-line empty states.
-- **Extras:** paper grain (one static 8 KB WebP tile at 4 % opacity on the page background);
-  custom desktop cursor (fine pointer only, hidden on touch and reduced motion, "Drag" over the
-  before/after slider); scroll-progress smile in the header on Care, Legal and Privacy
-  (`animation-timeline: scroll()`, hidden where unsupported); scroll-to-top arch near the footer;
-  404 smile flips to a real smile on hover or tap; sticky phone bar shows after the hero, hides
-  on scroll down, returns on scroll up; loader handoff as above.
+- **Every page:** headline lines rise (90 ms apart), the clay word last with its smile drawing;
+  arches wiggle in rows; photos come through a cream panel; linked cards lift with a warm shadow
+  (pseudo-element opacity); arrows after button labels slide 4 px; primary pills are magnetic
+  and press in; the nav underline wipes in on hover; FAQ answers slide down as "+" turns to "×".
+- **Home:** the hero waits under the intro loader and starts the moment the zipper opens
+  (`data-intro-open`); the badge's dashed ring turns once per 40 s (the text stays upright);
+  hero edge breathes; stats count up.
+- **Booking:** steps slide in from the side you move towards (mirrored in Arabic); calendar
+  days fade in one after another; the chosen time pops; the confirmation smile draws.
+- **Extras:** paper grain (160 px WebP tile drawn by `scripts/grain.mjs`); desktop cursor (clay
+  dot, ring over links and buttons, "Drag" over the before/after slider, text caret kept in
+  fields); reading-progress smile on Care, Legal and Privacy (`animation-timeline: scroll()`,
+  hidden where unsupported); scroll-to-top arch at the footer edge (a plain `#top` link); 404
+  smile turns into a real smile on hover or tap; phone bar tucks away while scrolling down.
+- **Page transitions:** React `<ViewTransition>` around the page content (cross-fade) and the
+  care photo morphing into the treatment hero (`share="morph"`). No flag needed in Next 16.5.
+- **Dashboard:** not built yet; its motion comes with it.
 
-## Page transitions
+## Measured (production build, Playwright, 412×823, 4× CPU slowdown, slow 4G)
 
-Next 16.5 needs **no experimental flag** for view transitions any more
-(`experimental.viewTransition` was removed in 16.3; React 19.3's `<ViewTransition>` is
-available). Proposal: a 250 ms cross-fade for every navigation, plus the arch photo morphing from
-a Care card into the treatment page hero (`viewTransitionName` per treatment). Browsers without
-the API just navigate normally.
+| Page                 | LCP before → after | CLS before → after | Blocking time before → after |
+| -------------------- | ------------------ | ------------------ | ---------------------------- |
+| `/en`                | 7.7 s → 4.0 s      | 0.003 → 0.002      | 242 → 370 ms                 |
+| `/en/care`           | 4.4 s → 1.4 s      | 0.012 → 0.010      | 228 → 206 ms                 |
+| `/en/care/check-ups` | 7.7 s → 2.4 s      | 0.003 → 0.000      | 238 → 208 ms                 |
+| `/en/team`           | 3.6 s → 4.6 s      | 0.023 → 0.023      | 243 → 247 ms                 |
+| `/en/clinic`         | 4.3 s → 4.6 s      | 0.003 → 0.000      | 269 → 247 ms                 |
+| `/en/book`           | 1.2 s → 1.9 s      | 0.015 → 0.013      | 546 → 539 ms                 |
+| `/en/faq`            | 1.2 s → 1.3 s      | 0.003 → 0.000      | 240 → 184 ms                 |
+| `/ar`                | 7.4 s → 3.7 s      | 0.150 → 0.000      | 291 → 267 ms                 |
 
-## Budget
+"Before" is the photos-round commit (72bac82). LCP on this throttled profile is mostly the photo
+download. Team and Clinic stay slower than before (their page-top arch fades in with the wiggle).
+Lighthouse itself was not run (not installed; needs the owner's OK).
 
-Estimated new client JS: about 6–8 KB gzip in total (scroll-lean, loop guard, count-up,
-magnetic, cursor, opening status). All loops pause off-screen. CLS stays 0: every animation
-starts from the final layout and only moves transform/opacity.
+New client JS: about 7 KB gzip for the motion layer (reveal observer, lean, loop guard, count-up,
+magnetic, cursor) and about 10 KB for the opening status chunk, within the 50 KB own-code budget
+(D-17, D-30). Home sends 229 KB of JS in total, framework included.

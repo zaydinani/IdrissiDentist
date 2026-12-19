@@ -33,7 +33,30 @@ const sizeClass: Record<HeadingSize, string | undefined> = {
 
 const defaultSize: Record<HeadingLevel, HeadingSize> = { 1: "h1", 2: "h2", 3: "h3", 4: "h4" };
 
-/** Every headline carries one italic clay word; the smile line marks the main one. */
+interface Piece {
+  text: string;
+  accent?: boolean;
+}
+
+/** Splits before + accent + after into the lines the copy breaks with "\n". */
+function linesOf(headline: Headline): Piece[][] {
+  const lines: Piece[][] = [[]];
+  const push = (text: string, accent = false) =>
+    text.split("\n").forEach((part, i) => {
+      if (i > 0) lines.push([]);
+      if (part) lines.at(-1)?.push({ text: part, accent });
+    });
+  push(headline.before);
+  push(headline.accent, true);
+  push(headline.after);
+  return lines.filter((l) => l.length);
+}
+
+/**
+ * Every headline carries one italic clay word; the smile line marks the main one.
+ * Headlines rise in line by line when they come into view; the clay word comes last and its
+ * smile underline draws under it.
+ */
 export function Heading({
   level,
   size,
@@ -55,20 +78,43 @@ export function Heading({
         align === "center" && styles.headingCenter,
         className,
       )}
-      {...(reveal ? { "data-reveal": "rise" } : {})}
+      {...(headline ? { "data-reveal": "lines" } : reveal ? { "data-reveal": "rise" } : {})}
     >
-      {headline ? (
-        <>
-          {headline.before}
-          <em className={styles.headingAccent}>
-            {headline.accent}
-            {smile ? <SmileLine variant="underline" draw /> : null}
-          </em>
-          {headline.after}
-        </>
-      ) : (
-        children
-      )}
+      {headline
+        ? (() => {
+            const lines = linesOf(headline);
+            const accentDelay = lines.length;
+            return lines.map((line, i) => (
+              <span
+                key={i}
+                className={styles.headingLine}
+                data-line=""
+                style={{ "--line": i } as React.CSSProperties}
+              >
+                {line.map((piece, j) =>
+                  piece.accent ? (
+                    <em
+                      key={j}
+                      className={styles.headingAccent}
+                      data-line=""
+                      style={
+                        {
+                          "--line": accentDelay,
+                          "--draw-delay": `${accentDelay * 90 + 400}ms`,
+                        } as React.CSSProperties
+                      }
+                    >
+                      {piece.text}
+                      {smile ? <SmileLine variant="underline" draw /> : null}
+                    </em>
+                  ) : (
+                    <span key={j}>{piece.text}</span>
+                  ),
+                )}
+              </span>
+            ));
+          })()
+        : children}
     </Tag>
   );
 }

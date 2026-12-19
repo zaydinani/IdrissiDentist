@@ -94,6 +94,8 @@ export function BookingFlow({
   const titleRef = useRef<HTMLHeadingElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
+  // Which way the last step change went: the new step slides in from that side.
+  const [direction, setDirection] = useState<1 | -1>(1);
 
   useEffect(() => {
     startedAt.current = Date.now();
@@ -121,6 +123,7 @@ export function BookingFlow({
   const go = (next: Partial<BookSearch>, nextStep: number = step) => {
     const merged = { ...next, step: nextStep as BookSearch["step"] };
     moved.current = nextStep !== step;
+    if (nextStep !== step) setDirection(nextStep > step ? 1 : -1);
     setFailure(null);
     const nextQuery = bookQuery(merged);
     setOptimistic({ base: live, query: nextQuery });
@@ -251,135 +254,141 @@ export function BookingFlow({
             {titles[step - 1]}
           </h2>
 
-          {step === 1 ? (
-            <>
-              <OptionCards
-                name="treatment"
-                labelledBy={TITLE_ID}
-                value={state.treatment}
-                onChange={chooseTreatment}
-                options={services.map((s) => ({
-                  value: s.id,
-                  label: s.label,
-                  detail: s.detail,
-                  ...(s.bookableOnline ? {} : { tone: "urgent" as const }),
-                }))}
-              />
-              {isEmergency ? (
-                <CallCard
-                  tone="clay"
-                  title={copy.treatment.emergencyTitle}
-                  text={copy.treatment.emergencyText}
-                  call={call}
-                  whatsapp={whatsapp}
-                  className={styles.bookingFlowCall}
+          <div
+            key={step}
+            className={styles.bookingFlowStep}
+            data-direction={direction === 1 ? "next" : "back"}
+          >
+            {step === 1 ? (
+              <>
+                <OptionCards
+                  name="treatment"
+                  labelledBy={TITLE_ID}
+                  value={state.treatment}
+                  onChange={chooseTreatment}
+                  options={services.map((s) => ({
+                    value: s.id,
+                    label: s.label,
+                    detail: s.detail,
+                    ...(s.bookableOnline ? {} : { tone: "urgent" as const }),
+                  }))}
                 />
-              ) : null}
-            </>
-          ) : null}
+                {isEmergency ? (
+                  <CallCard
+                    tone="clay"
+                    title={copy.treatment.emergencyTitle}
+                    text={copy.treatment.emergencyText}
+                    call={call}
+                    whatsapp={whatsapp}
+                    className={styles.bookingFlowCall}
+                  />
+                ) : null}
+              </>
+            ) : null}
 
-          {step === 2 ? (
-            <>
-              {service?.autoDentist ? (
-                <p className={styles.bookingFlowNote}>{copy.dentist.orthoNote}</p>
-              ) : null}
-              <OptionCards
-                name="dentist"
-                labelledBy={TITLE_ID}
-                value={state.dentist}
-                onChange={chooseDentist}
-                options={dentistOptions}
-              />
-            </>
-          ) : null}
+            {step === 2 ? (
+              <>
+                {service?.autoDentist ? (
+                  <p className={styles.bookingFlowNote}>{copy.dentist.orthoNote}</p>
+                ) : null}
+                <OptionCards
+                  name="dentist"
+                  labelledBy={TITLE_ID}
+                  value={state.dentist}
+                  onChange={chooseDentist}
+                  options={dentistOptions}
+                />
+              </>
+            ) : null}
 
-          {step === 3 && state.treatment && state.dentist ? (
-            <BookingCalendar
-              treatment={state.treatment}
-              dentist={state.dentist}
-              value={state.date}
-              onChange={chooseDate}
-              window={win}
-              intl={intl}
-              labels={copy.day}
-              labelledBy={TITLE_ID}
-            />
-          ) : null}
-
-          {step === 4 && state.treatment && state.dentist && state.date ? (
-            <>
-              <p className={styles.bookingFlowNote}>{dateText(state.date)}</p>
-              <SlotPicker
+            {step === 3 && state.treatment && state.dentist ? (
+              <BookingCalendar
                 treatment={state.treatment}
                 dentist={state.dentist}
-                date={state.date}
-                isSaturday={weekdayOf(state.date) === 6}
-                value={state.time}
-                onChange={chooseTime}
+                value={state.date}
+                onChange={chooseDate}
+                window={win}
+                intl={intl}
+                labels={copy.day}
                 labelledBy={TITLE_ID}
-                labels={{ ...copy.time, retry: copy.day.retry }}
               />
-            </>
-          ) : null}
+            ) : null}
 
-          {step === 5 ? (
-            <BookingDetails
-              value={details}
-              onChange={setDetails}
-              errors={showErrors ? errors : ({} as Partial<Record<DetailField, DetailError>>)}
-              labels={copy.details}
-              summaryRef={summaryRef}
-            />
-          ) : null}
+            {step === 4 && state.treatment && state.dentist && state.date ? (
+              <>
+                <p className={styles.bookingFlowNote}>{dateText(state.date)}</p>
+                <SlotPicker
+                  treatment={state.treatment}
+                  dentist={state.dentist}
+                  date={state.date}
+                  isSaturday={weekdayOf(state.date) === 6}
+                  value={state.time}
+                  onChange={chooseTime}
+                  labelledBy={TITLE_ID}
+                  labels={{ ...copy.time, retry: copy.day.retry }}
+                />
+              </>
+            ) : null}
 
-          {/* Honeypot: off-screen and skipped by keyboards and screen readers; bots fill it. */}
-          <div className={styles.bookingFlowTrap} aria-hidden="true">
-            <label htmlFor="book-website">Website</label>
-            <input id="book-website" ref={trapRef} type="text" tabIndex={-1} autoComplete="off" />
+            {step === 5 ? (
+              <BookingDetails
+                value={details}
+                onChange={setDetails}
+                errors={showErrors ? errors : ({} as Partial<Record<DetailField, DetailError>>)}
+                labels={copy.details}
+                summaryRef={summaryRef}
+              />
+            ) : null}
+
+            {/* Honeypot: off-screen and skipped by keyboards and screen readers; bots fill it. */}
+            <div className={styles.bookingFlowTrap} aria-hidden="true">
+              <label htmlFor="book-website">Website</label>
+              <input id="book-website" ref={trapRef} type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+
+            {step === 6 ? (
+              <>
+                <dl className={styles.bookingFlowReview}>
+                  {reviewRows.map((r) => (
+                    <div key={r.label} className={styles.bookingFlowReviewRow}>
+                      <dt className={styles.bookingFlowReviewLabel}>{r.label}</dt>
+                      <dd className={styles.bookingFlowReviewValue}>{r.value}</dd>
+                      <dd className={styles.bookingFlowReviewEdit}>
+                        <button
+                          type="button"
+                          className={styles.bookingFlowEdit}
+                          onClick={() => go(keep, r.step)}
+                        >
+                          {copy.edit}
+                          <span className={styles.bookingFlowHidden}>: {r.label}</span>
+                        </button>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <div
+                  role="alert"
+                  className={failure ? styles.bookingFlowFailure : styles.bookingFlowHidden}
+                >
+                  {failure ? (
+                    failure.reason === "slotTaken" ? (
+                      <>
+                        <p>{copy.review.slotTaken}</p>
+                        <Button
+                          variant="secondary"
+                          onClick={() => go({ ...keep, time: undefined }, 4)}
+                        >
+                          {copy.review.chooseAnother}
+                        </Button>
+                      </>
+                    ) : (
+                      <p>{copy.review.failed}</p>
+                    )
+                  ) : null}
+                </div>
+              </>
+            ) : null}
           </div>
-
-          {step === 6 ? (
-            <>
-              <dl className={styles.bookingFlowReview}>
-                {reviewRows.map((r) => (
-                  <div key={r.label} className={styles.bookingFlowReviewRow}>
-                    <dt className={styles.bookingFlowReviewLabel}>{r.label}</dt>
-                    <dd className={styles.bookingFlowReviewValue}>{r.value}</dd>
-                    <dd className={styles.bookingFlowReviewEdit}>
-                      <button
-                        type="button"
-                        className={styles.bookingFlowEdit}
-                        onClick={() => go(keep, r.step)}
-                      >
-                        {copy.edit}
-                        <span className={styles.bookingFlowHidden}>: {r.label}</span>
-                      </button>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <div
-                role="alert"
-                className={failure ? styles.bookingFlowFailure : styles.bookingFlowHidden}
-              >
-                {failure ? (
-                  failure.reason === "slotTaken" ? (
-                    <>
-                      <p>{copy.review.slotTaken}</p>
-                      <Button
-                        variant="secondary"
-                        onClick={() => go({ ...keep, time: undefined }, 4)}
-                      >
-                        {copy.review.chooseAnother}
-                      </Button>
-                    </>
-                  ) : (
-                    <p>{copy.review.failed}</p>
-                  )
-                ) : null}
-              </div>
-            </>
-          ) : null}
 
           <div className={styles.bookingFlowFoot}>
             <p className={styles.bookingFlowStepOf}>

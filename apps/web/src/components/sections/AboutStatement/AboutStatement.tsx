@@ -22,7 +22,12 @@ export function AboutStatement({ content, numbers }: AboutStatementProps) {
           </Eyebrow>
           <p className={styles.aboutStatementText} data-reveal="rise">
             {content.lead}
-            <span className={styles.aboutStatementArch} aria-hidden="true">
+            <span
+              className={styles.aboutStatementArch}
+              aria-hidden="true"
+              data-arch=""
+              data-reveal="wiggle"
+            >
               <svg className={styles.aboutStatementShape} viewBox="0 0 60 36" focusable="false">
                 <path d="M8 36V20a22 22 0 0 1 44 0v16" />
               </svg>

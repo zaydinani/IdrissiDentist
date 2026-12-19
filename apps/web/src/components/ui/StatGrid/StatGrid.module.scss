@@ -53,3 +53,7 @@
   @include text(small);
   color: color(textMuted);
 }
+
+.statGridHidden {
+  @include visually-hidden;
+}

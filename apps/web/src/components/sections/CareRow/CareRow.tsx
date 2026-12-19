@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import clsx from "clsx";
 import { ArrowRight } from "lucide-react";
 import type { Media as MediaData } from "@/lib/data/schemas";
@@ -22,6 +23,8 @@ export interface CareRowProps {
   tags: string[];
   photo: MediaData;
   view: { href: string; label: string };
+  /** Shared name with the treatment page hero, so the photo morphs between the two pages. */
+  morphName?: string;
   book: { href: string; label: string };
   className?: string;
 }
@@ -38,18 +41,26 @@ export function CareRow({
   photo,
   view,
   book,
+  morphName,
   className,
 }: CareRowProps) {
   return (
-    <li className={clsx(styles.careRow, className)} data-category={category} data-reveal="rise">
-      <Arch
-        ratio="4:3"
-        tone={tone === "sage" ? "sage" : "tan"}
-        bottom="none"
-        className={styles.careRowPhoto}
-      >
-        <Media media={photo} sizes="(min-width: 1024px) 220px, 90vw" fill />
-      </Arch>
+    <li
+      className={clsx(styles.careRow, className)}
+      data-category={category}
+      data-reveal="rise"
+      data-lift=""
+    >
+      <ViewTransition name={morphName} share="morph" default="none">
+        <Arch
+          ratio="4:3"
+          tone={tone === "sage" ? "sage" : "tan"}
+          bottom="none"
+          className={styles.careRowPhoto}
+        >
+          <Media media={photo} sizes="(min-width: 1024px) 220px, 90vw" fill />
+        </Arch>
+      </ViewTransition>
       <div className={styles.careRowBody}>
         <p className={clsx(styles.careRowEyebrow, tone === "sage" && styles.careRowEyebrowSage)}>
           {eyebrow}

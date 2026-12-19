@@ -2,6 +2,7 @@
 
 .roundBadge {
   @include flex(column, center, center, space(1));
+  position: relative;
   inline-size: rem(128);
   aspect-ratio: 1;
   padding: space(4);
@@ -14,6 +15,22 @@
 
   &:dir(rtl) {
     transform: rotate(8deg);
+  }
+
+  // The turning ring: decorative, slow, paused off-screen by the loop guard.
+  &::before {
+    position: absolute;
+    inset: space(1.5);
+    border: rem(1) dashed color(accent, 0.55);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+
+  @include motion-ok {
+    &::before {
+      animation: turn duration(turn) linear infinite;
+    }
   }
 }
 

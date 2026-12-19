@@ -31,6 +31,9 @@ import { Wordmark } from "@/components/ui/Wordmark/Wordmark";
 import { KitFormDemo, KitToastDemo } from "./KitDemos";
 import { KitBookingParts } from "./KitBookingParts";
 import { KitPageParts } from "./KitPageParts";
+import { KitMotionControls } from "./KitMotion";
+import { StatGrid } from "@/components/ui/StatGrid/StatGrid";
+import { DateBadge } from "@/components/ui/DateBadge/DateBadge";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -83,6 +86,56 @@ export default async function KitPage({ params }: PageProps<"/[locale]/kit">) {
             <p className={styles.kitIntro}>{t("intro")}</p>
           </div>
           <ThemeToggle labels={{ toLight: tTheme("toLight"), toDark: tTheme("toDark") }} />
+        </div>
+      </Section>
+
+      <Section spacing="sm">
+        <div id="kit-motion" className={styles.kitStack}>
+          <h2 className={styles.kitSectionTitle}>{t("sections.motion")}</h2>
+          <KitMotionControls
+            targetId="kit-motion"
+            labels={{
+              reduce: t("motion.reduce"),
+              reduceHint: t("motion.reduceHint"),
+              replay: t("motion.replay"),
+            }}
+          />
+          <p className={styles.kitBody}>{t("motion.arches")}</p>
+          <div className={styles.kitGrid}>
+            {team.slice(0, 4).map((person) => (
+              <Arch key={person.id} ratio="3:4" tone="sand">
+                <Media media={person.photo} sizes="(min-width: 1024px) 20vw, 45vw" fill />
+              </Arch>
+            ))}
+          </div>
+          <div className={styles.kitRow}>
+            <DateBadge date="2027-01-12" locale={locale} />
+            <DateBadge date="2027-01-14" locale={locale} />
+            <DateBadge date="2027-01-19" locale={locale} />
+          </div>
+          <p className={styles.kitBody}>{t("motion.edges")}</p>
+          <Heading level={2} headline={t.raw("demo.headline")} smile />
+          <SmileLine variant="divider" draw />
+          <SmileLine variant="edge" breathe />
+          <p className={styles.kitBody}>{t("motion.numbers")}</p>
+          <StatGrid
+            items={[
+              { value: "2019", caption: t("demo.statSince") },
+              { value: "2", caption: t("demo.statDentists") },
+              { value: "30", unit: t("demo.statUnit"), caption: t("demo.statFirstVisit") },
+            ]}
+          />
+          <p className={styles.kitBody}>{t("motion.loops")}</p>
+          <div className={styles.kitRow}>
+            <RoundBadge
+              label={t("demo.nextFree")}
+              value={t("demo.nextFreeValue")}
+              detail={t("demo.nextFreeDetail")}
+            />
+            <Button href="/book" icon={<ArrowRight />} iconPosition="end">
+              {t("demo.primary")}
+            </Button>
+          </div>
         </div>
       </Section>
 

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
 import { getContent } from "@/lib/data/content";
 import { getRepository } from "@/lib/data";
+import { clinicClosures } from "@/lib/data/opening";
 import { bookHref, buildHoursRows } from "@/lib/data/page-data";
 import type { ServiceId } from "@/lib/data/schemas";
 import { intlLocale } from "@/lib/i18n/routing";
@@ -55,7 +56,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       brand.features.showTestimonials ? repo.getTestimonials(locale) : Promise.resolve([]),
       brand.features.showBeforeAfter ? repo.getBeforeAfter(locale) : Promise.resolve([]),
     ]);
-  const closedDates = closures.map((c) => c.date);
+  const closedDays = clinicClosures(closures);
   const nameOf = (id: string | undefined) => shortName(team.find((p) => p.id === id)?.name ?? "");
   const lang = intlLocale[locale];
 
@@ -136,6 +137,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         nextFree={nextFree}
         labels={{ book: tCommon("bookVisit"), call: tCommon("call") }}
         phoneHref={phoneHref}
+        hours={hours}
+        closures={closedDays}
       />
       <AboutStatement
         content={home.about}
@@ -146,7 +149,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           firstVisitMinutes,
         }}
       />
-      <CareBento content={home.care} hours={hours} closedDates={closedDates} />
+      <CareBento content={home.care} hours={hours} closures={closedDays} />
       <FirstVisitBand content={home.firstVisit} />
       {brand.features.showBeforeAfter ? (
         <BeforeAfterPair content={home.beforeAfter} cases={cases} />

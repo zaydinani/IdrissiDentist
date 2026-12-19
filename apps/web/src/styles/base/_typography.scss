@@ -17,7 +17,20 @@ html {
 body {
   @include text(body);
   color: color(text);
+  // Paper grain: one small static tile (scripts/grain.mjs), faint enough to feel, not see.
   background-color: color(page);
+  background-image: url("/brand/grain.webp");
+  background-size: 160px 160px;
+}
+
+[data-theme="dark"] body {
+  background-blend-mode: soft-light;
+}
+
+@include motion-ok {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 // Fraunces soft axis on everywhere it is used (brand: soft, round terminals).

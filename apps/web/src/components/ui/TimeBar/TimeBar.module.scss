@@ -30,7 +30,7 @@
     transform: scaleX(0);
   }
 
-  .timeBarFill[data-reveal="grow"][data-inview="true"] {
+  .timeBarFill[data-reveal="grow"]:is([data-inview="true"], :global([data-reveal-now]) *) {
     transition: transform duration(loader) ease(out);
     transform: scaleX(1);
   }

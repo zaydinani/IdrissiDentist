@@ -7,9 +7,20 @@ import styles from "./IntroLoader.module.scss";
 
 /** Slightly longer than the CSS timeline, which ends at ~1.54s. */
 const TOTAL_MS = 1600;
+/** When the zipper starts to open (duration(draw) in the styles). */
+const OPEN_MS = 900;
+
+/**
+ * Handoff: page entrances (headline, portrait, reveals) wait, paused, while the loader covers
+ * them, and start the moment the zipper opens, so the two read as one movement.
+ */
+function open() {
+  document.documentElement.setAttribute("data-intro-open", "");
+}
 
 function finish() {
   document.documentElement.removeAttribute("data-intro");
+  document.documentElement.removeAttribute("data-intro-open");
 }
 
 /**
@@ -23,8 +34,12 @@ export function IntroLoader() {
 
   useEffect(() => {
     if (!document.documentElement.hasAttribute("data-intro")) return;
-    const id = window.setTimeout(finish, TOTAL_MS);
-    return () => window.clearTimeout(id);
+    const opening = window.setTimeout(open, OPEN_MS);
+    const done = window.setTimeout(finish, TOTAL_MS);
+    return () => {
+      window.clearTimeout(opening);
+      window.clearTimeout(done);
+    };
   }, []);
 
   return (

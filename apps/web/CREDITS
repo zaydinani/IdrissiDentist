@@ -13,6 +13,10 @@ with `npm run credits` after adding entries to `assets/credits.json`.
 
 - Lucide, ISC License. https://lucide.dev
 
+## Textures
+
+- public/brand/grain.webp: paper grain tile drawn by `scripts/grain.mjs` for this template (no source image).
+
 ## Images
 
 - images/home/hero-salma-idrissi: "Confident woman in burgundy uniform smiling" by Emily Gaibor, Pexels (https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/), Pexels License

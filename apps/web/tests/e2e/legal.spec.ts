@@ -13,6 +13,20 @@ test.beforeEach(async ({ context, baseURL }, info) => {
 });
 
 async function seriousAxe(page: Page) {
+  // Let entrance animations finish: a card caught mid-fade reads as low contrast.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter(
+          (a) =>
+            a.timeline instanceof DocumentTimeline &&
+            a.playState === "running" &&
+            a.effect?.getTiming().iterations !== Infinity,
+        )
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
   const results = await new AxeBuilder({ page }).analyze();
   return results.violations
     .filter((v) => v.impact === "serious" || v.impact === "critical")

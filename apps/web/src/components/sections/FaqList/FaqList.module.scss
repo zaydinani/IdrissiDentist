@@ -76,3 +76,10 @@
   max-inline-size: 64ch;
   color: color(textMuted);
 }
+
+// The answer slides down softly as it opens; the "+" turns into a "×" (45°) above.
+@include motion-ok {
+  .faqListItemIsOpen .faqListAnswer {
+    animation: open-down duration(base) ease(out) both;
+  }
+}

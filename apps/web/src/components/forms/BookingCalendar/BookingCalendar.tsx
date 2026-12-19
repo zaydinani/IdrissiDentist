@@ -232,7 +232,12 @@ export function BookingCalendar({
                   month: "long",
                 });
                 return (
-                  <span role="gridcell" key={date} className={styles.bookingCalendarCell}>
+                  <span
+                    role="gridcell"
+                    key={date}
+                    className={styles.bookingCalendarCell}
+                    style={{ "--day": wi * 7 + di } as React.CSSProperties}
+                  >
                     <button
                       type="button"
                       data-date={date}

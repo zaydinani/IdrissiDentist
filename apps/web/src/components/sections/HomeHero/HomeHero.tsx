@@ -1,6 +1,7 @@
 import { Phone } from "lucide-react";
 import type { HomeContent } from "@/lib/data/content-schema";
-import type { Media as MediaData } from "@/lib/data/schemas";
+import type { Media as MediaData, WeeklyHours } from "@/lib/data/schemas";
+import { OpeningStatus } from "@/components/layout/OpeningStatus/OpeningStatus";
 import { Container } from "@/components/layout/Container/Container";
 import { Arch } from "@/components/ui/Arch/Arch";
 import { Button } from "@/components/ui/Button/Button";
@@ -19,12 +20,29 @@ export interface HomeHeroProps {
   nextFree: { day: string; detail: string } | null;
   labels: { book: string; call: string };
   phoneHref: string;
+  /** For the live opening status on the trust line. */
+  hours: WeeklyHours;
+  closures: { date: string; reason: string }[];
 }
 
 /** Dark editorial hero: soft watermark word, headline, Dr. Idrissi in an arch, real next free day. */
-export function HomeHero({ content, photo, nextFree, labels, phoneHref }: HomeHeroProps) {
+export function HomeHero({
+  content,
+  photo,
+  nextFree,
+  labels,
+  phoneHref,
+  hours,
+  closures,
+}: HomeHeroProps) {
   return (
-    <section className={styles.homeHero} data-scheme="ink" aria-labelledby="home-title">
+    <section
+      className={styles.homeHero}
+      data-scheme="ink"
+      aria-labelledby="home-title"
+      // Entrances here start on first paint, without waiting for scripts (LCP).
+      data-reveal-now=""
+    >
       <Container className={styles.homeHeroInner}>
         <p className={styles.homeHeroWatermark} aria-hidden="true" data-reveal="fade">
           {content.watermark}
@@ -37,7 +55,7 @@ export function HomeHero({ content, photo, nextFree, labels, phoneHref }: HomeHe
           </div>
 
           <div className={styles.homeHeroPhoto} data-reveal="settle">
-            <Arch ratio="4:5" tone="sand" bottom="none" />
+            <Arch ratio="4:5" tone="sand" bottom="none" motion="none" />
             {/* The portrait sits in front of the arch, not inside it, so her head and
                 shoulders can rise over its top edge. */}
             <div className={styles.homeHeroPortrait}>
@@ -64,6 +82,7 @@ export function HomeHero({ content, photo, nextFree, labels, phoneHref }: HomeHe
             <Eyebrow>{content.sideEyebrow}</Eyebrow>
             <p className={styles.homeHeroSideTitle}>{content.sideTitle}</p>
             <p className={styles.homeHeroTrust}>{content.trust}</p>
+            <OpeningStatus hours={hours} closures={closures} className={styles.homeHeroStatus} />
             <div className={styles.homeHeroActions}>
               <Button href="/book" size="lg">
                 {labels.book}
@@ -80,7 +99,7 @@ export function HomeHero({ content, photo, nextFree, labels, phoneHref }: HomeHe
           </div>
         </div>
       </Container>
-      <SmileLine variant="edge" className={styles.homeHeroEdge} />
+      <SmileLine variant="edge" breathe className={styles.homeHeroEdge} />
     </section>
   );
 }

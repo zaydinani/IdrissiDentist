@@ -52,3 +52,9 @@
   padding-block-end: space(6);
   color: color(textMuted);
 }
+
+@include motion-ok {
+  .accordionItem[open] .accordionAnswer {
+    animation: open-down duration(base) ease(out) both;
+  }
+}

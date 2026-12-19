@@ -1,0 +1,83 @@
+@use "abstracts" as *;
+
+// Positioned by transform from the pointer; the shape scales between dot, ring and label.
+.customCursor {
+  position: fixed;
+  z-index: z(cursor);
+  // Pinned to the physical top-left in both directions: pointer coordinates are physical.
+  inset: 0 auto auto 0;
+  display: none;
+  pointer-events: none;
+}
+
+:global(html[data-cursor]) .customCursor {
+  display: block;
+}
+
+// The native pointer hides only where the dot replaces it; text fields keep their caret.
+:global(html[data-cursor]) :global(body),
+:global(html[data-cursor]) :global(body *) {
+  cursor: none;
+}
+
+:global(html[data-cursor]) :global(:is(input, textarea, [contenteditable="true"])) {
+  cursor: text;
+}
+
+.customCursorShape {
+  position: absolute;
+  inset-block-start: rem(-24);
+  inset-inline-start: rem(-24);
+  inline-size: rem(48);
+  block-size: rem(48);
+  border: rem(1.5) solid color(accent);
+  border-radius: 50%;
+  background-color: color(accent);
+  opacity: 0;
+  transform: scale(0.18);
+}
+
+.customCursorLabel {
+  @include text(eyebrow);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  color: color(onAccent);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+// The label is positioned from the physical left edge in both directions (like the pointer).
+.customCursorLabel:dir(rtl) {
+  transform: translate(50%, -50%);
+}
+
+.customCursor[data-visible] .customCursorShape {
+  opacity: 1;
+}
+
+.customCursor[data-mode="ring"] .customCursorShape {
+  background-color: color(accent, 0.08);
+  transform: scale(0.85);
+}
+
+.customCursor[data-mode="drag"] .customCursorShape {
+  transform: scale(1.3);
+}
+
+.customCursor[data-mode="drag"][data-visible] .customCursorLabel {
+  opacity: 1;
+}
+
+.customCursor[data-mode="text"] .customCursorShape {
+  opacity: 0;
+}
+
+@include motion-ok {
+  .customCursorShape,
+  .customCursorLabel {
+    transition:
+      transform duration(base) ease(out),
+      opacity duration(fast) ease(out);
+  }
+}

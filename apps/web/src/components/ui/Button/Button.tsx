@@ -61,6 +61,8 @@ export function Button(props: ButtonProps) {
     block && styles.buttonBlock,
     className,
   );
+  // Primary pills follow the cursor a few pixels on desktop (MotionRoot handles the pointer).
+  const magnetic = variant === "primary" || variant === "strong" ? { "data-magnetic": "" } : {};
   const content = (
     <>
       {icon && iconPosition === "start" ? <span className={styles.buttonIcon}>{icon}</span> : null}
@@ -73,7 +75,7 @@ export function Button(props: ButtonProps) {
     const { href, ...anchor } = native;
     if (isInternal(href)) {
       return (
-        <Link href={href} className={classes} {...anchor}>
+        <Link href={href} className={classes} {...magnetic} {...anchor}>
           {content}
         </Link>
       );
@@ -83,6 +85,7 @@ export function Button(props: ButtonProps) {
       <a
         href={href}
         className={classes}
+        {...magnetic}
         {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         {...anchor}
       >
@@ -103,6 +106,7 @@ export function Button(props: ButtonProps) {
       className={clsx(classes, loading && styles.buttonIsLoading)}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
+      {...magnetic}
       {...button}
     >
       {content}

@@ -83,3 +83,10 @@
   border-radius: radius(md);
   background-color: color(accentSoft);
 }
+
+// The chosen time gives one small pop.
+@include motion-ok {
+  .slotPickerTime:has(.slotPickerInput:checked) {
+    animation: pop duration(base) ease(out);
+  }
+}

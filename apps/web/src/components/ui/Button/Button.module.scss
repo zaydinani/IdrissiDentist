@@ -13,12 +13,15 @@
   white-space: nowrap;
   cursor: pointer;
 
+  // translate is the magnetic pull (MotionRoot), transform the press-in.
   @include motion-ok {
-    transition: transform duration(fast) ease(soft);
+    transition:
+      transform duration(fast) ease(soft),
+      translate duration(base) ease(out);
   }
 
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.96);
   }
 
   &:disabled,
@@ -95,6 +98,23 @@
 
 .buttonIcon {
   @include flex(row, center, center);
+}
+
+// Arrows after the label slide forward a little on hover (mirrored in Arabic).
+.buttonIcon:last-child:not(:first-child) {
+  @include motion-ok {
+    transition: transform duration(base) ease(out);
+  }
+}
+
+@media (hover: hover) {
+  .button:hover .buttonIcon:last-child:not(:first-child) {
+    transform: translateX(rem(4));
+  }
+
+  .button:dir(rtl):hover .buttonIcon:last-child:not(:first-child) {
+    transform: translateX(rem(-4));
+  }
 }
 
 .buttonIsLoading {

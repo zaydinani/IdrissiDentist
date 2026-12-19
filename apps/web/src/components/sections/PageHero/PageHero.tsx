@@ -45,7 +45,8 @@ export function PageHero({
   className,
 }: PageHeroProps) {
   return (
-    <header className={clsx(styles.pageHero, className)}>
+    // Entrances here start on first paint, without waiting for scripts (LCP).
+    <header className={clsx(styles.pageHero, className)} data-reveal-now="">
       <Container className={styles.pageHeroInner}>
         {breadcrumbs ? <Breadcrumbs locale={locale} items={breadcrumbs} /> : null}
         <div className={clsx(styles.pageHeroGrid, aside ? styles.pageHeroGridSplit : undefined)}>

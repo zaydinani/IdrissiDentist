@@ -17,7 +17,7 @@ export default async function NotFound() {
         <p className={styles.statusPageCode} aria-hidden="true">
           4<span className={styles.statusPageCodeAccent}>0</span>4
         </p>
-        <SmileLine variant="inline" mirrored draw className={styles.statusPageSmile} />
+        <SmileLine variant="inline" mirrored draw flipOnHover className={styles.statusPageSmile} />
         <h1 className={styles.statusPageTitle}>
           {t.rich("title", {
             accent: (chunks) => <em className={styles.statusPageAccent}>{chunks}</em>,

@@ -12,6 +12,7 @@ import { Icon } from "@/components/ui/Icon/Icon";
 import { InfoRows } from "@/components/ui/InfoRows/InfoRows";
 import { TemplateNotice } from "@/components/ui/TemplateNotice/TemplateNotice";
 import styles from "./page.module.scss";
+import { ScrollProgress } from "@/components/layout/ScrollProgress/ScrollProgress";
 
 export async function generateMetadata({
   params,
@@ -53,6 +54,7 @@ export default async function LegalPage({ params }: PageProps<"/[locale]/legal">
 
   return (
     <>
+      <ScrollProgress />
       <PageHero
         locale={locale}
         breadcrumbs={[{ label: tNav("home"), href: "/" }, { label: tFooter("legal") }]}

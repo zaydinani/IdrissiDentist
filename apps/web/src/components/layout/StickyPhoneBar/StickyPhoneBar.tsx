@@ -13,21 +13,44 @@ export interface StickyPhoneBarProps {
   phoneHref: string;
 }
 
+// Shown once the hero has scrolled away; tucked away while the reader scrolls down, back as
+// soon as they scroll up or pause. One shared tracker feeds useSyncExternalStore.
+let shown = false;
+let lastY = 0;
 function subscribe(onChange: () => void) {
-  window.addEventListener("scroll", onChange, { passive: true });
-  window.addEventListener("resize", onChange);
+  let idle: number | undefined;
+  const update = () => {
+    const y = window.scrollY;
+    const past = y > window.innerHeight * 0.8;
+    const delta = y - lastY;
+    lastY = y;
+    window.clearTimeout(idle);
+    if (!past) shown = false;
+    else if (delta > 6) {
+      shown = false;
+      idle = window.setTimeout(() => {
+        shown = window.scrollY > window.innerHeight * 0.8;
+        onChange();
+      }, 450);
+    } else if (delta < -2) shown = true;
+    onChange();
+  };
+  lastY = window.scrollY;
+  shown = lastY > window.innerHeight * 0.8;
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
   return () => {
-    window.removeEventListener("scroll", onChange);
-    window.removeEventListener("resize", onChange);
+    window.clearTimeout(idle);
+    window.removeEventListener("scroll", update);
+    window.removeEventListener("resize", update);
   };
 }
-// "After the hero": once most of the first screen has scrolled away.
-const pastHero = () => window.scrollY > window.innerHeight * 0.8;
+const snapshot = () => shown;
 const onServer = () => false;
 
 /** Phones and tablets only (hidden from lg up). Not on booking pages: they have their own bar. */
 export function StickyPhoneBar({ phoneHref }: StickyPhoneBarProps) {
-  const visible = useSyncExternalStore(subscribe, pastHero, onServer);
+  const visible = useSyncExternalStore(subscribe, snapshot, onServer);
   const pathname = usePathname();
   const t = useTranslations("stickyBar");
   const tc = useTranslations("common");

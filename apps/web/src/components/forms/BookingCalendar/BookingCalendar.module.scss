@@ -129,3 +129,11 @@
   @include text(small);
   color: color(textMuted);
 }
+
+// Days fade in one after another when a month loads.
+@include motion-ok {
+  .bookingCalendarDay {
+    animation: day-in duration(base) ease(out) both;
+    animation-delay: calc(var(--day, 0) * #{duration(instant)} / 6);
+  }
+}

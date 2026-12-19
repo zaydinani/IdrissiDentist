@@ -76,7 +76,8 @@
   }
 }
 
-.homeHeroPortraitImage {
+// Two classes: must beat the Media frame tint whatever order the stylesheets load in.
+.homeHeroPortrait .homeHeroPortraitImage {
   object-fit: contain;
   object-position: bottom center;
   background-color: transparent;
@@ -115,6 +116,10 @@
   margin: 0;
   @include text(small);
   color: color(textMuted);
+}
+
+.homeHeroStatus {
+  @include text(small);
 }
 
 .homeHeroActions {

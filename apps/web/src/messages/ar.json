@@ -18,7 +18,9 @@
     "learnMore": "Learn more",
     "placeholderImage": "Placeholder photo",
     "bookTime": "Book {when}",
-    "today": "Today"
+    "today": "Today",
+    "backToTop": "العودة إلى الأعلى",
+    "drag": "اسحب"
   },
   "nav": {
     "label": "Main",
@@ -103,7 +105,8 @@
       "faqList": "Questions with deep links",
       "legal": "Template notice",
       "booking": "Booking parts: step bar, appointment card",
-      "cookies": "Cookie table (live consent switches)"
+      "cookies": "Cookie table (live consent switches)",
+      "motion": "الحركة"
     },
     "demo": {
       "primary": "Book a visit",
@@ -165,7 +168,19 @@
         "before": "Your first visit, ",
         "accent": "step by step",
         "after": "."
-      }
+      },
+      "statSince": "مفتوح منذ",
+      "statDentists": "أطباء أسنان",
+      "statFirstVisit": "دقيقة للزيارة الأولى"
+    },
+    "motion": {
+      "reduce": "تقليل الحركة",
+      "reduceHint": "يوقف كل الحركات في هذه الجلسة، كما يفعل إعداد النظام.",
+      "replay": "إعادة",
+      "arches": "ترتفع الأقواس بارتداد خفيف، وتميل مع التمرير، وترتفع عند المرور فوقها.",
+      "edges": "تتنفس حافتا الواجهة والتذييل ببطء، وتُرسم خطوط الابتسامة الأخرى.",
+      "numbers": "تعدّ الأرقام مرة واحدة.",
+      "loops": "حلقتان على الأكثر، وعلى الشاشة فقط."
     }
   },
   "notFound": {
@@ -250,5 +265,25 @@
   },
   "breadcrumbs": {
     "label": "Breadcrumb"
+  },
+  "opening": {
+    "openUntil": "مفتوح الآن · حتى {time}",
+    "closesIn": "مفتوح · يغلق بعد {left}",
+    "closingSoon": "يغلق قريبًا · بعد {left}",
+    "backAtIn": "نعود الساعة {time} · بعد {left}",
+    "backAt": "نعود الساعة {time}",
+    "opensTodayIn": "يفتح اليوم الساعة {time} · بعد {left}",
+    "opensToday": "يفتح اليوم الساعة {time}",
+    "closed": "مغلق · يفتح {when}",
+    "closedOnly": "مغلق",
+    "holiday": "مغلق اليوم بمناسبة {reason} · يفتح {when}",
+    "holidayOnly": "مغلق اليوم بمناسبة {reason}",
+    "whenTomorrow": "غدًا الساعة {time}",
+    "whenDay": "يوم {day} الساعة {time}",
+    "minutes": "{n, plural, one {دقيقة واحدة} two {دقيقتين} few {# دقائق} other {# دقيقة}}",
+    "hours": "{n, plural, one {ساعة واحدة} two {ساعتين} few {# ساعات} other {# ساعة}}",
+    "hoursMinutes": "{hours} و{minutes}",
+    "callNow": "مفتوح الآن: اتصل بنا",
+    "closedNight": "مغلق الآن: انظر أدناه ماذا تفعل الليلة"
   }
 }

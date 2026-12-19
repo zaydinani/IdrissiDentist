@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -17,11 +18,14 @@ import { StickyPhoneBar } from "@/components/layout/StickyPhoneBar/StickyPhoneBa
 import { directionOf, routing } from "@/lib/i18n/routing";
 import { themeScript } from "@/lib/security/theme-script";
 import { RevealRoot } from "@/components/ui/Reveal/RevealRoot";
+import { MotionRoot } from "@/components/layout/MotionRoot/MotionRoot";
+import { CustomCursor } from "@/components/layout/CustomCursor/CustomCursor";
 import { SkipLink } from "@/components/ui/SkipLink/SkipLink";
 import "@/styles/globals.scss";
 
 const CLIENT_NAMESPACES = [
   "common",
+  "opening",
   "form",
   "toast",
   "theme",
@@ -84,18 +88,21 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         {/* eslint-disable-next-line react/no-danger */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
+      <body id="top">
         <NextIntlClientProvider messages={clientMessages}>
           <SkipLink href="#content">{t("skipToContent")}</SkipLink>
           {brand.features.introLoader ? <IntroLoader /> : null}
           <SiteHeader locale={locale} />
           <main id="content" tabIndex={-1}>
-            {children}
+            {/* Soft cross-fade between pages (React view transitions; no effect without support). */}
+            <ViewTransition>{children}</ViewTransition>
           </main>
           <SiteFooter locale={locale} />
           <StickyPhoneBar phoneHref={telHref(brand.contact.phone)} />
           <CookieBanner />
           <RevealRoot />
+          <MotionRoot />
+          <CustomCursor />
         </NextIntlClientProvider>
       </body>
     </html>

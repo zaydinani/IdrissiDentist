@@ -28,6 +28,7 @@ export function CareLinkCards({ items, className }: CareLinkCardsProps) {
           <Link
             href={item.href}
             className={styles.careLinkCardsCard}
+            data-lift=""
             data-scheme={schemes[i % schemes.length]}
           >
             <span className={styles.careLinkCardsEyebrow}>{item.eyebrow}</span>

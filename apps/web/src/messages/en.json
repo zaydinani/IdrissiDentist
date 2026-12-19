@@ -18,7 +18,9 @@
     "learnMore": "Learn more",
     "placeholderImage": "Placeholder photo",
     "bookTime": "Book {when}",
-    "today": "Today"
+    "today": "Today",
+    "backToTop": "Back to top",
+    "drag": "Drag"
   },
   "nav": {
     "label": "Main",
@@ -103,7 +105,8 @@
       "faqList": "Questions with deep links",
       "legal": "Template notice",
       "booking": "Booking parts: step bar, appointment card",
-      "cookies": "Cookie table (live consent switches)"
+      "cookies": "Cookie table (live consent switches)",
+      "motion": "Motion"
     },
     "demo": {
       "primary": "Book a visit",
@@ -165,7 +168,19 @@
         "before": "Your first visit, ",
         "accent": "step by step",
         "after": "."
-      }
+      },
+      "statSince": "Open since",
+      "statDentists": "Dentists",
+      "statFirstVisit": "Minutes for a first visit"
+    },
+    "motion": {
+      "reduce": "Reduce motion",
+      "reduceHint": "Turns every animation off for this session, as the system setting does.",
+      "replay": "Replay",
+      "arches": "Arches rise with a small wiggle, lean with the scroll and lift on hover.",
+      "edges": "The hero and footer edges breathe slowly; other smile lines draw in.",
+      "numbers": "Numbers count up once.",
+      "loops": "At most two loops run at once, only on screen."
     }
   },
   "notFound": {
@@ -250,5 +265,25 @@
   },
   "breadcrumbs": {
     "label": "Breadcrumb"
+  },
+  "opening": {
+    "openUntil": "Open now · until {time}",
+    "closesIn": "Open · closes in {left}",
+    "closingSoon": "Closing soon · in {left}",
+    "backAtIn": "Back at {time} · in {left}",
+    "backAt": "Back at {time}",
+    "opensTodayIn": "Opens today at {time} · in {left}",
+    "opensToday": "Opens today at {time}",
+    "closed": "Closed · opens {when}",
+    "closedOnly": "Closed",
+    "holiday": "Closed today for {reason} · opens {when}",
+    "holidayOnly": "Closed today for {reason}",
+    "whenTomorrow": "tomorrow at {time}",
+    "whenDay": "{day} at {time}",
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "hoursMinutes": "{hours} {minutes}",
+    "callNow": "Open now: call us",
+    "closedNight": "Closed now: see what to do tonight below"
   }
 }

@@ -40,7 +40,12 @@ export function NavLinks({ layout = "row", onNavigate, className }: NavLinksProp
               >
                 <span className={styles.navLinksLabel}>
                   {t(key)}
-                  {active ? <SmileLine variant="underline" /> : null}
+                  {/* Every link carries the line: shown on the current page, drawn on hover. */}
+                  <span className={styles.navLinksSmile}>
+                    <span className={styles.navLinksSmileInner}>
+                      <SmileLine variant="underline" />
+                    </span>
+                  </span>
                 </span>
               </Link>
             </li>

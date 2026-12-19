@@ -41,3 +41,8 @@
 .headingH4 {
   @include text(h4);
 }
+
+// One explicit line of the headline: rises on its own (see data-reveal="lines").
+.headingLine {
+  display: block;
+}

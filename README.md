@@ -12,7 +12,8 @@ booking, in English, French and Arabic (RTL). The clinic is fictional (a case st
 | 3    | Setup: tooling, tokens, i18n, data layer, shared kit, `/kit`, handoff docs                           | done                           |
 | 4    | Global layout (header, nav, footer, intro loader, cookie banner)                                     | done                           |
 | 5    | Home page, matching `design/home-v2.html`                                                            | done                           |
-| 6    | Every other public page (care, team, visit, FAQ, contact, booking, manage, legal, privacy, 404, 500) | **done, waiting for owner OK** |
+| 6    | Every other public page (care, team, visit, FAQ, contact, booking, manage, legal, privacy, 404, 500) | done                           |
+| 6b   | Photos + motion round (photos, live opening status, motion everywhere, extras)                       | **done, waiting for owner OK** |
 | 7    | Admin dashboard (UI on the demo repository)                                                          | not started                    |
 
 Decisions: `docs/decisions.md`. Review screenshots: `npm run screenshots -w apps/web` (server on
@@ -75,8 +76,12 @@ apps/web/
 
 - FR and AR text is still a copy of EN (marked `needsTranslation`). In RTL, English sentences
   show their full stop on the left until real Arabic replaces them.
-- No photos yet: every photo slot is a tinted frame (D-22: slots are listed, download waits for
-  the owner's OK). The map is a tinted frame with an OpenStreetMap link (D-23).
+- Photos are demo placeholders (`placeholder: true`). Slots the designs have no place for were
+  left out (Emergencies, team group shot, First visit). The map is a tinted frame with an
+  OpenStreetMap link (D-23).
+- Lighthouse has not been run: it is not installed and needs the owner's OK. Lab numbers were
+  measured with Playwright instead (docs/motion-plan.md, "Measured").
+- Dashboard motion and staff avatars wait for the dashboard itself.
 - `[Bracketed]` placeholders (address, registration numbers, CNDP number, retention periods)
   stay until a real clinic's details go in; `build:release` fails while any remain.
 - `brand.config.ts` holds template contact details; `npm run leaks` lists them until replaced.

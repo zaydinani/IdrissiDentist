@@ -28,7 +28,17 @@ export function StatGrid({ items, className }: StatGridProps) {
         >
           <dt className={styles.statGridLabel}>
             <span className={item.accent ? styles.statGridValueAccent : styles.statGridValue}>
-              {item.value}
+              {/* Plain numbers count up once when they come into view (MotionRoot). */}
+              {/^\d+$/.test(item.value) ? (
+                <>
+                  <span data-count={item.value} aria-hidden="true">
+                    {item.value}
+                  </span>
+                  <span className={styles.statGridHidden}>{item.value}</span>
+                </>
+              ) : (
+                item.value
+              )}
               {item.unit ? <span className={styles.statGridUnit}> {item.unit}</span> : null}
             </span>
             {item.title ? <span className={styles.statGridTitle}>{item.title}</span> : null}

@@ -10,6 +10,11 @@ export interface ArchProps {
   tone?: ArchTone;
   /** Bottom corner radius. */
   bottom?: "none" | "md" | "lg";
+  /**
+   * wiggle (default): rises with a small rubber wiggle, leans with the scroll, lifts on hover,
+   * and a photo inside drifts (parallax) and arrives through a cream panel. none: still.
+   */
+  motion?: "wiggle" | "none";
   className?: string;
   children?: React.ReactNode;
 }
@@ -42,6 +47,7 @@ export function Arch({
   ratio = "4:5",
   tone = "sand",
   bottom = "md",
+  motion = "wiggle",
   className,
   children,
 }: ArchProps) {
@@ -56,6 +62,7 @@ export function Arch({
       )}
       // Tan borrows the sand scheme's page colour, so dark mode gets its matching tone.
       {...(tone === "tan" ? { "data-scheme": "sand" } : {})}
+      {...(motion === "wiggle" ? { "data-arch": "", "data-reveal": "wiggle" } : {})}
     >
       {children}
     </div>
