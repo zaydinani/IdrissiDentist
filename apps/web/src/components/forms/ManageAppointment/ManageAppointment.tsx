@@ -8,7 +8,7 @@ import type { AppointmentDisplay } from "@/lib/booking/view";
 import type { StatusKind } from "@/components/ui/StatusPill/StatusPill";
 import { bookHref } from "@/lib/data/page-data";
 import { formatClinicDate, weekdayOf, zonedToUtc } from "@/lib/utils/dates";
-import type { ManageResult } from "@/app/[locale]/appointment/[token]/actions";
+import type { ManageResult } from "@/app/[locale]/(site)/appointment/[token]/actions";
 import { BookingCalendar } from "@/components/forms/BookingCalendar/BookingCalendar";
 import { SlotPicker } from "@/components/forms/SlotPicker/SlotPicker";
 import { AppointmentCard } from "@/components/sections/AppointmentCard/AppointmentCard";

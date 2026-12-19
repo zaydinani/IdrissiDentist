@@ -1,0 +1,9 @@
+@use "abstracts" as *;
+
+.cancelDialog {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.cancelDialogActions {
+  @include flex(row, center, flex-end, space(3), wrap);
+}

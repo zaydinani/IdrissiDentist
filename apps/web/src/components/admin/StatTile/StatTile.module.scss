@@ -1,0 +1,42 @@
+@use "abstracts" as *;
+
+.statTile {
+  @include flex(column, stretch, flex-start, space(1));
+  min-block-size: rem(110);
+  padding: space(5) space(6);
+  color: color(text);
+  background: color(page);
+  border-radius: radius(lg);
+
+  @include motion-ok {
+    animation: tile-rise duration(slow) ease(out) both;
+  }
+}
+
+.statTileIsPlain {
+  background: color(surface);
+  box-shadow: shadow(soft);
+}
+
+.statTileValue {
+  @include text(number);
+  font-size: rem(44);
+  font-variant-numeric: tabular-nums;
+}
+
+.statTileLabel {
+  @include text(body);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.statTileHidden {
+  @include visually-hidden;
+}
+
+@keyframes tile-rise {
+  from {
+    opacity: 0;
+    transform: translateY(#{space(3)});
+  }
+}

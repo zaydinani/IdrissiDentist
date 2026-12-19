@@ -87,6 +87,12 @@ export const phoneBookingSchema = z.object({
     .optional()
     .transform((v) => (v ? v : undefined))
     .pipe(z.email("invalidEmail").optional()),
+  childFirstName: z
+    .string()
+    .trim()
+    .max(40, "tooLong")
+    .optional()
+    .transform((v) => (v ? v : undefined)),
   patientNote: z.string().trim().max(300, "tooLong").optional(),
   staffNote: z.string().trim().max(500, "tooLong").optional(),
   reminderLocale: localeSchema,

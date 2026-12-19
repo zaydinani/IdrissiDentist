@@ -1,6 +1,6 @@
 import cookieParser from "cookie-parser";
 import express, { type ErrorRequestHandler, type Request } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import { pinoHttp } from "pino-http";
 import type { z } from "zod";

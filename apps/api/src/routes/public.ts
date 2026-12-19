@@ -1,6 +1,6 @@
 import type { Appointment, Patient, Practitioner, Service } from "@prisma/client";
 import { Router, type NextFunction, type Request, type Response } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 import { monthAvailability, nextFreeDays, slotsForDay } from "@template-dental/shared/availability";
 import { addDays, toClinicDate } from "@template-dental/shared/dates";

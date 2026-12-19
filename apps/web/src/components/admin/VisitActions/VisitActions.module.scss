@@ -1,0 +1,107 @@
+@use "abstracts" as *;
+
+.visitActions {
+  @include flex(row, center, flex-end, space(1));
+}
+
+.visitActionsMain {
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  min-inline-size: rem(84);
+  padding-inline: space(4);
+  margin-inline-end: space(1);
+  cursor: pointer;
+  border: 0;
+  border-radius: radius(pill);
+
+  @include motion-ok {
+    transition: transform duration(fast) ease(out);
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+}
+
+.visitActionsMainIsClay {
+  color: color(onAccent);
+  background: color(accent);
+
+  @include on-hover {
+    background: color(accentHover);
+  }
+}
+
+.visitActionsMainIsInk {
+  color: color(page);
+  background: color(text);
+}
+
+.visitActionsIcon,
+.visitActionsMore {
+  @include touch-target;
+  @include focus-ring(2);
+  @include flex(row, center, center);
+  color: color(text);
+  cursor: pointer;
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+
+  @include on-hover {
+    border-color: color(text);
+  }
+}
+
+.visitActionsMore {
+  background: transparent;
+  border-color: transparent;
+}
+
+.visitActionsMenuWrap {
+  position: relative;
+}
+
+.visitActionsMenu {
+  position: absolute;
+  inset-block-start: calc(100% + #{space(1)});
+  inset-inline-end: 0;
+  z-index: z(overlay);
+  min-inline-size: rem(200);
+  padding: space(2);
+  margin: 0;
+  list-style: none;
+  background: color(surface);
+  border-radius: radius(sm);
+  box-shadow: shadow(lift);
+}
+
+.visitActionsItem {
+  @include text(body);
+  @include focus-ring(-2);
+  display: block;
+  inline-size: 100%;
+  min-block-size: rem(44);
+  padding: space(2) space(3);
+  text-align: start;
+  color: color(text);
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: radius(xs);
+
+  @include on-hover {
+    background: color(surfaceSoft);
+  }
+}
+
+.visitActionsItemIsDanger {
+  color: color(danger);
+}

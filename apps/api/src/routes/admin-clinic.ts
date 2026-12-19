@@ -1,7 +1,7 @@
 import type { Prisma } from "@prisma/client";
 import { Router, type Request } from "express";
 import { z } from "zod";
-import { toClinicDate, weekdayOf } from "@template-dental/shared/dates";
+import { addDays, toClinicDate, weekdayOf } from "@template-dental/shared/dates";
 import {
   activityQuerySchema,
   closureInputSchema,
@@ -17,7 +17,7 @@ import {
 import { localeSchema } from "@template-dental/shared/schemas/common";
 import { parse } from "../app";
 import { actorOf, requireRole, revokeAllSessions, staffView } from "../auth/session";
-import { getSettings, getWeeklyHours, saveSettings } from "../domain/clinic";
+import { getClosures, getSettings, getWeeklyHours, saveSettings } from "../domain/clinic";
 import { collectPatientData, deleteBookingData, exportHtml, setStep } from "../domain/privacy";
 import { env } from "../env";
 import { audit } from "../lib/audit";
@@ -37,11 +37,22 @@ export function clinicRouter() {
   /** Sidebar badges. */
   r.get("/badges", async (req, res) => {
     const role = req.auth!.user.role;
-    const [messages, dataRequests] = await Promise.all([
+    const today = toClinicDate(now());
+    const [messages, dataRequests, hours, closures] = await Promise.all([
       role === "practitioner" ? 0 : db().message.count({ where: { status: "new" } }),
       role === "owner" ? db().dataRequest.count({ where: { status: { not: "done" } } }) : 0,
+      getWeeklyHours(),
+      getClosures(today, addDays(today, 14)),
     ]);
-    res.json({ messages, dataRequests });
+    // Hours and whole-day closures feed the live "open until" line in the top bar.
+    res.json({
+      messages,
+      dataRequests,
+      hours,
+      closures: closures.perDay
+        .filter((c) => !c.range && !c.practitionerId)
+        .map((c) => ({ date: c.date, reason: c.reason })),
+    });
   });
 
   // ---- Schedule ------------------------------------------------------------------------------

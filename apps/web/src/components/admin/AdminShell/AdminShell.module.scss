@@ -1,0 +1,209 @@
+@use "abstracts" as *;
+
+.adminShell {
+  display: grid;
+  min-block-size: 100dvh;
+  background: color(page);
+
+  @include mq(lg) {
+    grid-template-columns: rem(250) minmax(0, 1fr);
+  }
+}
+
+.adminShellSkip {
+  @include visually-hidden;
+
+  &:focus-visible {
+    inset-block-start: space(2);
+    inset-inline-start: space(2);
+    z-index: z(toast);
+    inline-size: auto;
+    block-size: auto;
+    padding: space(3) space(4);
+    margin: 0;
+    clip-path: none;
+    color: color(onAccent);
+    background: color(accent);
+    border-radius: radius(pill);
+  }
+}
+
+.adminShellSidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: z(modal);
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+  inline-size: min(rem(300), 86vw);
+  padding: space(7) space(4) space(5);
+  overflow-y: auto;
+  color: color(text);
+  visibility: hidden;
+  background: color(page);
+  transform: translateX(-100%);
+
+  &:dir(rtl) {
+    transform: translateX(100%);
+  }
+
+  @include motion-ok {
+    transition:
+      transform duration(base) ease(out),
+      visibility duration(base);
+  }
+
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: z(base);
+    inline-size: auto;
+    block-size: 100dvh;
+    visibility: visible;
+    transform: none;
+
+    &:dir(rtl) {
+      transform: none;
+    }
+  }
+}
+
+.adminShellSidebarIsOpen {
+  visibility: visible;
+  transform: none;
+
+  &:dir(rtl) {
+    transform: none;
+  }
+}
+
+.adminShellScrim {
+  position: fixed;
+  inset: 0;
+  z-index: z(overlay);
+  background: color(overlay);
+  border: 0;
+
+  @include mq(lg) {
+    display: none;
+  }
+}
+
+.adminShellBrand {
+  @include flex(row, flex-start, space-between);
+  padding-inline: space(3);
+}
+
+.adminShellHome {
+  @include flex(column, flex-start, flex-start, space(1));
+  @include focus-ring(4);
+  color: inherit;
+  text-decoration: none;
+}
+
+.adminShellRole {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.adminShellClose {
+  @include touch-target;
+  @include focus-ring(2);
+  @include flex(row, center, center);
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+
+  @include mq(lg) {
+    display: none;
+  }
+}
+
+.adminShellNav {
+  @include flex(column, stretch, flex-start, space(2));
+}
+
+.adminShellList {
+  @include flex(column, stretch, flex-start, space(1));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.adminShellGroup {
+  @include text(eyebrow);
+  padding: space(5) space(4) space(2);
+  color: color(textMuted);
+}
+
+.adminShellLink {
+  @include flex(row, center, flex-start, space(4));
+  @include text(body);
+  @include focus-ring(2);
+  min-block-size: rem(52);
+  padding-inline: space(4);
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  border-radius: radius(sm);
+
+  @include on-hover {
+    background: color(surface);
+  }
+}
+
+// Cream pill on the dark sidebar: the ink scheme's text and page colours swapped.
+.adminShellLinkIsActive {
+  color: color(page);
+  background: color(text);
+
+  @include on-hover {
+    background: color(text);
+  }
+}
+
+.adminShellLinkLabel {
+  flex: 1;
+}
+
+.adminShellBadge {
+  @include flex(row, center, center);
+  @include text(caption);
+  min-inline-size: rem(28);
+  block-size: rem(28);
+  padding-inline: space(2);
+  font-weight: 700;
+  color: color(onAccent);
+  background: color(accent);
+  border-radius: radius(pill);
+}
+
+.adminShellHidden {
+  @include visually-hidden;
+}
+
+.adminShellFoot {
+  @include flex(column, stretch, flex-start, space(4));
+  margin-block-start: auto;
+  padding-inline: space(2);
+}
+
+.adminShellBody {
+  @include flex(column, stretch, flex-start);
+  min-inline-size: 0;
+}
+
+.adminShellMain {
+  flex: 1;
+  padding: space(6) space(4) space(12);
+
+  @include mq(md) {
+    padding: space(9) space(9) space(14);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}

@@ -1,0 +1,25 @@
+@use "abstracts" as *;
+
+.authHeading {
+  @include flex(column, stretch, flex-start, space(3));
+}
+
+.authHeadingEyebrow {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.authHeadingTitle {
+  @include text(display);
+}
+
+.authHeadingWord {
+  font-weight: 300;
+  font-style: italic;
+  color: color(accent);
+}
+
+.authHeadingLead {
+  @include text(lead);
+  color: color(textMuted);
+}

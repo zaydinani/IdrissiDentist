@@ -161,6 +161,7 @@ export function visitsRouter() {
         return {
           id: p.id,
           name: p.shortName,
+          dentist: p.bookable,
           works,
           from: works ? (ranges[0]?.start ?? null) : null,
           to: works ? (ranges.at(-1)?.end ?? null) : null,
@@ -416,6 +417,7 @@ export function visitsRouter() {
         fullName: input.fullName,
         phone: input.phone,
         email: input.email,
+        childFirstName: input.childFirstName,
         patientNote: input.patientNote,
         staffNote: input.staffNote,
         reminderLocale: input.reminderLocale,
@@ -502,6 +504,27 @@ export function visitsRouter() {
       },
     });
     res.json({ ok: true });
+  });
+
+  /** Treatments and dentists for the phone-booking form (every role). */
+  r.get("/booking-options", async (req, res) => {
+    const locale = localeOf(req);
+    const own = ownPractitionerScope(req);
+    const [services, practitioners] = await Promise.all([
+      db().service.findMany({ orderBy: { order: "asc" }, include: { practitioners: true } }),
+      db().practitioner.findMany({ where: { bookable: true }, orderBy: { order: "asc" } }),
+    ]);
+    res.json({
+      services: services.map((s) => ({
+        id: s.id,
+        name: serviceName(s, locale),
+        durationMinutes: s.minutes,
+        practitionerIds: s.practitioners.map((p) => p.id),
+      })),
+      practitioners: practitioners
+        .filter((p) => !own || p.id === own)
+        .map((p) => ({ id: p.id, name: p.name, shortName: p.shortName, workDays: p.workDays })),
+    });
   });
 
   /** Free times for the phone-booking picker: gaps per practitioner on one day. */

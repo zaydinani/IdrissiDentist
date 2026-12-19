@@ -1,0 +1,54 @@
+@use "abstracts" as *;
+
+.statusChip {
+  @include flex(row, center, center);
+  @include text(small);
+  min-block-size: rem(30);
+  padding-inline: space(3);
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: radius(pill);
+
+  @include motion-ok {
+    animation: chip-in duration(base) ease(out);
+  }
+}
+
+.statusChipPending {
+  color: color(statusCancelledFg);
+  background: color(accentSoft);
+}
+
+.statusChipConfirmed {
+  color: color(statusConfirmedFg);
+  background: color(statusConfirmedBg);
+}
+
+.statusChipActive {
+  color: color(page);
+  background: color(text);
+}
+
+.statusChipDone {
+  color: color(statusDoneFg);
+  background: color(statusDoneBg);
+}
+
+.statusChipCancelled {
+  color: color(textMuted);
+  background: color(statusDoneBg);
+  opacity: 0.75;
+}
+
+.statusChipFree {
+  color: color(text);
+  background: color(surface);
+  box-shadow: inset 0 0 0 rem(1) color(border);
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
