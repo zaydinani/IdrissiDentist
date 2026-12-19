@@ -44,3 +44,6 @@ npm-debug.log*
 
 # review screenshots (npm run screenshots)
 apps/web/screenshots/
+
+# local Postgres data (embedded fallback for npm run db:up)
+apps/api/.pgdata/

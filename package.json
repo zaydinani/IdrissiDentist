@@ -4,6 +4,8 @@
   "private": true,
   "description": "Cabinet Dentaire Dr. Idrissi: three-language dental clinic template with online booking and a reception dashboard.",
   "workspaces": [
+    "packages/shared",
+    "apps/api",
     "apps/web"
   ],
   "engines": {
@@ -13,7 +15,7 @@
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "start": "npm run start -w apps/web",
-    "check": "npm run check -w apps/web",
+    "check": "npm run check:api && npm run check -w apps/web",
     "test": "npm run test -w apps/web",
     "e2e": "npm run e2e -w apps/web",
     "leaks": "npm run leaks -w apps/web",
@@ -21,7 +23,16 @@
     "package": "npm run package -w apps/web",
     "setup": "node scripts/setup.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "dev:api": "npm run dev -w apps/api",
+    "check:api": "npm run typecheck -w packages/shared && npm run typecheck -w apps/api",
+    "test:api": "npm run test -w apps/api",
+    "db:up": "npm run db:up -w apps/api",
+    "db:down": "npm run db:down -w apps/api",
+    "db:migrate": "npm run db:migrate -w apps/api",
+    "db:seed": "npm run db:seed -w apps/api",
+    "db:reset-demo": "npm run db:reset-demo -w apps/api",
+    "jobs": "npm run jobs -w apps/api"
   },
   "devDependencies": {
     "prettier": "3.10.3"

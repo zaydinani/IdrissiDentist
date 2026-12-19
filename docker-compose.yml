@@ -1,0 +1,22 @@
+# Local Postgres 16 for development and API tests: npm run db:up
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: idrissi
+      POSTGRES_PASSWORD: idrissi_dev
+      POSTGRES_DB: idrissi
+    ports:
+      - "5433:5432"
+    volumes:
+      - idrissi-pg:/var/lib/postgresql/data
+      - ./apps/api/prisma/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U idrissi -d idrissi"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  idrissi-pg:
