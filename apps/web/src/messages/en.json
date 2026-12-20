@@ -422,6 +422,7 @@
       "wrongCredentials": "That email and password don't match. {left, plural, one {# try left before a 15-minute pause.} other {# tries left before a 15-minute pause.}}",
       "wrongCredentialsPlain": "That email and password don't match.",
       "locked": "Too many tries. Sign-in is paused for 15 minutes for this account. The owner has been told.",
+      "tooMany": "Too many sign-in tries from this network. Wait 10 minutes, then try again.",
       "inactive": "This account is switched off. Ask the clinic owner.",
       "step2of2": "Step 2 of 2",
       "codeTitle": "Your",

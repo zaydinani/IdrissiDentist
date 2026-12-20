@@ -15,6 +15,7 @@ type LoginError =
   | { kind: "wrong"; left: number | null }
   | { kind: "locked" }
   | { kind: "inactive" }
+  | { kind: "tooMany" }
   | { kind: "network" };
 
 interface LoginResponse {
@@ -51,6 +52,7 @@ export function LoginForm() {
     setBusy(false);
     setPassword("");
     if (res.status === 423) setError({ kind: "locked" });
+    else if (res.status === 429) setError({ kind: "tooMany" });
     else if (res.error === "inactive") setError({ kind: "inactive" });
     else if (res.status === 0 || res.status >= 500) setError({ kind: "network" });
     else setError({ kind: "wrong", left: res.data?.attemptsLeft ?? null });
@@ -61,20 +63,25 @@ export function LoginForm() {
       ? t("locked")
       : error?.kind === "inactive"
         ? t("inactive")
-        : error?.kind === "network"
-          ? tErr("network")
-          : error?.kind === "wrong"
-            ? error.left === null
-              ? t("wrongCredentialsPlain")
-              : t("wrongCredentials", { left: error.left })
-            : null;
+        : error?.kind === "tooMany"
+          ? t("tooMany")
+          : error?.kind === "network"
+            ? tErr("network")
+            : error?.kind === "wrong"
+              ? error.left === null
+                ? t("wrongCredentialsPlain")
+                : t("wrongCredentials", { left: error.left })
+              : null;
 
   return (
     <>
       <AuthHeading title={t("loginTitle")} word={t("loginWord")} lead={t("loginLead")} />
       <form className={styles.loginForm} onSubmit={submit} noValidate>
         {message ? (
-          <Notice tone={error?.kind === "locked" ? "danger" : "warning"} role="alert">
+          <Notice
+            tone={error?.kind === "locked" || error?.kind === "tooMany" ? "danger" : "warning"}
+            role="alert"
+          >
             {message}
           </Notice>
         ) : null}

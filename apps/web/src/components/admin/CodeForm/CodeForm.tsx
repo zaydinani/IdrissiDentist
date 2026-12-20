@@ -44,6 +44,7 @@ export function CodeForm() {
     setCode("");
     if (res.status === 401 && res.error === "notSignedIn") setError(t("expired"));
     else if (res.status === 423) setError(t("locked"));
+    else if (res.status === 429) setError(t("tooMany"));
     else if (res.status === 0 || res.status >= 500) setError(tErr("network"));
     else setError(t("wrongCode"));
   }

@@ -422,6 +422,7 @@
       "wrongCredentials": "Cet e-mail et ce mot de passe ne correspondent pas. {left, plural, one {Encore # essai avant une pause de 15 minutes.} other {Encore # essais avant une pause de 15 minutes.}}",
       "wrongCredentialsPlain": "Cet e-mail et ce mot de passe ne correspondent pas.",
       "locked": "Trop d’essais. La connexion est suspendue 15 minutes pour ce compte. Le titulaire a été prévenu.",
+      "tooMany": "Trop de tentatives de connexion depuis ce réseau. Attendez 10 minutes, puis réessayez.",
       "inactive": "Ce compte est désactivé. Demandez au titulaire du cabinet.",
       "step2of2": "Étape 2 sur 2",
       "codeTitle": "Votre",

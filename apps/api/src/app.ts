@@ -76,16 +76,22 @@ export function createApp() {
     res.json({ ok: true });
   });
 
+  // Only routes that try a password, code or invite count: session checks (/auth/me) happen on
+  // every dashboard page and all come from the website's server.
   const authLimiter = rateLimit({
     windowMs: 10 * 60_000,
-    limit: env().NODE_ENV === "test" ? 1000 : 30,
+    limit: env().NODE_ENV === "test" ? 1000 : env().AUTH_RATE_LIMIT,
+    skip: (req) => req.method === "GET" && req.path === "/me",
     standardHeaders: "draft-8",
     legacyHeaders: false,
     handler: (_req, _res, next) => next(new HttpError(429, "tooManyRequests")),
   });
 
   app.use("/public", publicRouter());
-  app.use("/auth", authLimiter, loadSession, csrfGuard, authRouter());
+  app.use("/auth", (req, res, next) =>
+    req.path === "/logout" ? next() : authLimiter(req, res, next),
+  );
+  app.use("/auth", loadSession, csrfGuard, authRouter());
   app.use("/admin", loadSession, csrfGuard, adminRouter());
 
   app.use((_req, _res, next) => next(new HttpError(404, "notFound")));

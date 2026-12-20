@@ -33,6 +33,8 @@ const schema = z
     RESEND_API_KEY: z.string().optional(),
     MAIL_FROM: z.string().default("Cabinet Dentaire <no-reply@clinic.test>"),
     CLOCK_NOW: z.iso.datetime().optional(),
+    /** Sign-in, code and invite attempts per IP per 10 minutes (the per-account lock is separate). */
+    AUTH_RATE_LIMIT: z.coerce.number().int().min(5).max(10_000).default(30),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== "production") return;
