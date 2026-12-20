@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+.screenHeader {
+  @include flex(row, flex-end, space-between, space(5), wrap);
+  margin-block-end: space(2);
+}
+
+.screenHeaderText {
+  @include flex(column, stretch, flex-start, space(2));
+  min-inline-size: 0;
+}
+
+.screenHeaderEyebrow {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.screenHeaderTitle {
+  @include text(display);
+  font-size: rem(36);
+
+  @include mq(md) {
+    font-size: rem(46);
+  }
+
+  @include motion-ok {
+    animation: screen-rise duration(slow) ease(out) both;
+  }
+}
+
+.screenHeaderWord {
+  font-weight: 300;
+  font-style: italic;
+  color: color(accent);
+}
+
+.screenHeaderAside {
+  @include flex(row, center, flex-end, space(3), wrap);
+}
+
+@keyframes screen-rise {
+  from {
+    opacity: 0;
+    transform: translateY(#{space(3)});
+  }
+}

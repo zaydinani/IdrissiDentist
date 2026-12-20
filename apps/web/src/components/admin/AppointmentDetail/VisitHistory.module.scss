@@ -1,0 +1,51 @@
+@use "abstracts" as *;
+
+.visitHistory {
+  @include flex(column, stretch);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.visitHistoryEvent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(1) space(4);
+  padding-block: space(4);
+  border-block-start: rem(1) solid color(border);
+
+  @include mq(md) {
+    grid-template-columns: rem(170) rem(10) minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+}
+
+.visitHistoryEventTime,
+.visitHistoryEventActor {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.visitHistoryDot {
+  display: none;
+  inline-size: rem(10);
+  block-size: rem(10);
+  background: color(border);
+  border-radius: radius(pill);
+
+  @include mq(md) {
+    display: block;
+  }
+}
+
+.visitHistoryDotIsSage {
+  background: color(sageDeep);
+}
+
+.visitHistoryDotIsClay {
+  background: color(accent);
+}
+
+.visitHistoryDotIsInk {
+  background: color(text);
+}

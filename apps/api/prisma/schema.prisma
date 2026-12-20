@@ -1,0 +1,317 @@
+// Clinic database. Times are stored in UTC; clinic dates ("YYYY-MM-DD") and wall-clock
+// times ("HH:MM") are plain strings in the Africa/Casablanca zone, like the web app.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  owner
+  practitioner
+  reception
+}
+
+enum AppointmentStatus {
+  pending
+  confirmed
+  active
+  completed
+  cancelled
+  no_show
+}
+
+enum BookingSource {
+  online
+  phone
+}
+
+enum ClosureKind {
+  holiday
+  blocked
+  away
+}
+
+enum MessageStatus {
+  new
+  read
+  done
+}
+
+enum DataRequestKind {
+  access
+  correction
+  deletion
+  objection
+}
+
+enum DataRequestStatus {
+  new
+  in_progress
+  done
+}
+
+enum Locale {
+  en
+  fr
+  ar
+}
+
+model User {
+  id              String          @id @default(cuid())
+  email           String          @unique
+  name            String
+  title           String?
+  role            Role
+  active          Boolean         @default(true)
+  passwordHash    String?
+  /// AES-256-GCM encrypted TOTP secret (base32), never stored in clear.
+  totpSecretEnc   String?
+  totpEnabled     Boolean         @default(false)
+  failedAttempts  Int             @default(0)
+  lockedUntil     DateTime?
+  /// SHA-256 of the first-login link token (the link itself is only in the invite email).
+  inviteTokenHash String?         @unique
+  inviteExpiresAt DateTime?
+  invitedAt       DateTime?
+  lastSeenAt      DateTime?
+  deactivatedAt   DateTime?
+  practitionerId  String?         @unique
+  practitioner    Practitioner?   @relation(fields: [practitionerId], references: [id])
+  sessions        Session[]
+  devices         TrustedDevice[]
+  backupCodes     BackupCode[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model BackupCode {
+  id       String    @id @default(cuid())
+  userId   String
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash String
+  usedAt   DateTime?
+
+  @@index([userId])
+}
+
+/// Server session. The cookie holds a random token; only its SHA-256 is stored.
+model Session {
+  id         String   @id
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// password: password checked, code still needed · setup: first login, 2FA being set up · full
+  stage      String
+  csrfHash   String
+  ip         String?
+  device     String?
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  expiresAt  DateTime
+
+  @@index([userId])
+}
+
+model TrustedDevice {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  device    String?
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  @@index([userId])
+}
+
+model Practitioner {
+  id           String        @id
+  name         String
+  shortName    String
+  /// Job title per language: { en, fr, ar }.
+  roleLabel    Json
+  /// 0 = Sunday … 6 = Saturday.
+  workDays     Int[]
+  bookable     Boolean
+  order        Int
+  user         User?
+  services     Service[]
+  appointments Appointment[]
+  closures     Closure[]
+}
+
+model OpeningHours {
+  weekday Int  @id
+  /// [{ start: "09:00", end: "13:00" }, …]; empty = closed.
+  ranges  Json
+}
+
+model Closure {
+  id             String        @id @default(cuid())
+  startDate      String
+  endDate        String
+  /// Both empty = whole day.
+  startTime      String?
+  endTime        String?
+  practitionerId String?
+  practitioner   Practitioner? @relation(fields: [practitionerId], references: [id])
+  kind           ClosureKind
+  reason         String
+  createdById    String?
+  createdAt      DateTime      @default(now())
+
+  @@index([startDate, endDate])
+}
+
+model Service {
+  id             String         @id
+  nameEn         String
+  nameFr         String
+  nameAr         String
+  minutes        Int
+  bookableOnline Boolean
+  /// Emergencies: always by phone, never online (locked in the dashboard and the API).
+  emergency      Boolean        @default(false)
+  order          Int
+  practitioners  Practitioner[]
+  appointments   Appointment[]
+}
+
+model Patient {
+  id             String        @id @default(cuid())
+  fullName       String
+  phone          String
+  email          String?
+  reminderLocale Locale
+  consentAt      DateTime
+  anonymisedAt   DateTime?
+  createdAt      DateTime      @default(now())
+  appointments   Appointment[]
+
+  @@index([phone])
+}
+
+model Appointment {
+  id             String             @id @default(cuid())
+  /// SHA-256 of the patient's manage-link token.
+  tokenHash      String             @unique
+  reference      String             @unique
+  serviceId      String
+  service        Service            @relation(fields: [serviceId], references: [id])
+  practitionerId String
+  practitioner   Practitioner       @relation(fields: [practitionerId], references: [id])
+  patientId      String
+  patient        Patient            @relation(fields: [patientId], references: [id])
+  childFirstName String?
+  /// Short visit label for the desk ("Root canal, 2nd visit"); empty = the service name.
+  label          String?
+  startsAt       DateTime
+  endsAt         DateTime
+  status         AppointmentStatus
+  source         BookingSource
+  patientNote    String?
+  staffNote      String?
+  cancelReason   String?
+  reminderLocale Locale
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  events         AppointmentEvent[]
+  notifications  Notification[]
+
+  @@index([startsAt])
+  @@index([practitionerId, startsAt])
+  @@index([patientId])
+}
+
+model AppointmentEvent {
+  id            String      @id @default(cuid())
+  appointmentId String
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  at            DateTime    @default(now())
+  /// booked, confirmed, arrived, done, no_show, cancelled, moved, note, reminder
+  kind          String
+  data          Json        @default("{}")
+  actorId       String?
+  /// Name shown in the history: a staff name, "website", "patient" or "system".
+  actorLabel    String
+
+  @@index([appointmentId, at])
+}
+
+model Notification {
+  id            String      @id @default(cuid())
+  appointmentId String
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  kind          String
+  channel       String
+  sendAt        DateTime
+  sentAt        DateTime?
+
+  @@unique([appointmentId, kind, sendAt])
+}
+
+model Message {
+  id        String        @id @default(cuid())
+  fullName  String
+  phone     String
+  email     String?
+  topic     String
+  body      String
+  locale    Locale
+  status    MessageStatus @default(new)
+  readAt    DateTime?
+  doneAt    DateTime?
+  doneById  String?
+  createdAt DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+model DataRequest {
+  id          String            @id @default(cuid())
+  reference   String            @unique
+  kind        DataRequestKind
+  fullName    String
+  phone       String
+  email       String?
+  details     String?
+  status      DataRequestStatus @default(new)
+  /// { identity, find, act, reply }: true when done.
+  steps       Json
+  receivedAt  DateTime          @default(now())
+  dueAt       DateTime
+  closedAt    DateTime?
+  handledById String?
+}
+
+/// One row per settings group ("clinic").
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+/// Append-only: a database trigger refuses UPDATE and DELETE (only the jobs script may purge
+/// lines older than 12 months, inside a flagged transaction).
+model AuditLog {
+  id         BigInt   @id @default(autoincrement())
+  at         DateTime @default(now())
+  actorId    String?
+  /// Staff name, "website", "system" or "unknown".
+  actorLabel String
+  action     String
+  category   String
+  target     String?
+  data       Json     @default("{}")
+  device     String?
+  /// Truncated: the last part is removed (105.66.x.x).
+  ip         String?
+
+  @@index([at])
+  @@index([category, at])
+}

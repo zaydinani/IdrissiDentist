@@ -1,0 +1,248 @@
+@use "abstracts" as *;
+
+.requests {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.requestsLead {
+  max-inline-size: rem(380);
+  color: color(textMuted);
+  text-align: end;
+}
+
+.requestsMuted {
+  display: block;
+  color: color(textMuted);
+  white-space: nowrap;
+}
+
+.requestsLayout {
+  display: grid;
+  gap: space(6);
+  align-items: start;
+
+  @include mq(xl) {
+    grid-template-columns: minmax(0, 1fr) rem(280);
+  }
+}
+
+.requestsCard {
+  padding: space(2) 0;
+  overflow-x: auto;
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+}
+
+.requestsTable {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.requestsTh {
+  @include text(eyebrow);
+  padding: space(4) space(3);
+  color: color(textMuted);
+  text-align: start;
+  border-block-end: rem(1) solid color(border);
+}
+
+.requestsTd {
+  padding: space(4) space(2);
+  vertical-align: middle;
+  border-block-end: rem(1) solid color(border);
+}
+
+.requestsRef {
+  color: color(textMuted);
+  white-space: nowrap;
+  border-inline-start: rem(4) solid transparent;
+}
+
+.requestsRefIsOpen {
+  border-inline-start-color: color(accent);
+}
+
+.requestsName {
+  @include focus-ring(2);
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: color(text);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.requestsDue {
+  display: block;
+  white-space: nowrap;
+}
+
+.requestsBar {
+  display: block;
+  inline-size: rem(112);
+  block-size: rem(5);
+  margin-block-start: space(2);
+  overflow: hidden;
+  background: color(surfaceSoft);
+  border-radius: radius(pill);
+}
+
+.requestsBarFill {
+  display: block;
+  block-size: 100%;
+  background: color(accent);
+  transform-origin: left center;
+
+  &:dir(rtl) {
+    transform-origin: right center;
+  }
+}
+
+.requestsBarIsLate {
+  background: color(danger);
+}
+
+.requestsBarIsDone {
+  background: color(sageDeep);
+}
+
+.requestsChip {
+  @include text(small);
+  display: inline-block;
+  padding: space(1) space(3);
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: radius(pill);
+}
+
+.requestsChipIsNew {
+  color: color(onAccent);
+  background: color(accent);
+}
+
+.requestsChipIsActive {
+  color: color(statusPendingFg);
+  background: color(statusPendingBg);
+}
+
+.requestsChipIsDone {
+  color: color(statusDoneFg);
+  background: color(statusDoneBg);
+}
+
+.requestsPanel {
+  @include flex(column, stretch, flex-start, space(4));
+  padding: space(7) space(6);
+  color: color(text);
+  background: color(page);
+  border-radius: radius(lg);
+}
+
+.requestsEyebrow {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.requestsPanelName {
+  font-family: font(display);
+  font-size: rem(30);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.requestsPanelText {
+  color: color(textMuted);
+}
+
+.requestsSteps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-block-start: rem(1) solid color(border);
+}
+
+.requestsStep {
+  @include flex(row, center, flex-start, space(3));
+  min-block-size: rem(56);
+  padding-block: space(3);
+  cursor: pointer;
+  border-block-end: rem(1) solid color(border);
+}
+
+.requestsCheck {
+  @include focus-ring(2);
+  flex: none;
+  inline-size: rem(24);
+  block-size: rem(24);
+  accent-color: color(accent);
+}
+
+.requestsExports {
+  @include flex(row, center, flex-start, space(2), wrap);
+}
+
+.requestsExport,
+.requestsDelete {
+  @include flex(row, center, center);
+  @include text(button);
+  @include focus-ring(2);
+  flex: 1 1 auto;
+  min-block-size: rem(48);
+  padding-inline: space(4);
+  color: color(text);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: rem(2) solid color(text);
+  border-radius: radius(pill);
+}
+
+.requestsDelete {
+  color: color(onAccent);
+  background: color(danger);
+  border-color: color(danger);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.requestsConfirm {
+  @include flex(column, stretch, flex-start, space(3));
+  padding: space(4);
+  border: rem(1) solid color(danger);
+  border-radius: radius(md);
+}
+
+.requestsConfirmTitle {
+  font-weight: 700;
+}
+
+.requestsConfirmField {
+  @include flex(column, stretch, flex-start, space(1));
+}
+
+.requestsConfirmInput {
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(3);
+  font: inherit;
+  color: color(text);
+  background: transparent;
+  border: rem(1) solid color(border);
+  border-radius: radius(sm);
+}
+
+.requestsConfirmError {
+  color: color(danger);
+}
+
+.requestsNote {
+  @include text(small);
+  color: color(textMuted);
+}

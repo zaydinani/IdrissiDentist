@@ -36,7 +36,8 @@ export interface BookingDetailsLabels {
 
 export interface BookingDetailsProps {
   value: BookDetails;
-  onChange: (next: BookDetails) => void;
+  /** A state setter: each field updates from the latest values, never a stale copy. */
+  onChange: React.Dispatch<React.SetStateAction<BookDetails>>;
   /** Shown only after the person tried to continue. */
   errors: Partial<Record<DetailField, DetailError>>;
   labels: BookingDetailsLabels;
@@ -56,8 +57,9 @@ export function BookingDetails({
 }: BookingDetailsProps) {
   const t = useTranslations("form");
   const tLang = useTranslations("language");
+  // Functional update: two quick changes before a re-render must not undo each other.
   const set = <K extends keyof BookDetails>(key: K, v: BookDetails[K]) =>
-    onChange({ ...value, [key]: v });
+    onChange((prev) => ({ ...prev, [key]: v }));
 
   const message = (f: DetailField) => {
     const key = errors[f];

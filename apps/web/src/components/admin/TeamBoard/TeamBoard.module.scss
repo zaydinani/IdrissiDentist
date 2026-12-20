@@ -1,0 +1,185 @@
+@use "abstracts" as *;
+
+.team {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.teamMuted {
+  display: block;
+  max-inline-size: rem(200);
+  overflow: hidden;
+  color: color(textMuted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.teamSeen {
+  color: color(textMuted);
+  white-space: nowrap;
+}
+
+.teamHidden {
+  @include visually-hidden;
+}
+
+.teamInviteButton {
+  @include flex(row, center, center, space(2));
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(52);
+  padding-inline: space(6);
+  color: color(page);
+  cursor: pointer;
+  background: color(text);
+  border: 0;
+  border-radius: radius(pill);
+}
+
+.teamCard {
+  overflow-x: auto;
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+}
+
+.teamPad {
+  padding: space(6);
+}
+
+.teamTable {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.teamTh {
+  @include text(eyebrow);
+  padding: space(5);
+  color: color(textMuted);
+  text-align: start;
+  border-block-end: rem(1) solid color(border);
+}
+
+.teamTd {
+  padding: space(4) space(3);
+
+  &:first-child {
+    padding-inline-start: space(5);
+  }
+
+  &:last-child {
+    padding-inline-end: space(5);
+  }
+
+  font-weight: 400;
+  text-align: start;
+  vertical-align: middle;
+  border-block-end: rem(1) solid color(border);
+}
+
+// Muted colour, not opacity: faded text fails contrast.
+.teamRowIsOff {
+  color: color(textMuted);
+}
+
+.teamPerson {
+  @include flex(row, center, flex-start, space(3));
+}
+
+.teamName {
+  display: block;
+  white-space: nowrap;
+}
+
+.teamYou {
+  font-weight: 400;
+  color: color(textMuted);
+}
+
+.teamChip {
+  @include text(small);
+  display: inline-block;
+  padding: space(1) space(3);
+  font-weight: 700;
+  color: color(statusDoneFg);
+  white-space: nowrap;
+  background: color(statusDoneBg);
+  border-radius: radius(pill);
+}
+
+.teamChipIsOff {
+  color: color(statusCancelledFg);
+  background: color(statusCancelledBg);
+}
+
+.teamEnd {
+  text-align: end;
+}
+
+.teamActions {
+  @include flex(row, center, flex-end, space(2), wrap);
+}
+
+.teamAsk {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.teamButton {
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(4);
+  color: color(text);
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+}
+
+.teamButtonIsDanger {
+  color: color(accent);
+}
+
+.teamLower {
+  display: grid;
+  gap: space(6);
+  align-items: start;
+
+  @include mq(xl) {
+    grid-template-columns: minmax(0, 1fr) rem(300);
+  }
+}
+
+.teamRoles {
+  margin-block: space(2);
+}
+
+.teamCenter {
+  text-align: center;
+}
+
+.teamDash {
+  color: color(border);
+}
+
+.teamNote {
+  @include flex(column, stretch, flex-start, space(3));
+  padding: space(6);
+  color: color(text);
+  background: color(surfaceSoft);
+  border-radius: radius(lg);
+}
+
+.teamNoteTitle {
+  @include text(lead);
+  font-weight: 700;
+}
+
+.teamInvite {
+  @include flex(column, stretch, flex-start, space(4));
+}
+
+.teamInviteActions {
+  @include flex(row, center, flex-end, space(2));
+}

@@ -1,0 +1,28 @@
+@use "abstracts" as *;
+
+.notice {
+  @include text(body);
+  padding: space(4) space(5);
+  border-radius: radius(md);
+}
+
+.noticeInfo {
+  color: color(text);
+  background: color(surfaceSoft);
+}
+
+.noticeCalm {
+  color: color(text);
+  background: color(accentSoft);
+  box-shadow: inset 0 0 0 rem(1) color(blush);
+}
+
+.noticeWarning {
+  color: color(statusPendingFg);
+  background: color(statusPendingBg);
+}
+
+.noticeDanger {
+  color: color(statusCancelledFg);
+  background: color(dangerSoft);
+}

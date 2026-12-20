@@ -1,0 +1,57 @@
+@use "abstracts" as *;
+
+.sidebarUser {
+  @include flex(row, center, flex-start, space(2));
+  padding: space(3) space(2);
+  background: color(surface);
+  border-radius: radius(md);
+}
+
+.sidebarUserAvatar {
+  @include arch(xs);
+  @include flex(row, flex-end, center);
+  flex: none;
+  inline-size: rem(48);
+  block-size: rem(52);
+  padding-block-end: space(2);
+  font-family: font(display);
+  font-size: rem(22);
+  color: color(text);
+  background: color(page);
+}
+
+.sidebarUserText {
+  @include flex(column, flex-start, center);
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.sidebarUserName {
+  @include text(body);
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebarUserRole {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.sidebarUserSignOut {
+  @include text(small);
+  @include focus-ring(2);
+  flex: none;
+  max-inline-size: rem(64);
+  min-block-size: rem(44);
+  text-align: end;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}

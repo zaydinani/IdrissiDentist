@@ -1,0 +1,53 @@
+{
+  "name": "@template-dental/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Clinic API: staff auth with 2FA, bookings, schedule, messages, data requests, audit log.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "prisma generate && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:up": "node scripts/db-up.mjs",
+    "db:down": "node scripts/db-up.mjs --stop",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset-demo": "tsx scripts/seed.ts --reset",
+    "jobs": "tsx scripts/jobs.ts",
+    "generate": "prisma generate"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "1.4.10",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.12",
+    "@types/qrcode": "1.5.6",
+    "@types/supertest": "7.2.1",
+    "embedded-postgres": "16.16.0-beta.19",
+    "prisma": "6.19.3",
+    "supertest": "7.3.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "2.2.2",
+    "@prisma/client": "6.19.3",
+    "@template-dental/shared": "0.1.0",
+    "cookie-parser": "1.4.7",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "helmet": "9.0.0",
+    "otpauth": "9.6.0",
+    "pino": "10.4.0",
+    "pino-http": "11.0.0",
+    "qrcode": "1.5.4",
+    "resend": "6.50.0",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  }
+}

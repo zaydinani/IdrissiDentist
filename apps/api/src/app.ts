@@ -1,0 +1,114 @@
+import cookieParser from "cookie-parser";
+import express, { type ErrorRequestHandler, type Request } from "express";
+import { rateLimit } from "express-rate-limit";
+import helmet from "helmet";
+import { pinoHttp } from "pino-http";
+import type { z } from "zod";
+import { csrfGuard, loadSession } from "./auth/session";
+import { env } from "./env";
+import { HttpError } from "./lib/core";
+import { logger } from "./lib/logger";
+import { adminRouter } from "./routes/admin";
+import { authRouter } from "./routes/auth";
+import { publicRouter } from "./routes/public";
+
+/** Parses input with a shared zod schema; field errors go back as i18n keys. */
+export function parse<S extends z.ZodType>(schema: S, data: unknown): z.infer<S> {
+  const result = schema.safeParse(data);
+  if (result.success) return result.data;
+  const fields: Record<string, string> = {};
+  for (const issue of result.error.issues) {
+    const key = issue.path.join(".") || "_";
+    fields[key] ??=
+      issue.message.length < 40 && /^[a-zA-Z]+$/.test(issue.message) ? issue.message : "invalid";
+  }
+  throw new HttpError(400, "invalid", { fields });
+}
+
+/** Client IP: the web app's server forwards the visitor's address only on /public calls it signs. */
+export function clientIp(req: Request): string | undefined {
+  return req.ip ?? undefined;
+}
+
+export function createApp() {
+  const app = express();
+  app.disable("x-powered-by");
+  // One proxy hop (the web app or a load balancer) may set X-Forwarded-For.
+  app.set("trust proxy", 1);
+  app.use(
+    helmet({
+      contentSecurityPolicy: { directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } },
+      crossOriginResourcePolicy: { policy: "same-site" },
+    }),
+  );
+  app.use(
+    pinoHttp({
+      logger: logger(),
+      customProps: () => ({}),
+      serializers: {
+        req: (req: { method: string; url: string }) => ({
+          method: req.method,
+          url: req.url.split("?")[0],
+        }),
+      },
+    }),
+  );
+  // CORS: only the web origin, with credentials. Everything else gets no CORS headers.
+  app.use((req, res, next) => {
+    const origin = req.get("origin");
+    if (origin && env().WEB_ORIGIN.includes(origin)) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Access-Control-Allow-Credentials", "true");
+      res.setHeader("Vary", "Origin");
+      if (req.method === "OPTIONS") {
+        res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE");
+        res.setHeader("Access-Control-Allow-Headers", "content-type,x-csrf-token");
+        res.setHeader("Access-Control-Max-Age", "600");
+        return res.status(204).end();
+      }
+    }
+    next();
+  });
+  app.use(express.json({ limit: "64kb" }));
+  app.use(cookieParser());
+
+  app.get("/health", (_req, res) => {
+    res.json({ ok: true });
+  });
+
+  // Only routes that try a password, code or invite count: session checks (/auth/me) happen on
+  // every dashboard page and all come from the website's server.
+  const authLimiter = rateLimit({
+    windowMs: 10 * 60_000,
+    limit: env().NODE_ENV === "test" ? 1000 : env().AUTH_RATE_LIMIT,
+    skip: (req) => req.method === "GET" && req.path === "/me",
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    handler: (_req, _res, next) => next(new HttpError(429, "tooManyRequests")),
+  });
+
+  app.use("/public", publicRouter());
+  app.use("/auth", (req, res, next) =>
+    req.path === "/logout" ? next() : authLimiter(req, res, next),
+  );
+  app.use("/auth", loadSession, csrfGuard, authRouter());
+  app.use("/admin", loadSession, csrfGuard, adminRouter());
+
+  app.use((_req, _res, next) => next(new HttpError(404, "notFound")));
+
+  const onError: ErrorRequestHandler = (err, req, res, _next) => {
+    if (err instanceof HttpError) {
+      res.status(err.status).json({ error: err.code, ...(err.details ?? {}) });
+      return;
+    }
+    if (err?.type === "entity.parse.failed" || err?.type === "entity.too.large") {
+      res.status(400).json({ error: "invalid" });
+      return;
+    }
+    req.log?.error({ err }, "Unhandled error");
+    // Never a stack trace or an internal message to the client.
+    res.status(500).json({ error: "serverError" });
+  };
+  app.use(onError);
+  return app;
+}

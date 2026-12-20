@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { settle } from "./settle";
 
 let ipCounter = 0;
 
@@ -13,11 +14,15 @@ test.beforeEach(async ({ context, baseURL }, info) => {
 });
 
 async function seriousAxe(page: Page) {
+  await settle(page);
   const results = await new AxeBuilder({ page }).analyze();
   return results.violations
     .filter((v) => v.impact === "serious" || v.impact === "critical")
     .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
 }
+
+// A full six-step booking with several browsers running at once can pass 30 s.
+test.beforeEach(() => test.setTimeout(60_000));
 
 const pick = <T>(items: T[]): T => items[Math.floor(Math.random() * items.length)]!;
 const continueButton = (page: Page) => page.getByRole("button", { name: "Continue" });
@@ -38,8 +43,11 @@ async function bookVisit(page: Page): Promise<{ manage: string; time: string }> 
   await page.getByRole("button", { name: "Next month" }).click();
   const free = page.locator('[role="grid"] button[data-status="free"]');
   await expect(free.first()).toBeVisible();
-  const dates = await free.evaluateAll((els) => els.map((e) => e.getAttribute("data-date")!));
-  await page.locator(`[data-date="${pick(dates)}"]`).click();
+  // The month can still be swapping in: read the free days and click in one retried step.
+  await expect(async () => {
+    const dates = await free.evaluateAll((els) => els.map((e) => e.getAttribute("data-date")!));
+    await page.locator(`[role="grid"] [data-date="${pick(dates)}"]`).click({ timeout: 2000 });
+  }).toPass({ timeout: 15_000 });
   await continueButton(page).click();
 
   const times = page.locator('input[name="time"]:not([disabled])');
@@ -81,6 +89,8 @@ test.describe("book", () => {
     );
     expect(ics.headers()["content-type"]).toContain("text/calendar");
     expect(await ics.text()).toContain("BEGIN:VEVENT");
+    // The title arrives just after the redirect; check it before axe does.
+    await expect(page).toHaveTitle(/\S/);
     expect(await seriousAxe(page)).toEqual([]);
   });
 
@@ -126,6 +136,29 @@ test.describe("book", () => {
     );
     expect(weekdays.every((d) => d === 2 || d === 4)).toBe(true);
     await expect(page.locator('[data-status="today"]')).toHaveCount(1);
+  });
+
+  test("the browser's Back and Forward move between steps and keep the choices", async ({
+    page,
+  }) => {
+    await page.goto("/en/book");
+    await page.getByLabel(/Cleaning/).check();
+    await continueButton(page).click();
+    await page.getByLabel(/First available/).check();
+    await continueButton(page).click();
+    await expect(page.getByRole("heading", { name: "Choose a day" })).toBeVisible();
+    // Each choice is its own history entry: Back first returns to the step with the choice,
+    // then undoes the choice, then goes to the step before.
+    await page.goBack();
+    await expect(page.getByRole("heading", { name: "Who would you like to see?" })).toBeVisible();
+    await expect(page.getByLabel(/First available/)).toBeChecked();
+    await page.goBack();
+    await expect(page.getByLabel(/First available/)).not.toBeChecked();
+    await page.goBack();
+    await expect(page.getByRole("heading", { name: "What is the visit for?" })).toBeVisible();
+    await expect(page.getByLabel(/Cleaning/)).toBeChecked();
+    await page.goForward();
+    await expect(page.getByRole("heading", { name: "Who would you like to see?" })).toBeVisible();
   });
 
   test("the details step lists what is missing", async ({ page }) => {
@@ -196,7 +229,8 @@ test.describe("book in Arabic", () => {
     await page.getByRole("button", { name: "Continue" }).click();
     await page.getByLabel(/First available/).check();
     await page.getByRole("button", { name: "Continue" }).click();
-    await expect(page.locator('[role="grid"] button[data-status="free"]').first()).toBeVisible();
+    // Any day: late in a month the suite's own bookings can fill the few days left.
+    await expect(page.locator('[role="grid"] button[data-date]').first()).toBeVisible();
     expect(await seriousAxe(page)).toEqual([]);
   });
 });

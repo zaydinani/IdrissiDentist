@@ -1,0 +1,61 @@
+@use "abstracts" as *;
+
+.adminTopBar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: z(sticky);
+  @include flex(row, center, flex-start, space(3));
+  padding: space(3) space(4);
+  background: color(page);
+  border-block-end: rem(1) solid color(border);
+
+  @include mq(md) {
+    gap: space(5);
+    padding: space(3) space(9);
+  }
+}
+
+.adminTopBarMenu {
+  @include touch-target;
+  @include focus-ring(2);
+  @include flex(row, center, center);
+  flex: none;
+  color: color(text);
+  cursor: pointer;
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+
+  @include mq(lg) {
+    display: none;
+  }
+}
+
+.adminTopBarStatus {
+  display: none;
+  margin-inline-start: auto;
+  color: color(textMuted);
+
+  @include mq(xl) {
+    display: block;
+  }
+}
+
+.adminTopBarBook {
+  flex: none;
+  margin-inline-start: auto;
+
+  @include mq(xl) {
+    margin-inline-start: 0;
+  }
+}
+
+.adminTopBarBookLabel {
+  @include mq-below(sm) {
+    @include visually-hidden;
+  }
+}
+
+.adminTopBarHidden {
+  @include visually-hidden;
+}

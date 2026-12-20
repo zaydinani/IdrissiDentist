@@ -1,0 +1,166 @@
+@use "abstracts" as *;
+
+.visitRow {
+  display: grid;
+  grid-template-columns: rem(64) rem(3) minmax(0, 1fr);
+  gap: space(2) space(3);
+  align-items: center;
+  min-block-size: rem(68);
+  padding: space(3) space(5);
+  border-block-start: rem(1) solid color(border);
+
+  @include mq(md) {
+    grid-template-columns: rem(70) rem(3) minmax(0, 1fr) rem(112) minmax(rem(200), auto);
+    column-gap: space(4);
+    padding-inline: space(6);
+  }
+
+  // An open "…" menu must sit above the rows that follow.
+  &:has([aria-expanded="true"]) {
+    position: relative;
+    z-index: z(raised);
+  }
+
+  @include motion-ok {
+    animation: row-in duration(slow) ease(out) backwards;
+    animation-delay: calc(var(--row-index, 0) * #{duration(instant)} / 2);
+  }
+}
+
+.visitRowIsActive {
+  background: color(page);
+}
+
+// Muted colour, not opacity: faded text fails contrast.
+.visitRowIsCancelled {
+  .visitRowClock,
+  .visitRowDuration,
+  .visitRowName,
+  .visitRowSub {
+    color: color(textMuted);
+  }
+
+  .visitRowName {
+    text-decoration: line-through;
+  }
+}
+
+// Hatched free time: two token colours in a soft diagonal stripe.
+.visitRowIsGap {
+  background: repeating-linear-gradient(
+    135deg,
+    color(page) 0 rem(10),
+    color(surface) rem(10) rem(20)
+  );
+  border-block-start-style: dashed;
+}
+
+.visitRowTime {
+  @include flex(column, flex-start, center);
+  grid-row: span 2;
+
+  @include mq(md) {
+    grid-row: auto;
+  }
+}
+
+.visitRowClock {
+  @include text(h4);
+  font-size: rem(23);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.visitRowDuration {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.visitRowBar {
+  align-self: stretch;
+  grid-row: span 2;
+  background: color(border);
+  border-radius: radius(pill);
+
+  @include mq(md) {
+    grid-row: auto;
+  }
+}
+
+.visitRowBarPending {
+  background: color(blush);
+}
+
+.visitRowBarConfirmed {
+  background: color(sageDeep);
+}
+
+.visitRowBarActive {
+  background: color(accent);
+}
+
+.visitRowBarDone {
+  background: color(border);
+}
+
+.visitRowWho {
+  min-inline-size: 0;
+}
+
+.visitRowName {
+  @include text(body);
+  line-height: 1.35;
+  @include focus-ring(2);
+  font-weight: 600;
+  color: color(text);
+  text-decoration: none;
+
+  @include on-hover {
+    text-decoration: underline;
+  }
+}
+
+.visitRowSub {
+  @include text(small);
+  line-height: 1.4;
+  color: color(textMuted);
+}
+
+.visitRowChip {
+  justify-self: start;
+  grid-column: 3;
+
+  @include mq(md) {
+    grid-column: auto;
+    justify-self: stretch;
+  }
+}
+
+.visitRowActions {
+  grid-column: 1 / -1;
+
+  @include mq(md) {
+    grid-column: auto;
+  }
+}
+
+.visitRowAdd {
+  @include flex(row, center, center, space(1));
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(4);
+  margin-inline-start: auto;
+  color: color(accent);
+  cursor: pointer;
+  background: color(surface);
+  border: rem(2) solid color(accent);
+  border-radius: radius(pill);
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(#{space(2)});
+  }
+}

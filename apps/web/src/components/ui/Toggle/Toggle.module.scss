@@ -70,3 +70,7 @@
 .toggleTextIsHidden {
   @include visually-hidden;
 }
+
+.toggleIsSage .toggleInput:checked + .toggleTrack {
+  background-color: color(sageDeep);
+}

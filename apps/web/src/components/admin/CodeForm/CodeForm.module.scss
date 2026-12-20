@@ -1,0 +1,39 @@
+@use "abstracts" as *;
+
+.codeForm {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.codeFormBack {
+  @include flex(row, center, flex-start, space(2));
+  @include text(small);
+  @include focus-ring(2);
+  align-self: flex-start;
+  font-weight: 600;
+  color: color(accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.codeFormBackIcon:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.codeFormHint {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.codeFormSwitch {
+  @include text(small);
+  @include focus-ring(2);
+  align-self: flex-start;
+  padding: 0;
+  font-weight: 600;
+  color: color(accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}

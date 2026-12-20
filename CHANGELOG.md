@@ -7,6 +7,26 @@ versions follow semantic versioning.
 
 ### Added
 
+- Clinic API (`apps/api`): Express + Prisma + Postgres 16. Staff sign-in with argon2id
+  passwords, TOTP two-step (QR setup, backup codes, trusted computers), server sessions, CSRF
+  and Origin checks, lockout after 5 wrong passwords; roles (owner, practitioner, reception)
+  enforced on every route; bookings with an atomic availability check, status history,
+  phone bookings, moves and cancellations with a reason; schedule, closures, services,
+  settings, team invites, messages, data requests (export, typed-confirmation delete) and an
+  append-only activity log; jobs for reminders, message clean-up, retention and log purge;
+  demo seed relative to a pinned day; 71 API tests on a real Postgres database.
+- Staff dashboard (`/[locale]/admin`) from the 14 designs: Sign in, two-step code, first
+  sign-in with two-step setup; Today, Agenda (week/day, click a free time to book, drag to
+  move with a confirm), Appointments list and detail, Schedule, Services, Messages, Data
+  requests, Team, Settings (autosave) and Activity. Skeletons, smile-line empty states,
+  errors, toasts and a permission screen on every screen. English, French and Arabic (RTL).
+- `packages/shared`: one set of zod schemas, availability rules and time-zone helpers for
+  both apps.
+- `DATA_SOURCE=api`: the public site reads hours, closures, services, free times, bookings,
+  manage links and the website switches from the API; staff changes show within ~30 s.
+- Dashboard e2e suite (`npm run e2e:admin`): API + site in API mode on their own database,
+  pinned to a Tuesday morning; flows, roles, patient side, FR/AR and axe on every screen.
+- `docs/decisions-dashboard.md` (choices made while building) and `docs/finalBE.md` (LATER).
 - `docs/project-status.md`: what is done, measured quality, what is left and what comes next.
 - Photos in every designed slot (24 Pexels photos, one warm grade, one model per person),
   Dr. Idrissi cut out and breaking over the hero arch with a clay shadow, credits in CREDITS.
@@ -66,6 +86,23 @@ versions follow semantic versioning.
 
 ### Fixed
 
+- Booking details: two quick changes before a re-render could undo each other (the phone
+  number emptied by typing the note). Each field now updates from the latest values; the same
+  fix for the invite form, the service editor and the work-day switches.
+- Browser tests: axe waits for entrance animations to end, booking flows get 60 s, the date
+  pick retries while a month swaps in, and the test server turns on the hidden /kit page.
+- The sign-in rate limit no longer counts session checks. Every dashboard page checks the
+  session, so 30 page loads sent the whole desk back to sign-in. Now only password, code and
+  invite attempts count (`AUTH_RATE_LIMIT`, default 30 per IP per 10 minutes), and a 429 says
+  "too many tries" instead of "wrong password".
+- Today: the "…" menu opened under the next row and its items couldn't be clicked.
+- Moving and cancelling a visit now confirm with a short message.
+- Drawn smile lines (sign-in art, empty states) never appeared in the dashboard.
+- Faded text on cancelled visits, switched-off accounts and the in-the-chair block failed
+  contrast; they use the muted colour now. Agenda blocks are named by their visible text.
+- The permission screen has a real page heading.
+- Team fits its card at 1280; Appointments lists today and upcoming visits first; the
+  password meter stays neutral until something is typed; dashboard switches are sage.
 - Page tops start their entrance on first paint instead of waiting for scripts (better LCP).
 - The phone emergency bar no longer re-wraps when the web font arrives, and /book holds the
   space of the booking flow while it loads (layout shift under 0.05 on every page; /ar was

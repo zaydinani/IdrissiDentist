@@ -1,0 +1,48 @@
+@use "abstracts" as *;
+
+.moveDialog {
+  @include flex(column, stretch, flex-start, space(4));
+}
+
+.moveDialogSummary {
+  @include text(lead);
+}
+
+.moveDialogTimes {
+  @include flex(row, center, flex-start, space(2), wrap);
+}
+
+.moveDialogHint {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.moveDialogChip {
+  @include text(small);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(4);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: color(text);
+  cursor: pointer;
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+}
+
+.moveDialogChipIsActive {
+  color: color(onAccent);
+  background: color(accent);
+  border-color: color(accent);
+
+  @include motion-ok {
+    animation: move-pop duration(base) ease(out);
+  }
+}
+
+@keyframes move-pop {
+  50% {
+    transform: scale(1.06);
+  }
+}

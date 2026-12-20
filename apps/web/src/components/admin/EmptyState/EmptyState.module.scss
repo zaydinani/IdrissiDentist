@@ -1,0 +1,29 @@
+@use "abstracts" as *;
+
+.emptyState {
+  @include flex(column, center, center, space(3));
+  padding: space(16) space(6);
+  text-align: center;
+}
+
+.emptyStateIsCompact {
+  padding: space(8) space(4);
+}
+
+.emptyStateSmile {
+  margin-block-end: space(2);
+}
+
+.emptyStateTitle {
+  @include text(h4);
+}
+
+.emptyStateText {
+  @include text(body);
+  max-inline-size: rem(440);
+  color: color(textMuted);
+}
+
+.emptyStateAction {
+  margin-block-start: space(3);
+}

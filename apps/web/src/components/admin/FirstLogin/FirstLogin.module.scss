@@ -1,0 +1,94 @@
+@use "abstracts" as *;
+
+.firstLoginSteps {
+  @include flex(row, center, flex-start, space(3), wrap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.firstLoginStep {
+  @include flex(row, center, flex-start, space(3));
+  @include text(body);
+  color: color(textMuted);
+}
+
+.firstLoginStepIsCurrent {
+  font-weight: 600;
+  color: color(text);
+
+  .firstLoginStepNumber {
+    color: color(page);
+    background: color(text);
+    border-color: color(text);
+  }
+}
+
+.firstLoginStepNumber {
+  @include flex(row, center, center);
+  inline-size: rem(36);
+  block-size: rem(36);
+  font-weight: 600;
+  border: rem(2) solid color(border);
+  border-radius: radius(pill);
+}
+
+.firstLoginStepLine {
+  inline-size: rem(48);
+  block-size: rem(2);
+  background: color(border);
+}
+
+.firstLoginForm {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.firstLoginQr {
+  @include flex(row, center, flex-start, space(5), wrap);
+}
+
+.firstLoginQrImage {
+  inline-size: rem(176);
+  block-size: rem(176);
+  padding: space(2);
+  background: color(surface);
+  border-radius: radius(sm);
+  box-shadow: shadow(soft);
+}
+
+.firstLoginKey {
+  @include text(small);
+  flex: 1 1 rem(200);
+  color: color(textMuted);
+}
+
+.firstLoginKeyCode {
+  display: block;
+  margin-block-start: space(2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: color(text);
+  word-break: break-all;
+}
+
+.firstLoginCodes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: space(2) space(4);
+  padding: space(5);
+  margin: 0;
+  list-style: none;
+  background: color(surface);
+  border-radius: radius(md);
+  box-shadow: shadow(soft);
+}
+
+.firstLoginCode {
+  @include text(lead);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.firstLoginActions {
+  @include flex(row, center, flex-start, space(3), wrap);
+}

@@ -1,0 +1,181 @@
+@use "abstracts" as *;
+
+.messages {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.messagesMuted {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.messagesTabs {
+  @include flex(row, center, flex-start, space(1));
+  padding: space(1);
+  background: color(surfaceSoft);
+  border-radius: radius(pill);
+}
+
+.messagesTab {
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(5);
+  color: color(text);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: radius(pill);
+}
+
+.messagesTabIsOn {
+  color: color(page);
+  background: color(text);
+}
+
+.messagesPanel {
+  display: grid;
+  min-block-size: rem(560);
+  overflow: hidden;
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+
+  @include mq(lg) {
+    grid-template-columns: rem(320) minmax(0, 1fr);
+  }
+}
+
+.messagesPad {
+  padding: space(6);
+}
+
+.messagesList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-inline-end: rem(1) solid color(border);
+}
+
+.messagesItem {
+  @include flex(column, stretch, flex-start, space(1));
+  @include focus-ring(-2);
+  inline-size: 100%;
+  padding: space(4) space(5);
+  color: color(text);
+  text-align: start;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-block-end: rem(1) solid color(border);
+  border-inline-start: rem(4) solid transparent;
+}
+
+.messagesItemIsOpen {
+  background: color(page);
+  border-inline-start-color: color(accent);
+}
+
+.messagesItemTop {
+  @include flex(row, baseline, space-between, space(3));
+}
+
+.messagesItemName {
+  @include flex(row, center, flex-start, space(2));
+}
+
+.messagesItemIsNew {
+  font-weight: 700;
+}
+
+.messagesDot {
+  inline-size: rem(8);
+  block-size: rem(8);
+  background: color(accent);
+  border-radius: radius(pill);
+}
+
+.messagesPreview {
+  overflow: hidden;
+  color: color(textMuted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.messagesOpen {
+  @include flex(column, stretch, flex-start, space(4));
+  padding: space(7) space(8);
+}
+
+.messagesOpenHead {
+  @include flex(row, flex-start, space-between, space(4));
+}
+
+.messagesOpenName {
+  font-family: font(display);
+  font-size: rem(34);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.messagesBadge {
+  @include text(small);
+  padding: space(1) space(3);
+  font-weight: 600;
+  color: color(statusPendingFg);
+  background: color(statusPendingBg);
+  border-radius: radius(pill);
+}
+
+.messagesBadgeIsDone {
+  color: color(statusDoneFg);
+  background: color(statusDoneBg);
+}
+
+.messagesBody {
+  @include text(lead);
+  max-inline-size: 62ch;
+  white-space: pre-line;
+}
+
+.messagesActions {
+  @include flex(row, center, flex-start, space(2), wrap);
+}
+
+.messagesAction,
+.messagesDone {
+  @include flex(row, center, center);
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(48);
+  padding-inline: space(5);
+  color: color(text);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: rem(2) solid color(text);
+  border-radius: radius(pill);
+}
+
+.messagesActionIsSage {
+  color: color(onAccent);
+  background: color(sageDeep);
+  border-color: color(sageDeep);
+}
+
+.messagesActionIsClay {
+  color: color(accent);
+  border-color: color(accent);
+}
+
+.messagesFoot {
+  @include flex(row, center, space-between, space(4), wrap);
+  padding-block-start: space(5);
+  margin-block-start: auto;
+  border-block-start: rem(1) solid color(border);
+}
+
+.messagesDone {
+  color: color(page);
+  background: color(text);
+}

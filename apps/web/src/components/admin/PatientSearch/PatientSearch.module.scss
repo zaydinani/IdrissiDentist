@@ -1,0 +1,100 @@
+@use "abstracts" as *;
+
+.patientSearch {
+  position: relative;
+  flex: 1 1 auto;
+  max-inline-size: rem(620);
+}
+
+.patientSearchLabel {
+  @include visually-hidden;
+}
+
+.patientSearchIcon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: space(5);
+  color: color(textMuted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.patientSearchInput {
+  @include text(body);
+  inline-size: 100%;
+  min-block-size: rem(52);
+  padding-inline: space(12) space(12);
+  color: color(text);
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+
+  &::placeholder {
+    color: color(textMuted);
+  }
+
+  &:focus-visible {
+    outline: rem(2) solid color(focus);
+    outline-offset: rem(2);
+  }
+}
+
+.patientSearchKey {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: space(4);
+  display: none;
+  padding: space(1) space(2);
+  font-family: font(text);
+  font-size: rem(13);
+  color: color(textMuted);
+  background: color(page);
+  border-radius: radius(xs);
+  transform: translateY(-50%);
+
+  @include mq(md) {
+    display: block;
+  }
+}
+
+.patientSearchList {
+  position: absolute;
+  inset-block-start: calc(100% + #{space(2)});
+  inset-inline: 0;
+  z-index: z(overlay);
+  max-block-size: rem(420);
+  padding: space(2);
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: color(surface);
+  border-radius: radius(md);
+  box-shadow: shadow(lift);
+}
+
+.patientSearchOption {
+  @include flex(column, stretch, flex-start, space(1));
+  padding: space(3) space(4);
+  cursor: pointer;
+  border-radius: radius(sm);
+}
+
+.patientSearchOptionIsActive {
+  background: color(surfaceSoft);
+}
+
+.patientSearchName {
+  @include text(body);
+  font-weight: 600;
+}
+
+.patientSearchMeta {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.patientSearchEmpty {
+  @include text(small);
+  padding: space(3) space(4);
+  color: color(textMuted);
+}

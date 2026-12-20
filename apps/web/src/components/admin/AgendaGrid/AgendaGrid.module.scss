@@ -1,0 +1,243 @@
+@use "abstracts" as *;
+
+// 1.3 px per minute: one hour is 78 px, as in the design at 1280.
+$ppm: rem(1.3);
+
+.agendaGrid {
+  min-inline-size: calc(#{rem(56)} + var(--cols) * #{rem(88)});
+}
+
+.agendaGridHeads,
+.agendaGridBody {
+  display: grid;
+  grid-template-columns: rem(56) repeat(var(--cols), minmax(0, 1fr));
+  gap: space(2);
+}
+
+.agendaGridHeads {
+  padding-block-end: space(2);
+}
+
+.agendaGridHead {
+  @include flex(column, center, center);
+  min-block-size: rem(72);
+  padding: space(2);
+  text-align: center;
+  background: color(page);
+  border-radius: radius(sm);
+}
+
+.agendaGridHeadIsToday {
+  color: color(page);
+  background: color(text);
+
+  .agendaGridHeadWho {
+    color: inherit;
+    opacity: 0.7;
+  }
+}
+
+.agendaGridHeadDay {
+  @include text(eyebrow);
+}
+
+.agendaGridHeadDate {
+  @include text(h4);
+  font-size: rem(22);
+  line-height: 1.1;
+}
+
+.agendaGridHeadName {
+  @include text(body);
+  font-weight: 600;
+}
+
+.agendaGridHeadWho {
+  @include text(caption);
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: color(textMuted);
+}
+
+.agendaGridAxis,
+.agendaGridCol {
+  position: relative;
+  block-size: calc(var(--span) * #{$ppm});
+}
+
+.agendaGridHour {
+  @include text(small);
+  position: absolute;
+  inset-block-start: calc(var(--at) * #{$ppm});
+  inset-inline-end: space(2);
+  color: color(textMuted);
+  transform: translateY(-50%);
+}
+
+.agendaGridCol {
+  display: flex;
+  gap: space(1);
+  background-image: linear-gradient(color(border) rem(1), transparent rem(1));
+  background-size: 100% calc(60 * #{$ppm});
+}
+
+.agendaGridColIsToday {
+  background-color: color(page);
+  border-radius: radius(xs);
+}
+
+.agendaGridLane {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  cursor: copy;
+}
+
+.agendaGridClosed {
+  position: absolute;
+  z-index: z(base);
+  inset-block-start: calc(var(--top) * #{$ppm});
+  inset-inline: 0;
+  block-size: calc(var(--len) * #{$ppm});
+  padding: space(2);
+  overflow: hidden;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    135deg,
+    color(statusDoneBg) 0 rem(8),
+    color(surface) rem(8) rem(16)
+  );
+  border-radius: radius(xs);
+}
+
+.agendaGridClosedLabel {
+  @include text(eyebrow);
+  position: sticky;
+  inset-block-start: 40%;
+  display: block;
+  color: color(textMuted);
+}
+
+.agendaGridVisit {
+  @include focus-ring(2);
+  position: absolute;
+  inset-block-start: calc(var(--top) * #{$ppm} + #{rem(2)});
+  inset-inline: rem(2);
+  z-index: z(base);
+  @include flex(column, stretch, flex-start);
+  block-size: calc(var(--len) * #{$ppm} - #{rem(4)});
+  padding: rem(1) space(2);
+  overflow: hidden;
+  text-align: start;
+  color: color(text);
+  cursor: grab;
+  touch-action: none;
+  background: color(accentSoft);
+  border: rem(1) solid transparent;
+  border-inline-start: rem(5) solid color(accent);
+  border-radius: radius(xs);
+  transform: translateY(var(--dy, 0));
+
+  @include on-hover {
+    box-shadow: shadow(soft);
+  }
+}
+
+.agendaGridVisitIsSage {
+  background: color(surfaceSoft);
+  border-inline-start-color: color(sageDeep);
+}
+
+.agendaGridVisitIsPending {
+  border: rem(2) dashed color(accent);
+  border-inline-start: rem(5) solid color(accent);
+}
+
+.agendaGridVisitIsActive {
+  color: color(onAccent);
+  background: color(accent);
+
+  // Full strength on clay: the faded caption would fail contrast.
+  .agendaGridVisitService {
+    opacity: 1;
+  }
+}
+
+.agendaGridVisitHidden {
+  @include visually-hidden;
+}
+
+.agendaGridVisitIsDone {
+  opacity: 0.7;
+}
+
+.agendaGridVisitIsCancelled {
+  opacity: 0.55;
+
+  .agendaGridVisitName {
+    text-decoration: line-through;
+  }
+}
+
+.agendaGridVisitIsSelected {
+  border: rem(2) solid color(text);
+  border-inline-start-width: rem(5);
+}
+
+.agendaGridVisitIsDragging {
+  z-index: z(overlay);
+  cursor: grabbing;
+  box-shadow: shadow(lift);
+  opacity: 0.92;
+}
+
+.agendaGridVisitTime {
+  @include text(caption);
+  font-size: rem(12);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.agendaGridVisitName {
+  @include text(small);
+  font-size: rem(13);
+  line-height: 1.2;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agendaGridVisitService {
+  @include text(caption);
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.agendaGridNow {
+  position: absolute;
+  inset-block-start: calc(var(--top) * #{$ppm});
+  inset-inline: calc(-1 * #{space(1)}) 0;
+  z-index: z(raised);
+  block-size: rem(2);
+  pointer-events: none;
+  background: color(accent);
+
+  &::before {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(-1 * #{space(1)});
+    inline-size: rem(10);
+    block-size: rem(10);
+    content: "";
+    background: color(accent);
+    border-radius: radius(pill);
+    transform: translateY(-50%);
+  }
+}
