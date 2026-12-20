@@ -24,7 +24,8 @@
     "credits": "node scripts/credits.mjs",
     "build:release": "node scripts/build-release.mjs",
     "package": "node scripts/package.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "e2e:admin": "playwright test -c playwright.admin.config.ts"
   },
   "dependencies": {
     "@template-dental/shared": "0.1.0",

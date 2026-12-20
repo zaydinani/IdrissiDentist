@@ -37,5 +37,7 @@ export default defineConfig({
         url: `${baseURL}/en`,
         reuseExistingServer: !process.env.CI,
         timeout: 240_000,
+        // The hidden /kit page (motion switch tests) is off in production builds by default.
+        env: { ENABLE_KIT: "true" },
       },
 });

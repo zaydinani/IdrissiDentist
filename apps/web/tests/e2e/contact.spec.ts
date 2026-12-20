@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { settle } from "./settle";
 
 let ipCounter = 0;
 
@@ -21,6 +22,7 @@ async function fillValid(page: Page) {
 }
 
 async function seriousAxe(page: Page) {
+  await settle(page);
   const results = await new AxeBuilder({ page }).analyze();
   return results.violations
     .filter((v) => v.impact === "serious" || v.impact === "critical")

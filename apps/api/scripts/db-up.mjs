@@ -3,7 +3,8 @@
  * 1. Docker Compose (docker-compose.yml at the repo root) when the Docker engine runs.
  * 2. Otherwise the same Postgres 16 from the `embedded-postgres` dev package, started with
  *    pg_ctl on the same port and credentials (data in apps/api/.pgdata, git-ignored).
- * Both create the databases `idrissi` (dev) and `idrissi_test` (tests).
+ * Both create the databases `idrissi` (dev), `idrissi_test` (API tests) and `idrissi_e2e`
+ * (dashboard browser tests).
  */
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -27,7 +28,7 @@ async function ensureDatabases() {
     const client = new pg.Client({ ...PG, host: "127.0.0.1", database: "postgres" });
     try {
       await client.connect();
-      for (const db of ["idrissi", "idrissi_test"]) {
+      for (const db of ["idrissi", "idrissi_test", "idrissi_e2e"]) {
         const found = await client.query("SELECT 1 FROM pg_database WHERE datname = $1", [db]);
         if (found.rowCount === 0) await client.query(`CREATE DATABASE ${db} OWNER ${PG.user}`);
       }

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { settle } from "./settle";
 
 test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([{ name: "idrissi-consent", value: "analytics:0", url: baseURL! }]);
@@ -17,6 +18,7 @@ async function jsonLdTypes(page: Page): Promise<string[]> {
 }
 
 async function seriousAxe(page: Page) {
+  await settle(page);
   const results = await new AxeBuilder({ page }).analyze();
   return results.violations
     .filter((v) => v.impact === "serious" || v.impact === "critical")
@@ -96,6 +98,8 @@ test.describe("treatment pages", () => {
     await page.goto("/en/care/check-ups");
     const buttons = page.locator("main").getByRole("button", { expanded: true });
     await expect(buttons).toHaveCount(1);
+    // A fresh load, as when someone opens a shared link (not a same-page hash change).
+    await page.goto("about:blank");
     await page.goto("/en/care/check-ups#x-ray-every-time");
     await expect(page.getByRole("button", { name: /X-ray every time/ })).toHaveAttribute(
       "aria-expanded",

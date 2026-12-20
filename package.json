@@ -32,7 +32,8 @@
     "db:migrate": "npm run db:migrate -w apps/api",
     "db:seed": "npm run db:seed -w apps/api",
     "db:reset-demo": "npm run db:reset-demo -w apps/api",
-    "jobs": "npm run jobs -w apps/api"
+    "jobs": "npm run jobs -w apps/api",
+    "e2e:admin": "npm run e2e:admin -w apps/web"
   },
   "devDependencies": {
     "prettier": "3.10.3"

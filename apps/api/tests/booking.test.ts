@@ -103,6 +103,23 @@ describe("online booking rules", () => {
     expect((await request(app).get("/public/site")).status).toBe(401);
     expect((await request(app).get("/public/site").set("x-api-key", "wrong")).status).toBe(401);
   });
+
+  it("shows the website holiday names but never the staff's own closure reasons", async () => {
+    const owner = await signIn("owner");
+    const day = addDays(TODAY, 3);
+    for (const body of [
+      { date: day, period: "allDay", kind: "holiday", reason: "Independence Day" },
+      { date: addDays(day, 1), period: "morning", reason: "Dr. Idrissi at the bank" },
+    ]) {
+      expect((await owner.post("/admin/closures", body)).status).toBe(201);
+    }
+    const site = (await publicApi.get("/public/site")).body as {
+      closures: { date: string; reason: string }[];
+    };
+    expect(site.closures.find((c) => c.date === day)?.reason).toBe("Independence Day");
+    expect(site.closures.find((c) => c.date === addDays(day, 1))?.reason).toBe("");
+    expect(JSON.stringify(site)).not.toContain("bank");
+  });
 });
 
 describe("phone bookings by the desk", () => {
