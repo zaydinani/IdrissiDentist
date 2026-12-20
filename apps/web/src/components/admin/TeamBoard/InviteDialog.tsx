@@ -56,7 +56,8 @@ export function InviteDialog({ onClose, onDone }: { onClose: () => void; onDone:
 
   const set =
     (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-      setForm({ ...form, [key]: e.target.value });
+      const v = e.target.value;
+      setForm((prev) => ({ ...prev, [key]: v }));
       setErrors({});
     };
 

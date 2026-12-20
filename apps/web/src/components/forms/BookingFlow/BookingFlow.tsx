@@ -80,11 +80,16 @@ export function BookingFlow({
   confirm,
 }: BookingFlowProps) {
   const params = useSearchParams();
-  // A choice shows at once: the URL the router reports catches up a moment later. `base`
-  // ties it to the URL it was made from, so back/forward still win.
-  const [optimistic, setOptimistic] = useState<{ base: string; query: string } | null>(null);
+  // A choice shows at once: the URL the router reports catches up a moment later, sometimes
+  // one step at a time. `seen` holds the URL the choices started from and every step pushed
+  // since, so a late report of an in-between step never flashes the old step back (anything
+  // typed into a step that unmounts for a moment is lost). Back/forward go elsewhere and win.
+  const [optimistic, setOptimistic] = useState<{ seen: string[]; query: string } | null>(null);
   const live = params.toString();
-  const query = optimistic && optimistic.base === live ? optimistic.query : live;
+  const query =
+    optimistic && live !== optimistic.query && optimistic.seen.includes(live)
+      ? optimistic.query
+      : live;
   const [details, setDetails] = useState<BookDetails>(() => emptyDetails(locale));
   const [showErrors, setShowErrors] = useState(false);
   const [failure, setFailure] = useState<ConfirmFailure | null>(null);
@@ -99,6 +104,13 @@ export function BookingFlow({
 
   useEffect(() => {
     startedAt.current = Date.now();
+  }, []);
+
+  // Back/forward: forget the chain, so the page shows the step the browser went to.
+  useEffect(() => {
+    const reset = () => setOptimistic(null);
+    window.addEventListener("popstate", reset);
+    return () => window.removeEventListener("popstate", reset);
   }, []);
 
   const errors = detailErrors(details);
@@ -126,7 +138,12 @@ export function BookingFlow({
     if (nextStep !== step) setDirection(nextStep > step ? 1 : -1);
     setFailure(null);
     const nextQuery = bookQuery(merged);
-    setOptimistic({ base: live, query: nextQuery });
+    // Keep the chain while the router is still behind; start a new one once it caught up.
+    setOptimistic((prev) =>
+      prev && prev.query !== live && prev.seen.includes(live)
+        ? { seen: [...prev.seen, prev.query], query: nextQuery }
+        : { seen: [live], query: nextQuery },
+    );
     window.history.pushState(null, "", `?${nextQuery}`);
   };
   const keep = {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/brand.config";
@@ -27,24 +27,28 @@ export function WorkDays({ people, onSaved }: { people: SchedulePerson[]; onSave
   const locale = useLocale() as Locale;
   const toast = useToast();
   const [days, setDays] = useState<Record<string, number[]>>({});
+  // Latest choice per person, ahead of the next render (two quick clicks must both count).
+  const latest = useRef<Record<string, number[]>>({});
   const dow = (d: number) =>
     new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(
       new Date(Date.UTC(2026, 0, 4 + d)),
     );
 
   async function toggle(p: SchedulePerson, day: number) {
-    const current = days[p.id] ?? p.workDays;
+    const current = latest.current[p.id] ?? days[p.id] ?? p.workDays;
     const next = current.includes(day)
       ? current.filter((d) => d !== day)
       : [...current, day].sort();
-    setDays({ ...days, [p.id]: next });
+    latest.current = { ...latest.current, [p.id]: next };
+    setDays((prev) => ({ ...prev, [p.id]: next }));
     const res = await api(`/admin/practitioners/${p.id}/days`, {
       method: "PUT",
       body: { workDays: next },
     });
     if (res.ok) onSaved();
     else {
-      setDays({ ...days, [p.id]: current });
+      latest.current = { ...latest.current, [p.id]: current };
+      setDays((prev) => ({ ...prev, [p.id]: current }));
       toast.show(tA("failed"), "error");
     }
   }
