@@ -22,7 +22,7 @@ export function SidebarUser({ user, roleLabel, signOutLabel, onSignOut }: Sideba
         {user.initial}
       </span>
       <span className={styles.sidebarUserText}>
-        <span className={styles.sidebarUserName} title={user.name}>
+        <span className={styles.sidebarUserName} title={user.name} dir="auto">
           {shortName(user.name)}
         </span>
         <span className={styles.sidebarUserRole}>{roleLabel}</span>

@@ -106,7 +106,8 @@
       "legal": "Template notice",
       "booking": "Booking parts: step bar, appointment card",
       "cookies": "Cookie table (live consent switches)",
-      "motion": "Motion"
+      "motion": "Motion",
+      "admin": "Dashboard parts"
     },
     "demo": {
       "primary": "Book a visit",
@@ -181,7 +182,8 @@
       "edges": "The hero and footer edges breathe slowly; other smile lines draw in.",
       "numbers": "Numbers count up once.",
       "loops": "At most two loops run at once, only on screen."
-    }
+    },
+    "adminNote": "The dashboard screens (Today, Agenda, Appointments, Schedule, Services, Messages, Data requests, Team, Settings, Activity) need a signed-in session: open /admin with a demo login from the README."
   },
   "notFound": {
     "title": "This page has gone <accent>missing.</accent>",

@@ -30,6 +30,7 @@ import { TimeBar } from "@/components/ui/TimeBar/TimeBar";
 import { Wordmark } from "@/components/ui/Wordmark/Wordmark";
 import { KitFormDemo, KitToastDemo } from "./KitDemos";
 import { KitBookingParts } from "./KitBookingParts";
+import { KitAdminParts } from "./KitAdminParts";
 import { KitPageParts } from "./KitPageParts";
 import { KitMotionControls } from "./KitMotion";
 import { StatGrid } from "@/components/ui/StatGrid/StatGrid";
@@ -362,6 +363,7 @@ export default async function KitPage({ params }: PageProps<"/[locale]/kit">) {
 
       <KitPageParts locale={locale} />
       <KitBookingParts locale={locale} />
+      <KitAdminParts locale={locale} />
     </>
   );
 }

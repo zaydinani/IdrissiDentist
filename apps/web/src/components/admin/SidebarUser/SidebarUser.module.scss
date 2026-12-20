@@ -43,7 +43,10 @@
 .sidebarUserSignOut {
   @include text(small);
   @include focus-ring(2);
+  flex: none;
+  max-inline-size: rem(64);
   min-block-size: rem(44);
+  text-align: end;
   padding: 0;
   color: inherit;
   text-decoration: underline;

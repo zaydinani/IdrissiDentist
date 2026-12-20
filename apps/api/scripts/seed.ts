@@ -381,7 +381,6 @@ async function seed(opts: { reset: boolean }) {
       name: "Dr. Salma Idrissi",
       role: "owner" as const,
       practitionerId: "salma-idrissi",
-      title: "Owner",
     },
     {
       email: DEMO_USERS.practitioner,
@@ -395,7 +394,6 @@ async function seed(opts: { reset: boolean }) {
       name: "Khadija",
       role: "reception" as const,
       practitionerId: "khadija",
-      title: "Reception",
     },
   ];
   const users: Record<string, string> = {};

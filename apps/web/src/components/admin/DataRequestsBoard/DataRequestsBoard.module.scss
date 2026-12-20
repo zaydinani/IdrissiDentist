@@ -22,7 +22,7 @@
   align-items: start;
 
   @include mq(xl) {
-    grid-template-columns: minmax(0, 1fr) rem(300);
+    grid-template-columns: minmax(0, 1fr) rem(280);
   }
 }
 
@@ -48,7 +48,7 @@
 }
 
 .requestsTd {
-  padding: space(4) space(3);
+  padding: space(4) space(2);
   vertical-align: middle;
   border-block-end: rem(1) solid color(border);
 }
@@ -83,7 +83,7 @@
 
 .requestsBar {
   display: block;
-  inline-size: rem(128);
+  inline-size: rem(112);
   block-size: rem(5);
   margin-block-start: space(2);
   overflow: hidden;
