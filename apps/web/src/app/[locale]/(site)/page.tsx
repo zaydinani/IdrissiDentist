@@ -44,7 +44,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const repo = getRepository();
   const today = toClinicDate(new Date());
 
-  const [tCommon, tHome, tFooter, hours, closures, team, services, testimonials, cases] =
+  const [tCommon, tHome, tFooter, hours, closures, team, services, testimonials, cases, settings] =
     await Promise.all([
       getTranslations({ locale, namespace: "common" }),
       getTranslations({ locale, namespace: "home" }),
@@ -53,8 +53,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       repo.getClosures({ from: today, to: addDays(today, 366) }, locale),
       repo.getTeam(locale),
       repo.getServices(locale),
-      brand.features.showTestimonials ? repo.getTestimonials(locale) : Promise.resolve([]),
-      brand.features.showBeforeAfter ? repo.getBeforeAfter(locale) : Promise.resolve([]),
+      repo.getTestimonials(locale),
+      repo.getBeforeAfter(locale),
+      repo.getSiteSettings(),
     ]);
   const closedDays = clinicClosures(closures);
   const nameOf = (id: string | undefined) => shortName(team.find((p) => p.id === id)?.name ?? "");
@@ -151,7 +152,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       />
       <CareBento content={home.care} hours={hours} closures={closedDays} />
       <FirstVisitBand content={home.firstVisit} />
-      {brand.features.showBeforeAfter ? (
+      {settings.showBeforeAfter && cases.length > 0 ? (
         <BeforeAfterPair content={home.beforeAfter} cases={cases} />
       ) : null}
 
@@ -174,7 +175,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </Container>
       </section>
 
-      {brand.features.showTestimonials ? (
+      {settings.showTestimonials && testimonials.length > 0 ? (
         <Testimonials content={home.testimonials} items={testimonials} />
       ) : null}
       <ClearPlans content={home.plans} />

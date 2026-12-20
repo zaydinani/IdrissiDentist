@@ -145,7 +145,11 @@ export function publicRouter() {
         clinic: settings.clinic,
       },
       hours,
-      closures: closures.perDay.map(({ id: _id, kind: _k, ...c }) => c),
+      // Reasons are staff-only text, except public holidays, whose name the site shows.
+      closures: closures.perDay.map(({ id: _id, kind, reason, ...c }) => ({
+        ...c,
+        reason: kind === "holiday" ? reason : "",
+      })),
       practitioners: practitioners.map((p) => ({
         id: p.id,
         name: p.name,

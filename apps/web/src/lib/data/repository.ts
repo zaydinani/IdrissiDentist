@@ -56,7 +56,16 @@ export interface OpenState {
   todayRanges: { start: string; end: string }[];
 }
 
+/** The switches and booking rules staff can change (brand.config in the demo, Settings with the API). */
+export interface SiteSettings {
+  showBeforeAfter: boolean;
+  showTestimonials: boolean;
+  bookingWindowWeeks: number;
+  cutoffHours: number;
+}
+
 export interface Repository {
+  getSiteSettings(): Promise<SiteSettings>;
   getServices(locale: Locale): Promise<Service[]>;
   getService(locale: Locale, id: ServiceId): Promise<Service | null>;
   /** Bookable practitioners only. */

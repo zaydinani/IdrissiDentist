@@ -217,6 +217,14 @@ export function createDemoRepo(options: DemoRepoOptions = {}): Repository {
   };
 
   return {
+    async getSiteSettings() {
+      return {
+        showBeforeAfter: brand.features.showBeforeAfter,
+        showTestimonials: brand.features.showTestimonials,
+        bookingWindowWeeks: brand.booking.windowWeeks,
+        cutoffHours: brand.booking.cancelCutoffHours,
+      };
+    },
     async getServices(locale) {
       return seedServices.map((s) => toService(s, locale)).sort((a, b) => a.order - b.order);
     },

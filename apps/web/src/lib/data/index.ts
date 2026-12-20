@@ -1,4 +1,6 @@
 import { env } from "@/env";
+import { headers } from "next/headers";
+import { createApiRepo } from "./api/api-repo";
 import { createDemoRepo, createDemoStore } from "./demo/demo-repo";
 import type { Repository } from "./repository";
 
@@ -9,8 +11,13 @@ const globalStore = globalThis as unknown as { __idrissiRepo?: Repository };
 
 /** The repository for the configured DATA_SOURCE. Server-side only. */
 export function getRepository(): Repository {
-  if (env.DATA_SOURCE === "api") {
-    throw new Error("DATA_SOURCE=api is not implemented yet (apps/api comes in a later phase).");
+  if (!globalStore.__idrissiRepo && env.DATA_SOURCE === "api") {
+    // env.ts refuses to start without API_URL in api mode.
+    globalStore.__idrissiRepo = createApiRepo({
+      baseUrl: env.API_URL ?? "",
+      secret: env.API_SHARED_SECRET ?? "",
+      clientIp: visitorIp,
+    });
   }
   if (!globalStore.__idrissiRepo) {
     const fixedNow = env.DEMO_NOW ? new Date(env.DEMO_NOW) : null;
@@ -20,4 +27,14 @@ export function getRepository(): Repository {
     });
   }
   return globalStore.__idrissiRepo;
+}
+
+/** The visitor's IP from the proxy headers, for the API's per-IP form limits. Undefined outside a request. */
+async function visitorIp(): Promise<string | undefined> {
+  try {
+    const h = await headers();
+    return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || undefined;
+  } catch {
+    return undefined;
+  }
 }

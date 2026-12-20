@@ -77,7 +77,10 @@ export default async function ManagePage({ params }: PageProps<"/[locale]/appoin
 
   const appt = toDisplay(view);
   const now = new Date();
-  const window = { today: toClinicDate(now), ...bookingWindow(now, brand.booking.windowWeeks) };
+  const window = {
+    today: toClinicDate(now),
+    ...bookingWindow(now, (await getRepository().getSiteSettings()).bookingWindowWeeks),
+  };
   const nextDays =
     view.state === "upcoming"
       ? await repo.getNextFreeDays({

@@ -40,7 +40,10 @@ export default async function BookPage({ params }: PageProps<"/[locale]/book">) 
   ]);
 
   const now = new Date();
-  const window = { today: toClinicDate(now), ...bookingWindow(now, brand.booking.windowWeeks) };
+  const window = {
+    today: toClinicDate(now),
+    ...bookingWindow(now, (await getRepository().getSiteSettings()).bookingWindowWeeks),
+  };
 
   const options: BookServiceOption[] = book.treatment.options.flatMap((o) => {
     const s = services.find((x) => x.id === o.id);
