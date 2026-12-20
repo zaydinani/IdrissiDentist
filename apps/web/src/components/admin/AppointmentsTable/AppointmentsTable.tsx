@@ -274,7 +274,10 @@ export function AppointmentsTable({
                   <td className={styles.appointmentsCell} data-label={t("treatment")}>
                     {v.serviceName}
                   </td>
-                  <td className={styles.appointmentsCell} data-label={t("dentist")}>
+                  <td
+                    className={clsx(styles.appointmentsCell, styles.appointmentsNowrap)}
+                    data-label={t("dentist")}
+                  >
                     {dentists.find((p) => p.id === v.practitionerId)?.shortName ??
                       v.practitionerName}
                   </td>

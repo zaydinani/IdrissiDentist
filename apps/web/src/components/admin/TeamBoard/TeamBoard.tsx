@@ -182,7 +182,9 @@ export function TeamBoard() {
                             <span className={styles.teamYou}> {t("you")}</span>
                           ) : null}
                         </strong>
-                        <span className={styles.teamMuted}>{m.email}</span>
+                        <span className={styles.teamMuted} title={m.email}>
+                          {m.email}
+                        </span>
                       </span>
                     </span>
                   </td>

@@ -161,6 +161,7 @@ function PasswordStep({
           )}
         </Field>
         <PasswordMeter
+          empty={password.length === 0}
           strength={strength}
           label={t("strengthLabel")}
           strengthLabel={acceptable ? t(strength >= 4 ? "strength3" : "strength2") : t("strength0")}

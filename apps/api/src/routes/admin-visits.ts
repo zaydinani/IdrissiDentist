@@ -265,17 +265,40 @@ export function visitsRouter() {
     const locale = localeOf(req);
     const base = listWhere(req, q, false);
     const where = listWhere(req, q, true);
-    const [total, grouped, items] = await Promise.all([
+    // Today and what's coming first (soonest first), then the past (most recent first).
+    const todayStart = zonedToUtc(toClinicDate(now()), "00:00");
+    const upcoming: Prisma.AppointmentWhereInput = {
+      AND: [where, { startsAt: { gte: todayStart } }],
+    };
+    const past: Prisma.AppointmentWhereInput = { AND: [where, { startsAt: { lt: todayStart } }] };
+    const [total, ahead, grouped] = await Promise.all([
       db().appointment.count({ where }),
+      db().appointment.count({ where: upcoming }),
       db().appointment.groupBy({ by: ["status"], where: base, _count: { _all: true } }),
-      db().appointment.findMany({
-        where,
-        include: ROW_INCLUDE,
-        orderBy: [{ startsAt: "asc" }],
-        skip: (q.page - 1) * PAGE_SIZE,
-        take: PAGE_SIZE,
-      }),
     ]);
+    const offset = (q.page - 1) * PAGE_SIZE;
+    const fromAhead = Math.max(0, Math.min(PAGE_SIZE, ahead - offset));
+    const [first, rest] = await Promise.all([
+      fromAhead > 0
+        ? db().appointment.findMany({
+            where: upcoming,
+            include: ROW_INCLUDE,
+            orderBy: [{ startsAt: "asc" }],
+            skip: offset,
+            take: fromAhead,
+          })
+        : [],
+      fromAhead < PAGE_SIZE
+        ? db().appointment.findMany({
+            where: past,
+            include: ROW_INCLUDE,
+            orderBy: [{ startsAt: "desc" }],
+            skip: Math.max(0, offset - ahead),
+            take: PAGE_SIZE - fromAhead,
+          })
+        : [],
+    ]);
+    const items = [...first, ...rest];
     const counts: Record<string, number> = { all: 0 };
     for (const g of grouped) {
       counts[g.status] = g._count._all;

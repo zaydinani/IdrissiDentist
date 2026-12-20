@@ -94,6 +94,7 @@ export function HoursEditor({
             <li key={day} className={styles.scheduleDay}>
               <span className={styles.scheduleDayName}>{name}</span>
               <Toggle
+                tone="sage"
                 label={t("openOn", { day: name })}
                 hideLabel
                 checked={open}

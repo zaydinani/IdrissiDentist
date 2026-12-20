@@ -93,6 +93,10 @@
   }
 }
 
+.appointmentsNowrap {
+  white-space: nowrap;
+}
+
 .appointmentsMuted {
   @include text(small);
   display: block;

@@ -181,6 +181,7 @@ export function SettingsBoard() {
             {(["showBeforeAfter", "showTestimonials"] as const).map((key) => (
               <div key={key} className={clsx(styles.settingsRow, styles.settingsRowIsToggle)}>
                 <Toggle
+                  tone="sage"
                   label={t(`${key}.label`)}
                   hint={t(`${key}.hint`)}
                   checked={settings[key]}

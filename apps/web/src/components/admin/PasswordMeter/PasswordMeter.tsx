@@ -11,6 +11,8 @@ export interface PasswordMeterProps {
   label: string;
   checks: PasswordChecks;
   checkLabels: Record<keyof PasswordChecks, string>;
+  /** Nothing typed yet: no bars, no verdict, nothing ticked. */
+  empty?: boolean;
 }
 
 /** Four bars and a live checklist that mirror the API's password rules. */
@@ -20,8 +22,11 @@ export function PasswordMeter({
   label,
   checks,
   checkLabels,
+  empty = false,
 }: PasswordMeterProps) {
-  const ok = checks.length && checks.notCommon && checks.notPersonal;
+  const met = (key: keyof PasswordChecks) => !empty && checks[key];
+  const ok = met("length") && met("notCommon") && met("notPersonal");
+  const shown = empty ? 0 : strength;
   return (
     <div className={styles.passwordMeter}>
       <div
@@ -30,15 +35,15 @@ export function PasswordMeter({
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={4}
-        aria-valuenow={strength}
-        aria-valuetext={strengthLabel}
+        aria-valuenow={shown}
+        aria-valuetext={empty ? undefined : strengthLabel}
       >
         {[0, 1, 2, 3].map((i) => (
           <span
             key={i}
             className={clsx(
               styles.passwordMeterBar,
-              i < strength && (ok ? styles.passwordMeterBarIsGood : styles.passwordMeterBarIsOn),
+              i < shown && (ok ? styles.passwordMeterBarIsGood : styles.passwordMeterBarIsOn),
             )}
           />
         ))}
@@ -47,15 +52,15 @@ export function PasswordMeter({
         className={clsx(styles.passwordMeterLabel, ok && styles.passwordMeterLabelIsGood)}
         aria-live="polite"
       >
-        {strengthLabel}
+        {empty ? null : strengthLabel}
       </p>
       <ul className={styles.passwordMeterList}>
         {(["notPersonal", "notCommon", "length"] as const).map((key) => (
           <li
             key={key}
-            className={clsx(styles.passwordMeterItem, checks[key] && styles.passwordMeterItemIsMet)}
+            className={clsx(styles.passwordMeterItem, met(key) && styles.passwordMeterItemIsMet)}
           >
-            <Icon icon={checks[key] ? Check : Circle} size="sm" />
+            <Icon icon={met(key) ? Check : Circle} size="sm" />
             <span>{checkLabels[key]}</span>
           </li>
         ))}

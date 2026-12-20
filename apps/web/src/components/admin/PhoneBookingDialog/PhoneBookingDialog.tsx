@@ -302,6 +302,7 @@ export function PhoneBookingDialog({ prefill, onClose, onBooked }: PhoneBookingD
             </Field>
           </div>
           <Toggle
+            tone="sage"
             id="pb-child"
             label={t("child")}
             checked={child}

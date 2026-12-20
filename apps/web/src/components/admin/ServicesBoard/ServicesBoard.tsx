@@ -42,6 +42,12 @@ export function ServicesBoard() {
   const services = list.data?.services ?? [];
   const selected = services.find((s) => s.id === selectedId) ?? services[0] ?? null;
   const form = draft && draft.id === selected?.id ? draft : selected;
+  // Starts from the latest draft, so quick clicks on the stepper never undo each other.
+  const edit = (change: (s: Service) => Service) =>
+    setDraft((prev) => {
+      const base = prev && prev.id === selected?.id ? prev : selected;
+      return base ? change(base) : prev;
+    });
 
   async function save(s: Service) {
     const res = await api(`/admin/services/${s.id}`, {
@@ -184,6 +190,7 @@ export function ServicesBoard() {
                           <span className={styles.servicesMuted}>{t("neverOnline")}</span>
                         ) : null}
                         <Toggle
+                          tone="sage"
                           label={t("onlineFor", { name: s.names[locale] })}
                           hideLabel
                           checked={s.bookableOnline}
@@ -219,9 +226,10 @@ export function ServicesBoard() {
                   lang={l}
                   maxLength={60}
                   value={form.names[l]}
-                  onChange={(e) =>
-                    setDraft({ ...form, names: { ...form.names, [l]: e.target.value } })
-                  }
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    edit((s) => ({ ...s, names: { ...s.names, [l]: v } }));
+                  }}
                 />
               </label>
             ))}
@@ -236,7 +244,7 @@ export function ServicesBoard() {
                     className={styles.servicesStep}
                     aria-label={t("shorter")}
                     disabled={form.durationMinutes <= 10}
-                    onClick={() => setDraft({ ...form, durationMinutes: form.durationMinutes - 5 })}
+                    onClick={() => edit((s) => ({ ...s, durationMinutes: s.durationMinutes - 5 }))}
                   >
                     <Icon icon={Minus} size="sm" />
                   </button>
@@ -248,7 +256,7 @@ export function ServicesBoard() {
                     className={styles.servicesStep}
                     aria-label={t("longer")}
                     disabled={form.durationMinutes >= 180}
-                    onClick={() => setDraft({ ...form, durationMinutes: form.durationMinutes + 5 })}
+                    onClick={() => edit((s) => ({ ...s, durationMinutes: s.durationMinutes + 5 }))}
                   >
                     <Icon icon={Plus} size="sm" />
                   </button>
