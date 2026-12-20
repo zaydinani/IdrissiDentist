@@ -65,8 +65,11 @@ Source of truth for content: `roadmap/01`, `02`, `02b`, `03`. Approved home desi
 - Dev: `sass`, `vitest`, `@testing-library/react`, `jsdom`, `@playwright/test`,
   `@axe-core/playwright`, `sharp` (image script only).
 - Theme: `data-theme="light|dark"` on `<html>`, light by default, no flash (inline head script).
-- `apps/api` (LATER): Node + Express + Prisma + PostgreSQL, argon2id (@node-rs/argon2), server
-  sessions, TOTP 2FA, sharp, Resend (console fallback), pino.
+- `apps/api`: Node + Express + Prisma 6 + PostgreSQL 16, argon2id (@node-rs/argon2), server
+  sessions, TOTP 2FA (otpauth, qrcode), helmet, express-rate-limit, Resend (console fallback),
+  pino. Tests: vitest + supertest on a real Postgres (`npm run db:up`, port 5433).
+- `packages/shared`: schemas, availability rules and dates shared by both apps. Change rules
+  there, never copy them into one app.
 
 ## Brand (tokens only, never raw values in components)
 
@@ -102,15 +105,21 @@ text pair under WCAG AA 4.5:1. Keep it that way.
 apps/web/src/
   app/[locale]/          pages (root layout lives here); kit/ = hidden component kit
   components/{ui,layout,sections,forms,admin}/Name/{Name.tsx,Name.module.scss,Name.test.tsx}
-  lib/{data,i18n,seo,utils,brand,security}
+  app/[locale]/admin/    dashboard (sign-in screens + (desk)/ screens)
+  lib/{data,i18n,seo,utils,brand,security,admin}
   content/<locale>/      typed page copy, zod-parsed (lib/data/content.ts)
   messages/<locale>.json UI strings only
   styles/{abstracts,base,fonts}
-apps/web/tests/{unit,e2e}   apps/web/scripts/   apps/web/public/ (WebP only)
+apps/web/tests/{unit,e2e,admin}   apps/web/scripts/   apps/web/public/ (WebP only)
+apps/api/{prisma,src/{routes,domain,auth,lib},scripts,tests}   packages/shared/src/
 ```
 
+Dashboard decisions: `docs/decisions-dashboard.md`. Backend LATER list: `docs/finalBE.md`.
+
 Data rules: components never import JSON, seeds or a DB. They call `getRepository()`
-(`lib/data`), which returns `demoRepo` now (`DATA_SOURCE=demo|api`). Every string lives in
+(`lib/data`), which returns `demoRepo` or `apiRepo` (`DATA_SOURCE=demo|api`). Dashboard
+screens call the API through `lib/admin/client.ts` (`api()`, `useAdminData()`), never fetch
+directly; role gates live in `lib/admin` and are enforced again by the API. Every string lives in
 `content/` or `messages/`. Dates stored in UTC, shown in `Africa/Casablanca` via
 `lib/utils/dates.ts` (offsets always from tz data, never hard-coded). FR/AR content that is
 still a copy of EN is marked `needsTranslation: true` / `untranslated()`.

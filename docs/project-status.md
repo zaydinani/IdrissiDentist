@@ -2,7 +2,7 @@
 
 `template-dental` is an Altio Next.js template for **Cabinet Dentaire Dr. Idrissi**, a fictional
 small dental clinic in central Tangier. It is a case study to sell as a template, not a real
-client. Last updated: 2026-12-19.
+client. Last updated: 2026-12-20.
 
 Repository: https://github.com/zaydinani/IdrissiDentist (private). Everything is merged into
 `main`.
@@ -14,8 +14,8 @@ Repository: https://github.com/zaydinani/IdrissiDentist (private). Everything is
 A calm, informational website for a small clinic: no prices, no offers, no ratings (Moroccan
 dental ethics ban advertising). Visitors read about the care, meet the team, find the clinic and
 book a visit online in 6 steps. Three languages (English, French, Arabic right to left), light
-and dark themes, real photos with one warm look, and gentle motion everywhere. An admin
-dashboard and a real back end come later.
+and dark themes, real photos with one warm look, and gentle motion everywhere. Staff run the
+clinic from a dashboard with two-step sign-in, backed by a real API and database.
 
 People in the demo: Dr. Salma Idrissi (general dentist, founder, Mon–Sat), Dr. Youssef Bennani
 (orthodontist, Tue and Thu), Imane (dental assistant), Khadija (reception).
@@ -27,7 +27,9 @@ People in the demo: Dr. Salma Idrissi (general dentist, founder, Mon–Sat), Dr.
 | Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript strict                            |
 | Styling   | SCSS Modules + CSS custom properties (design tokens), no Tailwind                          |
 | Languages | next-intl: `/en`, `/fr`, `/ar` (Arabic is right to left)                                   |
-| Data      | One repository interface. Today it is `demoRepo` (demo data in memory); later an API       |
+| Data      | One repository interface: `demoRepo` (demo data, no setup) or `apiRepo` (the clinic API)   |
+| Back end  | `apps/api`: Express, Prisma, PostgreSQL 16, argon2id, sessions, TOTP two-step, roles       |
+| Shared    | `packages/shared`: schemas, availability rules and dates used by both apps                 |
 | Forms     | One zod schema shared by the browser and the server, spam trap, 3-second check, rate limit |
 | Tests     | Vitest (unit), Playwright (browser, at 360 / 768 / 1440), axe (accessibility)              |
 | Photos    | Pexels, graded by our image script, WebP at 640 / 960 / 1440 / 1920                        |
@@ -78,11 +80,50 @@ People in the demo: Dr. Salma Idrissi (general dentist, founder, Mon–Sat), Dr.
   flip, sticky phone bar that hides on scroll down, loader handoff.
 - Everything stops with "reduce motion"; `/kit` has a switch to test it.
 
-## 4. Quality, measured on 2026-12-19
+### Round 6: staff dashboard and back end (done)
 
-- `npm run check` passes: types, lint, SCSS rules, translation parity, 131 unit tests.
-- Playwright: all browser tests pass (348 on the last full run), with axe in light and dark,
-  English and Arabic, at 360, 768 and 1440.
+- **API (`apps/api`):** staff sign-in with argon2id passwords and TOTP two-step (QR setup,
+  backup codes, "trust this computer"), server sessions, CSRF and Origin checks, a lock after
+  5 wrong passwords and a per-network limit on sign-in tries. Roles (owner, practitioner,
+  reception) are checked on every route. Bookings check availability and save in one
+  transaction. Phone bookings, moves, cancellations with a reason, status history, schedule,
+  closures, services, settings, team invites, messages, data requests and an append-only
+  activity log. Jobs for reminders and clean-up. Demo seed built around a pinned day.
+- **Dashboard (`/[locale]/admin`), from the 14 designs:** Sign in, two-step code, first
+  sign-in; Today, Agenda (click a free time to book, drag a visit to move it), Appointments
+  list and detail, Schedule, Services, Messages, Data requests, Team, Settings and Activity.
+  English, French and Arabic. Every screen has loading, empty, error and permission states.
+- **The website in API mode:** with `DATA_SOURCE=api` the public site reads hours, closures,
+  services, free times, bookings and the website switches from the API.
+- Choices made along the way: `docs/decisions-dashboard.md`. Back-end work for later:
+  `docs/finalBE.md`.
+
+## 4. Quality, measured on 2026-12-20
+
+- `npm run check` passes: types, lint, SCSS rules, translation parity, 145 unit tests.
+- Public site, Playwright: 356 tests pass (1 phone-only test skips on purpose), with axe in light and dark, English and
+  Arabic, at 360, 768 and 1440.
+- API: 71 tests on a real Postgres database (`npm run test:api`).
+- Dashboard, Playwright (`npm run e2e:admin`): 18 tests (sign-in with two-step, Today,
+  phone booking, drag-move, cancel, roles, invite → first sign-in, website ↔ desk, FR/AR),
+  axe with 0 serious issues on every screen, plus screenshots at 1280 and 1024 in English and
+  Arabic.
+
+- **Lighthouse on the dashboard** (desktop profile, signed in as the owner, production build,
+  local; Performance / Accessibility / Best practices / SEO). SEO is 60 on purpose: the
+  dashboard tells search engines not to index it.
+
+| Screen       | Scores               | LCP   | CLS   | TBT    |
+| ------------ | -------------------- | ----- | ----- | ------ |
+| Sign in      | 100 / 100 / 100 / 60 | 0.3 s | 0     | 0 ms   |
+| Today        | 94 / 100 / 100 / 60  | 1.2 s | 0     | 160 ms |
+| Agenda       | 100 / 100 / 100 / 60 | 0.3 s | 0.008 | 0 ms   |
+| Appointments | 100 / 100 / 100 / 60 | 0.2 s | 0.001 | 0 ms   |
+| Messages     | 98 / 100 / 100 / 60  | 1.1 s | 0.001 | 0 ms   |
+| Schedule     | 100 / 100 / 100 / 60 | 0.3 s | 0     | 0 ms   |
+
+The next table is the public site (Lighthouse mobile), measured on 2026-12-19.
+
 - **Lighthouse mobile** (production build, local; scores are Performance / Accessibility /
   Best practices / SEO):
 
@@ -116,24 +157,23 @@ Notes on the measurement:
 
 ## 5. What is not done yet
 
-| Item                   | Notes                                                                                                                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| French and Arabic text | Still copies of the English, flagged `needsTranslation`. Some Arabic headlines show their words in the wrong order until real Arabic replaces them                             |
-| Real clinic details    | `[Bracketed]` placeholders (address, registration and CNDP numbers, retention periods); `build:release` fails until replaced                                                   |
-| Real photos            | All demo photos are `placeholder: true`; a buyer replaces them                                                                                                                 |
-| Map                    | A tinted frame with an OpenStreetMap link (no map script before cookie consent)                                                                                                |
-| SEO extras             | Sitemap, robots, social preview images, `Person` JSON-LD                                                                                                                       |
-| Admin dashboard        | Login with 2FA, Today, Agenda, Appointments, Schedule, Services, Messages, Data requests, Team, Settings, Activity; EN/FR/AR; its calmer motion and staff avatars come with it |
-| Back end (`apps/api`)  | Express + Prisma + PostgreSQL, sessions, TOTP 2FA, email; replaces `demoRepo`                                                                                                  |
-| Housekeeping           | Stray screenshot folders in `C:\screenshots\` from earlier runs can be deleted                                                                                                 |
+| Item                   | Notes                                                                                                                                              |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| French and Arabic text | Still copies of the English, flagged `needsTranslation`. Some Arabic headlines show their words in the wrong order until real Arabic replaces them |
+| Real clinic details    | `[Bracketed]` placeholders (address, registration and CNDP numbers, retention periods); `build:release` fails until replaced                       |
+| Real photos            | All demo photos are `placeholder: true`; a buyer replaces them                                                                                     |
+| Map                    | A tinted frame with an OpenStreetMap link (no map script before cookie consent)                                                                    |
+| SEO extras             | Sitemap, robots, social preview images, `Person` JSON-LD                                                                                           |
+| Hosting and email      | The API runs locally; real email (Resend) and WhatsApp sending, hosting and backups are in `docs/finalBE.md`                                       |
+| Dashboard on phones    | Built and tested at 1024 and up; a phone layout is on the LATER list                                                                               |
+| Housekeeping           | Stray screenshot folders in `C:\screenshots\` from earlier runs can be deleted                                                                     |
 
 ## 6. What comes next
 
-1. Owner review of the photos and motion round.
+1. Owner review of the dashboard and back end.
 2. SEO extras (sitemap, robots, social images, `Person` JSON-LD).
-3. French and Arabic translations.
-4. Admin dashboard on the demo repository.
-5. The API, then switch `DATA_SOURCE` from `demo` to `api`.
+3. French and Arabic translations of the website copy (the dashboard is already translated).
+4. Hosting, real email and the LATER list in `docs/finalBE.md`.
 
 ## 7. Where to find things
 
@@ -141,7 +181,8 @@ Notes on the measurement:
 | ---------------------------------------- | --------------------------------------------------------------------------------- |
 | Rules for every session                  | `CLAUDE.md`                                                                       |
 | How to run it                            | `README.md`                                                                       |
-| Decisions                                | `docs/decisions.md`                                                               |
+| Decisions                                | `docs/decisions.md`, `docs/decisions-dashboard.md`                                |
+| Back-end LATER list                      | `docs/finalBE.md`                                                                 |
 | Backlog and differences from the designs | `docs/finalFE.md`                                                                 |
 | Photo plan and credits                   | `docs/images.md`, `apps/web/CREDITS`                                              |
 | Motion                                   | `docs/motion-plan.md`                                                             |
