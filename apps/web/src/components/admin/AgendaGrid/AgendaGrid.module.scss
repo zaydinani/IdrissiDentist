@@ -159,6 +159,15 @@ $ppm: rem(1.3);
 .agendaGridVisitIsActive {
   color: color(onAccent);
   background: color(accent);
+
+  // Full strength on clay: the faded caption would fail contrast.
+  .agendaGridVisitService {
+    opacity: 1;
+  }
+}
+
+.agendaGridVisitHidden {
+  @include visually-hidden;
 }
 
 .agendaGridVisitIsDone {

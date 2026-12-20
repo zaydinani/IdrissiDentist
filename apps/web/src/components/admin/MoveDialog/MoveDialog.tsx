@@ -12,6 +12,7 @@ import { startTimes, type Gap } from "@/lib/admin/slots";
 import { Button } from "@/components/ui/Button/Button";
 import { Field } from "@/components/ui/Field/Field";
 import { Input } from "@/components/ui/Input/Input";
+import { useToast } from "@/components/ui/Toast/Toast";
 import { Dialog } from "../Dialog/Dialog";
 import { Notice } from "../Notice/Notice";
 import styles from "./MoveDialog.module.scss";
@@ -29,6 +30,7 @@ export function MoveDialog({ visit, target, onClose, onDone }: MoveDialogProps) 
   const t = useTranslations("admin.move");
   const tA = useTranslations("admin.actions");
   const tE = useTranslations("admin.errors");
+  const toast = useToast();
   const locale = useLocale() as Locale;
   const duration = minutesBetween(visit.startsAt, visit.endsAt);
   const [date, setDate] = useState(target?.date ?? clinicDay(visit.startsAt));
@@ -66,6 +68,7 @@ export function MoveDialog({ visit, target, onClose, onDone }: MoveDialogProps) 
     });
     setBusy(false);
     if (res.ok) {
+      if (to) toast.show(t("moved", { to }));
       onDone();
       onClose();
       return;

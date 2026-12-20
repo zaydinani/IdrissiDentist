@@ -263,7 +263,6 @@ export function AgendaGrid(props: AgendaGridProps) {
                           } as React.CSSProperties
                         }
                         aria-pressed={props.selectedId === v.id}
-                        aria-label={`${clinicTime(v.startsAt)}, ${name}, ${v.serviceName}, ${tS(v.status)}`}
                         onPointerDown={(e) => onPointerDown(e, v)}
                         onPointerMove={onPointerMove}
                         onPointerUp={() => onPointerUp(v)}
@@ -279,9 +278,13 @@ export function AgendaGrid(props: AgendaGridProps) {
                           {dragging && drag.target ? drag.target.time : clinicTime(v.startsAt)}
                         </span>
                         <span className={styles.agendaGridVisitName}>{name}</span>
+                        {/* The visible text is the button's name; what doesn't fit is read out after it. */}
                         {len > 30 ? (
                           <span className={styles.agendaGridVisitService}>{v.serviceName}</span>
-                        ) : null}
+                        ) : (
+                          <span className={styles.agendaGridVisitHidden}>{v.serviceName}</span>
+                        )}
+                        <span className={styles.agendaGridVisitHidden}>, {tS(v.status)}</span>
                       </button>
                     );
                   })}

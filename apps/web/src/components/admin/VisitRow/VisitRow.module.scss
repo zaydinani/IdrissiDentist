@@ -15,8 +15,14 @@
     padding-inline: space(6);
   }
 
+  // An open "…" menu must sit above the rows that follow.
+  &:has([aria-expanded="true"]) {
+    position: relative;
+    z-index: z(raised);
+  }
+
   @include motion-ok {
-    animation: row-in duration(slow) ease(out) both;
+    animation: row-in duration(slow) ease(out) backwards;
     animation-delay: calc(var(--row-index, 0) * #{duration(instant)} / 2);
   }
 }
@@ -25,8 +31,14 @@
   background: color(page);
 }
 
+// Muted colour, not opacity: faded text fails contrast.
 .visitRowIsCancelled {
-  opacity: 0.55;
+  .visitRowClock,
+  .visitRowDuration,
+  .visitRowName,
+  .visitRowSub {
+    color: color(textMuted);
+  }
 
   .visitRowName {
     text-decoration: line-through;

@@ -8,15 +8,25 @@ export interface EmptyStateProps {
   action?: React.ReactNode;
   /** Smaller version inside a card. */
   compact?: boolean;
+  /** When the state is the whole screen, its title is the page heading. */
+  headingLevel?: 1 | 2 | 3;
   className?: string;
 }
 
 /** Calm empty, error and "nothing to do" states, with the smile line drawing in. */
-export function EmptyState({ title, text, action, compact = false, className }: EmptyStateProps) {
+export function EmptyState({
+  title,
+  text,
+  action,
+  compact = false,
+  headingLevel,
+  className,
+}: EmptyStateProps) {
+  const Title = headingLevel ? (`h${headingLevel}` as const) : "p";
   return (
     <div className={clsx(styles.emptyState, compact && styles.emptyStateIsCompact, className)}>
       <SmileLine variant="divider" draw className={styles.emptyStateSmile} />
-      <p className={styles.emptyStateTitle}>{title}</p>
+      <Title className={styles.emptyStateTitle}>{title}</Title>
       {text ? <p className={styles.emptyStateText}>{text}</p> : null}
       {action ? <div className={styles.emptyStateAction}>{action}</div> : null}
     </div>

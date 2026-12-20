@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { RevealRoot } from "@/components/ui/Reveal/RevealRoot";
 import { ToastProvider } from "@/components/ui/Toast/Toast";
 import type { Locale } from "@/brand.config";
 
@@ -26,6 +27,8 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
   return (
     <NextIntlClientProvider messages={clientMessages}>
       <ToastProvider closeLabel={t("close")}>{children}</ToastProvider>
+      {/* Draws the smile lines in (sign-in art, empty states) once they are on screen. */}
+      <RevealRoot />
     </NextIntlClientProvider>
   );
 }

@@ -6,6 +6,7 @@ import { api } from "@/lib/admin/client";
 import { Button } from "@/components/ui/Button/Button";
 import { Field } from "@/components/ui/Field/Field";
 import { Textarea } from "@/components/ui/Textarea/Textarea";
+import { useToast } from "@/components/ui/Toast/Toast";
 import { Dialog } from "../Dialog/Dialog";
 import { Notice } from "../Notice/Notice";
 import styles from "./CancelDialog.module.scss";
@@ -28,6 +29,8 @@ export function CancelDialog({
 }: CancelDialogProps) {
   const t = useTranslations("admin.cancel");
   const tA = useTranslations("admin.actions");
+  const tS = useTranslations("admin.status");
+  const toast = useToast();
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,6 +48,7 @@ export function CancelDialog({
     });
     setBusy(false);
     if (res.ok) {
+      toast.show(`${patientName}: ${tS("cancelled")}`);
       onDone();
       onClose();
     } else setError(res.status === 409 ? t("cantCancel") : t("failed"));
@@ -58,7 +62,8 @@ export function CancelDialog({
       onClose={onClose}
     >
       <form onSubmit={submit} noValidate className={styles.cancelDialog}>
-        {error ? (
+        {/* A missing reason shows on the field itself; the notice is for server answers. */}
+        {error && error !== t("needReason") ? (
           <Notice tone="warning" role="alert">
             {error}
           </Notice>
