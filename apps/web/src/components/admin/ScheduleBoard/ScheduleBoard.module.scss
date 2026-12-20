@@ -1,0 +1,245 @@
+@use "abstracts" as *;
+
+.schedule {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.scheduleLead,
+.scheduleMuted,
+.scheduleCardHint {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.scheduleGrid {
+  display: grid;
+  gap: space(5);
+  align-items: start;
+
+  @include mq(xl) {
+    grid-template-columns: minmax(0, 1fr) rem(250);
+  }
+}
+
+.scheduleMain,
+.scheduleAside {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.scheduleCard {
+  @include flex(column, stretch, flex-start, space(3));
+  padding: space(6) space(5);
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+}
+
+.scheduleCardHead {
+  @include flex(row, baseline, space-between, space(4), wrap);
+  padding-block-end: space(3);
+  border-block-end: rem(1) solid color(border);
+}
+
+.scheduleCardTitle {
+  font-family: font(display);
+  font-size: rem(26);
+  font-weight: 400;
+}
+
+.scheduleRows {
+  @include flex(column, stretch);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.scheduleDay,
+.schedulePerson,
+.scheduleClosure {
+  display: grid;
+  gap: space(2) space(4);
+  align-items: center;
+  padding-block: space(3);
+  border-block-end: rem(1) solid color(border);
+
+  &:last-child {
+    border-block-end: 0;
+  }
+}
+
+.scheduleDay {
+  grid-template-columns: rem(88) auto minmax(0, 1fr);
+  column-gap: space(3);
+}
+
+.scheduleDayName,
+.schedulePersonName {
+  font-weight: 600;
+}
+
+.scheduleRanges {
+  @include flex(row, center, flex-start, space(1) space(2), wrap);
+}
+
+.scheduleRemove {
+  @include flex(row, center, center);
+  @include touch-target;
+  @include focus-ring(2);
+  color: color(textMuted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: radius(pill);
+}
+
+.scheduleRange {
+  @include flex(row, center, flex-start, space(2));
+}
+
+.scheduleAnd {
+  padding-inline: space(1);
+  color: color(textMuted);
+}
+
+.scheduleTime {
+  @include text(body);
+  inline-size: rem(76);
+  min-block-size: rem(44);
+  padding-inline: space(2);
+  text-align: center;
+  color: color(text);
+  font-variant-numeric: tabular-nums;
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(sm);
+
+  // The browser clock icon makes four boxes too wide for one row; typing and arrows still work.
+  &::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: rem(2) solid color(focus);
+    outline-offset: rem(2);
+  }
+}
+
+.scheduleLink {
+  @include text(small);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(2);
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: rem(3);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.scheduleError {
+  @include text(small);
+  font-weight: 600;
+  color: color(danger);
+}
+
+.schedulePerson {
+  grid-template-columns: auto minmax(0, 1fr);
+
+  @include mq(lg) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+.schedulePersonText {
+  @include flex(column, flex-start, center);
+}
+
+.scheduleWeek {
+  @include flex(row, center, flex-start, space(1), wrap);
+  grid-column: 1 / -1;
+
+  @include mq(lg) {
+    grid-column: auto;
+  }
+}
+
+.scheduleWeekDay {
+  @include text(small);
+  @include focus-ring(2);
+  min-inline-size: rem(48);
+  min-block-size: rem(44);
+  font-weight: 600;
+  color: color(textMuted);
+  cursor: pointer;
+  background: color(page);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+}
+
+.scheduleWeekDayIsOn {
+  color: color(surface);
+  background: color(text);
+  border-color: color(text);
+}
+
+.scheduleClosure {
+  grid-template-columns: minmax(0, 1fr) auto;
+
+  @include mq(lg) {
+    grid-template-columns: rem(150) rem(130) minmax(0, 1fr) auto auto;
+  }
+}
+
+.scheduleKind {
+  @include text(caption);
+  justify-self: start;
+  padding: space(1) space(3);
+  font-weight: 600;
+  border-radius: radius(pill);
+}
+
+.scheduleKindHoliday {
+  color: color(statusConfirmedFg);
+  background: color(statusConfirmedBg);
+}
+
+.scheduleKindBlocked {
+  color: color(statusPendingFg);
+  background: color(statusPendingBg);
+}
+
+.scheduleKindAway {
+  color: color(statusDoneFg);
+  background: color(statusDoneBg);
+}
+
+.scheduleConfirm {
+  @include flex(row, center, flex-end, space(1));
+}
+
+.scheduleDanger {
+  @include text(small);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(3);
+  font-weight: 600;
+  color: color(onAccent);
+  cursor: pointer;
+  background: color(danger);
+  border: 0;
+  border-radius: radius(pill);
+}
+
+.scheduleNote {
+  @include flex(column, stretch, flex-start, space(2));
+  padding: space(6);
+  color: color(text);
+  background: color(page);
+  border-radius: radius(lg);
+}
+
+.scheduleNoteTitle {
+  font-weight: 600;
+}

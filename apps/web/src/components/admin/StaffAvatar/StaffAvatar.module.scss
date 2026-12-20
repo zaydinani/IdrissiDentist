@@ -1,0 +1,32 @@
+@use "abstracts" as *;
+
+.staffAvatar {
+  @include arch;
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  color: color(onAccent);
+  background: color(accent);
+}
+
+.staffAvatarSm {
+  inline-size: rem(36);
+  block-size: rem(40);
+}
+
+.staffAvatarMd {
+  inline-size: rem(48);
+  block-size: rem(56);
+}
+
+.staffAvatarPhoto {
+  object-position: 50% 18%;
+}
+
+.staffAvatarInitial {
+  font-family: font(display);
+  font-size: rem(20);
+  line-height: 1;
+}

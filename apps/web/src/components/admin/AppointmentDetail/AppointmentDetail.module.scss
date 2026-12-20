@@ -1,0 +1,257 @@
+@use "abstracts" as *;
+
+.detail {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.detailHidden {
+  @include visually-hidden;
+}
+
+.detailBack {
+  @include flex(row, center, flex-start, space(2));
+  @include text(button);
+  @include focus-ring(2);
+  align-self: flex-start;
+  min-block-size: rem(44);
+  color: color(accent);
+  text-decoration: underline;
+  text-underline-offset: rem(4);
+}
+
+.detailBackIcon:dir(rtl) {
+  scale: -1 1;
+}
+
+.detailHead {
+  @include flex(column, flex-start, space-between, space(4));
+
+  @include mq(md) {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.detailHeadText {
+  @include flex(column, flex-start, flex-start, space(3));
+}
+
+.detailChip {
+  margin-block-end: space(1);
+}
+
+.detailName {
+  font-family: font(display);
+  font-size: rem(40);
+  font-weight: 500;
+  line-height: 1.05;
+
+  @include mq(md) {
+    font-size: rem(48);
+  }
+}
+
+.detailNameWord {
+  font-style: italic;
+  font-weight: 400;
+  color: color(accent);
+}
+
+.detailMeta,
+.detailHint {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.detailContact {
+  @include flex(row, center, flex-start, space(2));
+}
+
+.detailPill {
+  @include flex(row, center, center);
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(48);
+  padding-inline: space(5);
+  color: color(text);
+  text-decoration: none;
+  border: rem(2) solid color(text);
+  border-radius: radius(pill);
+}
+
+.detailPillIsSage {
+  color: color(sageDeep);
+  border-color: color(sageDeep);
+}
+
+.detailGrid {
+  display: grid;
+  gap: space(5);
+  align-items: start;
+
+  @include mq(lg) {
+    grid-template-columns: minmax(0, 1fr) rem(312);
+  }
+}
+
+.detailMain,
+.detailAside {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.detailWhen {
+  @include flex(row, center, flex-start, space(6));
+  padding: space(6) space(7);
+  color: color(text);
+  background: color(page);
+  border-radius: radius(lg);
+}
+
+.detailDate {
+  @include flex(column, center, center);
+  @include arch;
+  flex: none;
+  inline-size: rem(108);
+  block-size: rem(122);
+  color: color(text);
+  background: color(page);
+}
+
+.detailDateDow,
+.detailDateMonth {
+  @include text(eyebrow);
+}
+
+.detailDateDay {
+  font-family: font(display);
+  font-size: rem(44);
+  line-height: 1;
+}
+
+.detailWhenText {
+  @include flex(column, flex-start, flex-start, space(1));
+}
+
+.detailTime {
+  font-family: font(display);
+  font-size: rem(36);
+  line-height: 1.1;
+
+  @include mq(md) {
+    font-size: rem(44);
+  }
+}
+
+.detailWhenLine,
+.detailWhenSmall {
+  color: color(textMuted);
+}
+
+.detailWhenSmall {
+  @include text(small);
+}
+
+.detailCard,
+.detailNote {
+  @include flex(column, stretch, flex-start, space(4));
+  padding: space(6);
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+}
+
+.detailNote {
+  color: color(text);
+  background: color(page);
+  box-shadow: none;
+}
+
+.detailTitle,
+.detailEyebrow {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.detailTitle {
+  font-size: rem(17);
+}
+
+.detailActions {
+  @include flex(row, center, flex-start, space(2), wrap);
+}
+
+.detailAction {
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(48);
+  padding-inline: space(5);
+  color: color(text);
+  cursor: pointer;
+  background: color(page);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.detailActionIsPrimary {
+  color: color(onAccent);
+  background: color(accent);
+  border-color: color(accent);
+}
+
+.detailRows,
+.detailPast {
+  @include flex(column, stretch);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.detailRow,
+.detailPastRow {
+  @include flex(row, baseline, space-between, space(3));
+  padding-block: space(3);
+  color: color(textMuted);
+  border-block-start: rem(1) solid color(border);
+}
+
+.detailValue {
+  font-weight: 600;
+  color: color(text);
+}
+
+.detailValueSoft {
+  color: color(text);
+  text-align: end;
+}
+
+.detailPastLink {
+  @include focus-ring(2);
+  color: color(text);
+  text-decoration: none;
+}
+
+.detailQuote {
+  @include text(lead);
+  margin: 0;
+}
+
+.detailTextarea {
+  @include text(body);
+  inline-size: 100%;
+  padding: space(3) space(4);
+  color: color(text);
+  resize: vertical;
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(sm);
+
+  &:focus-visible {
+    outline: rem(2) solid color(focus);
+    outline-offset: rem(2);
+  }
+}

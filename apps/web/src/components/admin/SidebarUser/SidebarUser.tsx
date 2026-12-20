@@ -8,6 +8,12 @@ export interface SidebarUserProps {
   onSignOut: () => void;
 }
 
+/** "Dr. Salma Idrissi" → "Dr. Salma": the sidebar has room for a first name only. */
+function shortName(name: string) {
+  const parts = name.split(/\s+/);
+  return parts.slice(0, /^dr\.?$/i.test(parts[0] ?? "") ? 2 : 1).join(" ");
+}
+
 /** Who is signed in, with the initial in a small clay arch, and Sign out. */
 export function SidebarUser({ user, roleLabel, signOutLabel, onSignOut }: SidebarUserProps) {
   return (
@@ -16,7 +22,9 @@ export function SidebarUser({ user, roleLabel, signOutLabel, onSignOut }: Sideba
         {user.initial}
       </span>
       <span className={styles.sidebarUserText}>
-        <span className={styles.sidebarUserName}>{user.name}</span>
+        <span className={styles.sidebarUserName} title={user.name}>
+          {shortName(user.name)}
+        </span>
         <span className={styles.sidebarUserRole}>{roleLabel}</span>
       </span>
       <button type="button" className={styles.sidebarUserSignOut} onClick={onSignOut}>

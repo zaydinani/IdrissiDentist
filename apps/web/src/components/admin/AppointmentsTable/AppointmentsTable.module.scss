@@ -1,0 +1,155 @@
+@use "abstracts" as *;
+
+.appointments {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.appointmentsHidden {
+  @include visually-hidden;
+}
+
+.appointmentsCard {
+  overflow: hidden;
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+}
+
+.appointmentsLoading {
+  padding: space(6);
+}
+
+.appointmentsTable {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.appointmentsHead {
+  display: none;
+
+  @include mq(md) {
+    display: table-row;
+  }
+}
+
+.appointmentsTh {
+  @include text(eyebrow);
+  padding: space(5) space(4);
+  text-align: start;
+  color: color(textMuted);
+  border-block-end: rem(1) solid color(border);
+
+  &:first-child {
+    padding-inline-start: space(6);
+  }
+}
+
+.appointmentsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: space(2) space(4);
+  padding: space(4) space(5);
+  border-block-start: rem(1) solid color(border);
+
+  @include mq(md) {
+    display: table-row;
+  }
+
+  @include motion-ok {
+    animation: list-row-in duration(slow) ease(out) both;
+    animation-delay: calc(var(--row-index, 0) * #{duration(instant)} / 3);
+  }
+}
+
+.appointmentsCell {
+  @include flex(column, flex-start, center);
+  @include text(body);
+
+  @include mq(md) {
+    display: table-cell;
+    padding: space(4);
+    vertical-align: middle;
+    border-block-start: rem(1) solid color(border);
+
+    &:first-child {
+      padding-inline-start: space(6);
+    }
+  }
+}
+
+.appointmentsStrong,
+.appointmentsName {
+  display: block;
+  font-weight: 600;
+}
+
+.appointmentsName {
+  @include focus-ring(2);
+  color: color(text);
+  text-decoration: none;
+
+  @include on-hover {
+    text-decoration: underline;
+  }
+}
+
+.appointmentsMuted {
+  @include text(small);
+  display: block;
+  white-space: nowrap;
+  color: color(textMuted);
+}
+
+.appointmentsArrow {
+  @include flex(row, center, center);
+  @include touch-target;
+  color: color(accent);
+
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+}
+
+.appointmentsFoot {
+  @include flex(row, center, space-between, space(4), wrap);
+  padding: space(5) space(6);
+  border-block-start: rem(1) solid color(border);
+}
+
+.appointmentsPages {
+  @include flex(row, center, flex-end, space(1));
+}
+
+.appointmentsPage {
+  @include touch-target;
+  @include focus-ring(2);
+  @include text(button);
+  color: color(text);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: radius(pill);
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.35;
+  }
+}
+
+.appointmentsPageIsOn {
+  color: color(page);
+  background: color(text);
+}
+
+.appointmentsChevron {
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+}
+
+@keyframes list-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(#{space(2)});
+  }
+}

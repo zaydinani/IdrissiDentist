@@ -1,0 +1,129 @@
+@use "abstracts" as *;
+
+.blockTime {
+  @include flex(column, stretch, flex-start, space(4));
+  padding: space(7) space(6);
+  color: color(text);
+  background: color(page);
+  border-radius: radius(lg);
+}
+
+.blockTimeEyebrow {
+  @include text(eyebrow);
+  color: color(accent);
+}
+
+.blockTimeTitle {
+  font-family: font(display);
+  font-size: rem(28);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.blockTimeForm {
+  @include flex(column, stretch, flex-start, space(4));
+}
+
+.blockTimeField {
+  @include flex(column, stretch, flex-start, space(2));
+  @include text(small);
+  font-weight: 600;
+}
+
+.blockTimeInput {
+  @include text(body);
+  min-block-size: rem(48);
+  padding-inline: space(4);
+  color: color(text);
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(sm);
+  color-scheme: dark;
+
+  &:focus-visible {
+    outline: rem(2) solid color(focus);
+    outline-offset: rem(2);
+  }
+}
+
+.blockTimePair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: space(3);
+}
+
+.blockTimeChips {
+  @include flex(row, center, flex-start, space(2), wrap);
+}
+
+.blockTimeChip {
+  @include text(small);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(4);
+  font-weight: 600;
+  color: color(text);
+  cursor: pointer;
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+}
+
+.blockTimeChipIsOn {
+  color: color(page);
+  background: color(text);
+  border-color: color(text);
+}
+
+.blockTimeCheck {
+  @include flex(row, center, flex-start, space(3));
+  @include text(small);
+  min-block-size: rem(44);
+  accent-color: color(accent);
+}
+
+.blockTimeError {
+  @include text(small);
+  font-weight: 600;
+  color: color(accent);
+}
+
+.blockTimeSubmit {
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(52);
+  color: color(onAccent);
+  cursor: pointer;
+  background: color(accent);
+  border: 0;
+  border-radius: radius(pill);
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+}
+
+.blockTimeHint,
+.blockTimeClash {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.blockTimeClash {
+  @include flex(column, flex-start, flex-start, space(2));
+  padding: space(4);
+  color: color(text);
+  border: rem(1) solid color(accent);
+  border-radius: radius(sm);
+}
+
+.blockTimeClashList {
+  padding-inline-start: space(4);
+  margin: 0;
+}
+
+.blockTimeClashLink {
+  @include focus-ring(2);
+  color: color(text);
+}

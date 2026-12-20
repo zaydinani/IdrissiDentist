@@ -35,10 +35,11 @@
   z-index: z(modal);
   display: flex;
   flex-direction: column;
-  gap: space(8);
+  gap: space(6);
   inline-size: min(rem(300), 86vw);
-  padding: space(7) space(4) space(5);
+  padding: space(6) space(4) space(4);
   overflow-y: auto;
+  scrollbar-width: thin;
   color: color(text);
   visibility: hidden;
   background: color(page);
@@ -134,15 +135,15 @@
 
 .adminShellGroup {
   @include text(eyebrow);
-  padding: space(5) space(4) space(2);
+  padding: space(4) space(4) space(1);
   color: color(textMuted);
 }
 
 .adminShellLink {
-  @include flex(row, center, flex-start, space(4));
+  @include flex(row, center, flex-start, space(3));
   @include text(body);
   @include focus-ring(2);
-  min-block-size: rem(52);
+  min-block-size: rem(46);
   padding-inline: space(4);
   font-weight: 500;
   color: inherit;
@@ -166,6 +167,7 @@
 
 .adminShellLinkLabel {
   flex: 1;
+  white-space: nowrap;
 }
 
 .adminShellBadge {

@@ -129,6 +129,7 @@ export async function runJobs(): Promise<JobsReport> {
     await db().notification.update({ where: { id: n.id }, data: { sentAt: now() } });
     await db().appointmentEvent.create({
       data: {
+        at: now(),
         appointmentId: a.id,
         kind: "reminder",
         data: { channel: n.channel, locale: a.reminderLocale },

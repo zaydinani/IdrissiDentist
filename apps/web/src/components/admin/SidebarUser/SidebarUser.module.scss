@@ -1,8 +1,8 @@
 @use "abstracts" as *;
 
 .sidebarUser {
-  @include flex(row, center, flex-start, space(3));
-  padding: space(3);
+  @include flex(row, center, flex-start, space(2));
+  padding: space(3) space(2);
   background: color(surface);
   border-radius: radius(md);
 }
@@ -28,6 +28,7 @@
 
 .sidebarUserName {
   @include text(body);
+  max-inline-size: 100%;
   overflow: hidden;
   font-weight: 600;
   text-overflow: ellipsis;

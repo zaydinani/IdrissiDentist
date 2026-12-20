@@ -1,6 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import type { ActivityCategory } from "@template-dental/shared/schemas/admin";
-import { db, deviceLabel, truncateIp } from "./core";
+import { db, deviceLabel, now, truncateIp } from "./core";
 
 /**
  * Activity log ("who did what, and when"). Append-only: there is no update or delete route,
@@ -30,6 +30,7 @@ export async function audit(
 ): Promise<void> {
   await (tx ?? db()).auditLog.create({
     data: {
+      at: now(),
       actorId: actor.id ?? null,
       actorLabel: actor.label,
       action,

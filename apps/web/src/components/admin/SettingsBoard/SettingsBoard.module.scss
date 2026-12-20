@@ -1,0 +1,179 @@
+@use "abstracts" as *;
+
+.settings {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.settingsSaved {
+  @include text(button);
+  padding: space(3) space(5);
+  color: color(sageDeep);
+  background: color(surfaceSoft);
+  border-radius: radius(pill);
+}
+
+.settingsSavedIsError {
+  color: color(statusCancelledFg);
+  background: color(statusCancelledBg);
+}
+
+.settingsLayout {
+  display: grid;
+  gap: space(6);
+  align-items: start;
+
+  @include mq(lg) {
+    grid-template-columns: rem(170) minmax(0, 1fr);
+  }
+}
+
+.settingsNav {
+  @include flex(row, stretch, flex-start, space(1), wrap);
+
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: space(6);
+    flex-direction: column;
+  }
+}
+
+.settingsNavLink {
+  @include focus-ring(2);
+  @include flex(row, center, flex-start);
+  min-block-size: rem(44);
+  padding-inline: space(4);
+  color: color(text);
+  text-decoration: none;
+  border-inline-start: rem(3) solid transparent;
+  border-radius: radius(sm);
+
+  @include on-hover {
+    background: color(surface);
+    border-inline-start-color: color(accent);
+  }
+}
+
+.settingsSections {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.settingsCard {
+  padding: space(6) space(6) space(5);
+  scroll-margin-block-start: space(6);
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+}
+
+.settingsTitle {
+  padding-block-end: space(4);
+  font-family: font(display);
+  font-size: rem(26);
+  font-weight: 500;
+}
+
+.settingsGrid {
+  display: grid;
+  gap: space(4);
+
+  @include mq(md) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.settingsField {
+  @include flex(column, stretch, flex-start, space(1));
+}
+
+.settingsLabel {
+  font-weight: 600;
+}
+
+.settingsError {
+  @include text(small);
+  color: color(danger);
+}
+
+.settingsRow {
+  @include flex(row, center, space-between, space(4), wrap);
+  padding-block: space(4);
+  border-block-start: rem(1) solid color(border);
+}
+
+.settingsRowIsToggle {
+  display: block;
+}
+
+.settingsRowTitle {
+  font-weight: 700;
+}
+
+.settingsMuted {
+  color: color(textMuted);
+}
+
+.settingsDemo {
+  padding: space(4) space(5);
+  margin-block-start: space(2);
+  color: color(text);
+  background: color(statusCancelledBg);
+  border-radius: radius(md);
+}
+
+.settingsStepper {
+  @include flex(row, center, flex-end, space(3));
+}
+
+.settingsStep {
+  @include flex(row, center, center);
+  @include focus-ring(2);
+  inline-size: rem(44);
+  block-size: rem(44);
+  color: color(text);
+  cursor: pointer;
+  background: color(surfaceSoft);
+  border: 0;
+  border-radius: radius(pill);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+.settingsValue {
+  min-inline-size: rem(120);
+  font-family: font(display);
+  font-size: rem(22);
+  text-align: center;
+}
+
+.settingsLocked {
+  @include text(small);
+  padding: space(1) space(3);
+  font-weight: 700;
+  background: color(surfaceSoft);
+  border-radius: radius(pill);
+}
+
+.settingsChips {
+  @include flex(row, center, flex-end, space(2), wrap);
+}
+
+.settingsChip {
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(4);
+  color: color(text);
+  cursor: pointer;
+  background: transparent;
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+}
+
+.settingsChipIsOn {
+  color: color(page);
+  background: color(text);
+  border-color: color(text);
+}

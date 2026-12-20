@@ -9,15 +9,17 @@ export const clinicDay = (iso: string) => toClinicDate(new Date(iso));
 export function dayLabel(
   date: string,
   locale: Locale,
-  style: "long" | "short" | "weekday" = "long",
+  style: "long" | "short" | "weekday" | "dow" | "full" | "date" = "long",
 ) {
-  const options: Intl.DateTimeFormatOptions =
-    style === "long"
-      ? { weekday: "long", day: "numeric", month: "long" }
-      : style === "short"
-        ? { weekday: "short", day: "numeric", month: "short" }
-        : { weekday: "short", day: "numeric" };
-  return formatClinicDate(date, intlLocale[locale], options);
+  const options: Record<typeof style, Intl.DateTimeFormatOptions> = {
+    long: { weekday: "long", day: "numeric", month: "long" },
+    short: { weekday: "short", day: "numeric", month: "short" },
+    weekday: { weekday: "short", day: "numeric" },
+    dow: { weekday: "short" },
+    full: { day: "numeric", month: "long", year: "numeric" },
+    date: { day: "numeric", month: "short" },
+  };
+  return formatClinicDate(date, intlLocale[locale], options[style]);
 }
 
 export function dateTimeLabel(iso: string, locale: Locale) {

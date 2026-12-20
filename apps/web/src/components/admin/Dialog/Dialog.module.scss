@@ -2,6 +2,7 @@
 
 .dialog {
   padding: 0;
+  overflow: hidden;
   color: color(text);
   background: transparent;
   border: 0;
@@ -89,7 +90,7 @@
 .dialogBody {
   flex: 1;
   padding: 0 space(6) space(6);
-  overflow-y: auto;
+  overflow: hidden auto;
 }
 
 .dialogFoot {

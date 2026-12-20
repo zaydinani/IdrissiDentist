@@ -15,8 +15,8 @@
 }
 
 .statusChipPending {
-  color: color(statusCancelledFg);
-  background: color(accentSoft);
+  color: color(statusPendingFg);
+  background: color(statusPendingBg);
 }
 
 .statusChipConfirmed {

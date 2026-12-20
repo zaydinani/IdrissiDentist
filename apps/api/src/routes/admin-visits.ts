@@ -496,6 +496,7 @@ export function visitsRouter() {
     await db().appointment.update({ where: { id: a.id }, data: { staffNote: input.note || null } });
     await db().appointmentEvent.create({
       data: {
+        at: now(),
         appointmentId: a.id,
         kind: "note",
         data: {},

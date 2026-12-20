@@ -1,0 +1,156 @@
+@use "abstracts" as *;
+
+.activity {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.activityExport,
+.activityMore {
+  @include flex(row, center, center);
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(48);
+  padding-inline: space(5);
+  color: color(text);
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: rem(2) solid color(text);
+  border-radius: radius(pill);
+}
+
+.activityMore {
+  margin: space(5) auto 0;
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.activityFilters {
+  @include flex(row, center, flex-start, space(2), wrap);
+}
+
+.activityFilter {
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(44);
+  padding-inline: space(4);
+  color: color(text);
+  cursor: pointer;
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+}
+
+.activityFilterIsOn {
+  color: color(page);
+  background: color(text);
+  border-color: color(text);
+}
+
+.activityCard {
+  @include flex(column, stretch, flex-start, space(6));
+  padding: space(6);
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+}
+
+.activityDayTitle {
+  @include text(eyebrow);
+  padding-block-end: space(3);
+  color: color(textMuted);
+  border-block-end: rem(1) solid color(border);
+}
+
+.activityList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.activityRow {
+  display: grid;
+  grid-template-columns: rem(48) rem(36) minmax(0, 1fr) auto;
+  gap: space(3);
+  align-items: center;
+  padding-block: space(3);
+  border-block-end: rem(1) solid color(border);
+
+  @include mq(lg) {
+    grid-template-columns: rem(52) rem(36) minmax(0, 1fr) auto rem(150);
+  }
+}
+
+.activityTime {
+  color: color(textMuted);
+  font-variant-numeric: tabular-nums;
+}
+
+.activityAvatar {
+  @include arch;
+  @include flex(row, center, center);
+  @include text(small);
+  inline-size: rem(32);
+  block-size: rem(34);
+  font-weight: 700;
+  color: color(onAccent);
+  background: color(accent);
+}
+
+.activityAvatarIsOwner {
+  background: color(accent);
+}
+
+.activityAvatarIsPractitioner {
+  background: color(sageDeep);
+}
+
+.activityAvatarIsReception {
+  color: color(page);
+  background: color(text);
+}
+
+.activityAvatarIsWebsite {
+  background: color(sageDeep);
+}
+
+.activityAvatarIsUnknown {
+  color: color(textMuted);
+  background: color(surfaceSoft);
+}
+
+.activityText {
+  overflow-wrap: anywhere;
+}
+
+.activityTag {
+  @include text(small);
+  padding: space(1) space(3);
+  font-weight: 700;
+  white-space: nowrap;
+  background: color(surfaceSoft);
+  border-radius: radius(pill);
+}
+
+.activityTagIsAlert {
+  color: color(statusCancelledFg);
+  background: color(statusCancelledBg);
+}
+
+.activityDevice {
+  display: none;
+  color: color(textMuted);
+  white-space: nowrap;
+  text-align: end;
+
+  @include mq(lg) {
+    display: block;
+  }
+}
+
+.activityNote {
+  @include text(small);
+  color: color(textMuted);
+}

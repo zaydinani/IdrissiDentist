@@ -213,6 +213,7 @@ async function insertAppointment(
   });
   await tx.appointmentEvent.create({
     data: {
+      at: now(),
       appointmentId: appointment.id,
       kind: "booked",
       data: { source: b.source, serviceId: b.serviceId, ...b.eventData } as Prisma.InputJsonValue,
@@ -262,6 +263,7 @@ export async function changeStatus(
     });
     await tx.appointmentEvent.create({
       data: {
+        at: now(),
         appointmentId: id,
         kind: EVENT_KIND[to] ?? to,
         data: { from: appt.status, to, ...(opts.reason ? { reason: opts.reason } : {}) },
@@ -334,6 +336,7 @@ export async function moveAppointment(
     const data = { from: appt.startsAt.toISOString(), to: startsAt.toISOString(), practitionerId };
     await tx.appointmentEvent.create({
       data: {
+        at: now(),
         appointmentId: id,
         kind: "moved",
         data: { ...data, byPatient: Boolean(opts.byPatient) },

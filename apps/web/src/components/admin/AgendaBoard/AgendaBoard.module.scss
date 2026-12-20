@@ -1,0 +1,227 @@
+@use "abstracts" as *;
+
+.agendaBoard {
+  @include flex(column, stretch, flex-start, space(5));
+}
+
+.agendaBoardControls {
+  @include flex(row, center, flex-end, space(3), wrap);
+}
+
+.agendaBoardNav {
+  @include flex(row, center, flex-start, space(2));
+}
+
+.agendaBoardRound,
+.agendaBoardToday {
+  @include touch-target;
+  @include focus-ring(2);
+  @include flex(row, center, center);
+  @include text(button);
+  color: color(text);
+  cursor: pointer;
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(pill);
+}
+
+.agendaBoardToday {
+  padding-inline: space(4);
+  color: color(accent);
+}
+
+.agendaBoardChevron {
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+}
+
+.agendaBoardSegment {
+  @include flex(row, center, flex-start, space(1));
+  padding: space(1);
+  background: color(statusDoneBg);
+  border-radius: radius(pill);
+}
+
+.agendaBoardOption {
+  @include flex(row, center, center, space(2));
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(40);
+  padding-inline: space(3);
+  color: color(text);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: radius(pill);
+}
+
+.agendaBoardOptionIsOn {
+  color: color(page);
+  background: color(text);
+}
+
+.agendaBoardDot {
+  inline-size: rem(8);
+  block-size: rem(8);
+  background: color(accent);
+  border-radius: radius(pill);
+}
+
+.agendaBoardDotIsSage {
+  background: color(sageDeep);
+}
+
+.agendaBoardGrid {
+  display: grid;
+  gap: space(5);
+  align-items: start;
+
+  @include mq(xl) {
+    grid-template-columns: minmax(0, 1fr) rem(268);
+  }
+}
+
+.agendaBoardCalendar {
+  min-inline-size: 0;
+  padding: space(4);
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+
+  @include mq(md) {
+    padding: space(5) space(5) space(6);
+  }
+}
+
+.agendaBoardScroll {
+  // Only phones and small tablets scroll sideways; the week fits from 1024 up.
+  @include mq-below(lg) {
+    overflow-x: auto;
+  }
+}
+
+.agendaBoardLegend {
+  @include flex(row, center, flex-start, space(3) space(6), wrap);
+  padding: 0;
+  margin: space(5) 0 0;
+  list-style: none;
+}
+
+.agendaBoardKey {
+  @include flex(row, center, flex-start, space(2));
+  @include text(small);
+}
+
+.agendaBoardSwatch {
+  inline-size: rem(14);
+  block-size: rem(18);
+  background: color(accentSoft);
+  border-inline-start: rem(4) solid color(accent);
+  border-radius: radius(xs);
+}
+
+.agendaBoardSwatchIsSage {
+  background: color(surfaceSoft);
+  border-inline-start-color: color(sageDeep);
+}
+
+.agendaBoardSwatchIsDashed {
+  background: transparent;
+  border: rem(2) dashed color(accent);
+}
+
+.agendaBoardSwatchIsHatched {
+  background: repeating-linear-gradient(
+    135deg,
+    color(statusDoneBg) 0 rem(3),
+    color(surface) rem(3) rem(6)
+  );
+  border: 0;
+}
+
+.agendaBoardHint {
+  @include text(small);
+  margin-block-start: space(3);
+  color: color(textMuted);
+}
+
+.agendaBoardAside {
+  @include flex(column, stretch, flex-start, space(4));
+
+  @include mq(xl) {
+    position: sticky;
+    inset-block-start: rem(96);
+  }
+}
+
+.agendaBoardPanel,
+.agendaBoardStats {
+  @include flex(column, stretch, flex-start, space(3));
+  padding: space(6);
+  color: color(text);
+  background: color(page);
+  border-radius: radius(lg);
+}
+
+.agendaBoardPanelChip {
+  align-self: flex-start;
+}
+
+.agendaBoardPanelName {
+  @include text(h3);
+  font-size: rem(28);
+}
+
+.agendaBoardPanelLine {
+  @include text(body);
+  color: color(textMuted);
+}
+
+.agendaBoardPanelOpen,
+.agendaBoardPanelMove {
+  @include flex(row, center, center);
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(46);
+  margin-block-start: space(1);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: radius(pill);
+}
+
+.agendaBoardPanelOpen {
+  color: color(page);
+  background: color(text);
+}
+
+.agendaBoardPanelMove {
+  color: color(text);
+  background: transparent;
+  border: rem(2) solid color(text);
+}
+
+.agendaBoardPanelHint {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.agendaBoardStatsTitle {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.agendaBoardStatsList {
+  @include flex(column, stretch, flex-start, space(2));
+  margin: 0;
+}
+
+.agendaBoardStatsRow {
+  @include flex(row, baseline, space-between);
+  @include text(body);
+}
+
+.agendaBoardStatsValue {
+  margin: 0;
+  font-weight: 600;
+}

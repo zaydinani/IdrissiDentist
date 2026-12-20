@@ -1,0 +1,225 @@
+@use "abstracts" as *;
+
+.services {
+  @include flex(column, stretch, flex-start, space(6));
+}
+
+.servicesHidden {
+  @include visually-hidden;
+}
+
+.servicesMuted {
+  @include text(small);
+  color: color(textMuted);
+}
+
+.servicesGrid {
+  display: grid;
+  gap: space(5);
+  align-items: start;
+
+  @include mq(xl) {
+    grid-template-columns: minmax(0, 1fr) rem(300);
+  }
+}
+
+.servicesCard {
+  overflow: hidden;
+  background: color(surface);
+  border-radius: radius(lg);
+  box-shadow: shadow(soft);
+}
+
+.servicesPad {
+  padding: space(6);
+}
+
+.servicesTable {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.servicesTh {
+  @include text(eyebrow);
+  padding: space(5) space(4);
+  text-align: start;
+  color: color(textMuted);
+  border-block-end: rem(1) solid color(border);
+
+  &:first-child {
+    padding-inline-start: space(6);
+  }
+}
+
+.servicesEnd {
+  text-align: end;
+
+  &:last-child {
+    padding-inline-end: space(6);
+  }
+}
+
+.servicesRow {
+  box-shadow: inset rem(0) 0 0 color(accent);
+}
+
+.servicesRowIsSelected {
+  background: color(page);
+  box-shadow: inset rem(4) 0 0 color(accent);
+
+  &:dir(rtl) {
+    box-shadow: inset rem(-4) 0 0 color(accent);
+  }
+}
+
+.servicesCell {
+  @include text(body);
+  padding: space(4);
+  white-space: nowrap;
+  font-weight: 400;
+  text-align: start;
+  vertical-align: middle;
+  border-block-start: rem(1) solid color(border);
+
+  &:first-child {
+    padding-inline-start: space(6);
+  }
+}
+
+.servicesName {
+  @include text(body);
+  white-space: normal;
+  @include focus-ring(2);
+  display: block;
+  min-block-size: rem(32);
+  padding: 0;
+  font-weight: 600;
+  color: color(text);
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.servicesLangs {
+  @include flex(row, center, flex-start, space(3));
+  @include text(small);
+  color: color(textMuted);
+}
+
+.servicesLang {
+  @include flex(row, center, flex-start, space(1));
+}
+
+.servicesMissing {
+  font-weight: 600;
+  color: color(accent);
+}
+
+.servicesWho {
+  @include flex(row, center, flex-start, space(1), wrap);
+}
+
+.servicesChip {
+  @include text(small);
+  padding: space(1) space(3);
+  font-weight: 600;
+  white-space: nowrap;
+  background: color(statusPendingBg);
+  border-radius: radius(pill);
+}
+
+.servicesChipIsSage {
+  background: color(statusConfirmedBg);
+}
+
+.servicesChipIsSand {
+  background: color(statusDoneBg);
+}
+
+.servicesOnline {
+  @include flex(row, center, flex-end, space(3));
+}
+
+.servicesEdit {
+  @include flex(column, stretch, flex-start, space(4));
+  padding: space(6);
+  background: color(surface);
+  border: rem(2) solid color(text);
+  border-radius: radius(lg);
+}
+
+.servicesEyebrow {
+  @include text(eyebrow);
+  color: color(textMuted);
+}
+
+.servicesField {
+  @include flex(column, stretch, flex-start, space(2));
+  font-weight: 600;
+}
+
+.servicesInput {
+  @include text(body);
+  min-block-size: rem(48);
+  padding-inline: space(4);
+  font-weight: 400;
+  color: color(text);
+  background: color(surface);
+  border: rem(1) solid color(border);
+  border-radius: radius(sm);
+
+  &:focus-visible {
+    outline: rem(2) solid color(focus);
+    outline-offset: rem(2);
+  }
+}
+
+.servicesStepper {
+  @include flex(row, center, space-between, space(3));
+}
+
+.servicesStep {
+  @include flex(row, center, center);
+  @include focus-ring(2);
+  inline-size: rem(48);
+  block-size: rem(48);
+  color: color(text);
+  cursor: pointer;
+  background: color(page);
+  border: 0;
+  border-radius: radius(pill);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+.servicesMinutes {
+  font-family: font(display);
+  font-size: rem(30);
+  font-variant-numeric: tabular-nums;
+}
+
+.servicesError {
+  @include text(small);
+  font-weight: 600;
+  color: color(danger);
+}
+
+.servicesSave {
+  @include text(button);
+  @include focus-ring(2);
+  min-block-size: rem(52);
+  color: color(onAccent);
+  cursor: pointer;
+  background: color(accent);
+  border: 0;
+  border-radius: radius(pill);
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
