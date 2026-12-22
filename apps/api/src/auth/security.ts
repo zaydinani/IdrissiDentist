@@ -3,7 +3,7 @@ import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
 import crypto from "node:crypto";
 import { env } from "../env";
-import { db, decrypt, encrypt, hmac, now, randomToken } from "../lib/core";
+import { db, decrypt, encrypt, hmac, randomToken } from "../lib/core";
 
 // ---- Passwords: argon2id (OWASP parameters) ---------------------------------------------------
 
@@ -55,7 +55,9 @@ export async function useTotp(
   code: string,
 ): Promise<boolean> {
   if (!user.totpSecretEnc) return false;
-  const at = now().getTime();
+  // Real time, never the app clock: codes come from a phone, which ignores CLOCK_NOW and the
+  // test clock.
+  const at = Date.now();
   const delta = totp(decrypt(user.totpSecretEnc), "check").validate({
     token: code,
     window: 1,
@@ -73,8 +75,8 @@ export async function useTotp(
   return claimed.count === 1;
 }
 
-export function currentTotp(base32: string, at: Date = now()): string {
-  return totp(base32, "code").generate({ timestamp: at.getTime() });
+export function currentTotp(base32: string): string {
+  return totp(base32, "code").generate({ timestamp: Date.now() });
 }
 
 export async function totpEnrollment(base32: string, email: string) {
