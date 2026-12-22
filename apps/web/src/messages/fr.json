@@ -1,47 +1,47 @@
 {
   "_meta": {
     "locale": "fr",
-    "needsTranslation": true
+    "needsTranslation": false
   },
   "common": {
-    "skipToContent": "Skip to content",
-    "bookVisit": "Book a visit",
-    "callClinic": "Call the clinic",
-    "call": "Call",
+    "skipToContent": "Aller au contenu",
+    "bookVisit": "Réserver une visite",
+    "callClinic": "Appeler le cabinet",
+    "call": "Appeler",
     "whatsapp": "WhatsApp",
-    "close": "Close",
-    "open": "Open",
+    "close": "Fermer",
+    "open": "Ouvert",
     "menu": "Menu",
-    "back": "Back",
-    "next": "Next",
-    "loading": "Loading",
-    "learnMore": "Learn more",
-    "placeholderImage": "Placeholder photo",
-    "bookTime": "Book {when}",
-    "today": "Today",
+    "back": "Retour",
+    "next": "Suivant",
+    "loading": "Chargement",
+    "learnMore": "En savoir plus",
+    "placeholderImage": "Photo provisoire",
+    "bookTime": "Réserver {when}",
+    "today": "Aujourd'hui",
     "backToTop": "Haut de page",
     "drag": "Glisser",
     "mapCredit": "© les contributeurs d’OpenStreetMap"
   },
   "nav": {
-    "label": "Main",
-    "home": "Home",
-    "care": "Care",
-    "team": "Team",
-    "firstVisit": "First visit",
-    "clinic": "Clinic",
+    "label": "Principale",
+    "home": "Accueil",
+    "care": "Soins",
+    "team": "Équipe",
+    "firstVisit": "Première visite",
+    "clinic": "Cabinet",
     "faq": "FAQ",
     "contact": "Contact",
-    "legal": "Legal",
-    "privacy": "Privacy"
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité"
   },
   "theme": {
-    "toggle": "Switch theme",
-    "toLight": "Switch to light theme",
-    "toDark": "Switch to dark theme"
+    "toggle": "Changer de thème",
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
   },
   "language": {
-    "label": "Language",
+    "label": "Langue",
     "en": "English",
     "fr": "Français",
     "ar": "العربية",
@@ -52,31 +52,31 @@
     }
   },
   "form": {
-    "required": "Required",
-    "optional": "optional",
-    "errorSummary": "Please check the fields marked below.",
-    "charsLeft": "{count, plural, one {# character left} other {# characters left}}",
-    "invalidPhone": "Enter a phone number we can call, for example 06 12 34 56 78.",
-    "invalidEmail": "Enter an email like name@domain.ma, or leave it empty.",
-    "tooLong": "Keep it under {max} characters.",
-    "tooFast": "That was quick. Please check your message and send it again.",
-    "rateLimited": "Too many messages from this connection. Please call us, or try again in a few minutes.",
-    "failed": "We couldn't send your message. Please try again or call us."
+    "required": "Obligatoire",
+    "optional": "facultatif",
+    "errorSummary": "Merci de vérifier les champs indiqués ci-dessous.",
+    "charsLeft": "{count, plural, one {# caractère restant} other {# caractères restants}}",
+    "invalidPhone": "Entrez un numéro où nous pouvons vous appeler, par exemple 06 12 34 56 78.",
+    "invalidEmail": "Entrez un e-mail comme nom@domaine.ma, ou laissez vide.",
+    "tooLong": "Restez sous {max} caractères.",
+    "tooFast": "C'était rapide. Vérifiez votre message et renvoyez-le.",
+    "rateLimited": "Trop de messages depuis cette connexion. Appelez-nous, ou réessayez dans quelques minutes.",
+    "failed": "Votre message n'a pas pu être envoyé. Réessayez ou appelez-nous."
   },
   "toast": {
-    "success": "Done",
-    "error": "Something went wrong. Please try again or call us."
+    "success": "C'est fait",
+    "error": "Une erreur s'est produite. Réessayez ou appelez-nous."
   },
   "status": {
-    "pending": "Waiting confirmation",
-    "confirmed": "Confirmed",
-    "active": "In the chair",
-    "completed": "Done",
-    "cancelled": "Cancelled",
-    "no_show": "Did not come",
-    "free": "Free",
-    "full": "Full",
-    "closed": "Closed"
+    "pending": "En attente de confirmation",
+    "confirmed": "Confirmé",
+    "active": "Au fauteuil",
+    "completed": "Terminé",
+    "cancelled": "Annulé",
+    "no_show": "Absent",
+    "free": "Libre",
+    "full": "Complet",
+    "closed": "Fermé"
   },
   "kit": {
     "title": "Component kit",
@@ -187,87 +187,87 @@
     "adminNote": "Les écrans du tableau de bord (Aujourd’hui, Agenda, Rendez-vous, Horaires, Soins, Messages, Demandes de données, Équipe, Réglages, Activité) demandent une session : ouvrez /admin avec un compte de démo du README."
   },
   "notFound": {
-    "title": "This page has gone <accent>missing.</accent>",
-    "body": "Like a lost filling, it happens. The link may be old, or the address mistyped. Here's where most people were heading:",
-    "home": "Home",
-    "care": "Our care",
+    "title": "Cette page a <accent>disparu.</accent>",
+    "body": "Comme un plombage perdu, ça arrive. Le lien est peut-être ancien, ou l'adresse mal tapée. Voici où la plupart des gens allaient :",
+    "home": "Accueil",
+    "care": "Nos soins",
     "contact": "Contact",
-    "toothache": "Toothache?",
-    "call": "Call {phone}"
+    "toothache": "Mal de dents ?",
+    "call": "Appeler le {phone}"
   },
   "error": {
-    "eyebrow": "Error 500",
-    "title": "Something broke <accent>on our side.</accent>",
-    "body": "Sorry about that. It isn't anything you did. Please try again in a few minutes.",
-    "retry": "Try again",
-    "home": "Back to home",
-    "cardEyebrow": "Need us now?",
-    "cardText": "You can still book, change a visit or ask a question by phone or WhatsApp.",
-    "call": "Call {phone}",
-    "whatsapp": "WhatsApp us"
+    "eyebrow": "Erreur 500",
+    "title": "Quelque chose a cassé <accent>de notre côté.</accent>",
+    "body": "Désolés. Ce n'est rien que vous ayez fait. Réessayez dans quelques minutes.",
+    "retry": "Réessayer",
+    "home": "Retour à l'accueil",
+    "cardEyebrow": "Besoin de nous maintenant ?",
+    "cardText": "Vous pouvez toujours réserver, modifier une visite ou poser une question par téléphone ou WhatsApp.",
+    "call": "Appeler le {phone}",
+    "whatsapp": "Écrire sur WhatsApp"
   },
   "home": {
-    "timesLeft": "{count, plural, one {# time left} other {# times left}}"
+    "timesLeft": "{count, plural, one {# créneau restant} other {# créneaux restants}}"
   },
   "emergency": {
-    "label": "Emergencies",
-    "toothache": "Toothache?",
-    "callNow": "Call now",
-    "openUntil": "open today until {time}",
-    "opensToday": "closed now, opens today at {time}",
-    "opensTomorrow": "closed now, opens tomorrow at {time}",
-    "opensOn": "closed now, opens {day} at {time}",
-    "openNow": "Open now",
-    "closedNow": "Closed now",
+    "label": "Urgences",
+    "toothache": "Mal de dents ?",
+    "callNow": "Appelez maintenant",
+    "openUntil": "ouvert aujourd'hui jusqu'à {time}",
+    "opensToday": "fermé, ouvre aujourd'hui à {time}",
+    "opensTomorrow": "fermé, ouvre demain à {time}",
+    "opensOn": "fermé, ouvre {day} à {time}",
+    "openNow": "Ouvert",
+    "closedNow": "Fermé",
     "until": "jusqu’à {time}"
   },
   "header": {
-    "home": "{name}, home",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
+    "home": "{name}, accueil",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
     "menuTitle": "Menu"
   },
   "footer": {
-    "about": "{name}. Calm, clear dental care in central {city} since {year}.",
-    "visit": "Visit",
+    "about": "{name}. Des soins dentaires calmes et clairs au centre de {city} depuis {year}.",
+    "visit": "Venir",
     "contact": "Contact",
-    "clinic": "Clinic",
-    "hours": "Opening hours",
-    "closed": "Closed",
-    "payment": "Payment at the clinic: {methods}",
+    "clinic": "Cabinet",
+    "hours": "Horaires",
+    "closed": "Fermé",
+    "payment": "Paiement au cabinet : {methods}",
     "methods": {
-      "cash": "cash",
-      "card": "card",
-      "cheque": "cheque"
+      "cash": "espèces",
+      "card": "carte",
+      "cheque": "chèque"
     },
-    "legal": "Legal notice & terms",
-    "privacy": "Privacy & cookies",
-    "cookieSettings": "Cookie settings",
-    "languages": "Languages",
-    "map": "Open in a map",
-    "emergencyByPhone": "emergencies by phone"
+    "legal": "Mentions légales & conditions",
+    "privacy": "Confidentialité & cookies",
+    "cookieSettings": "Réglages des cookies",
+    "languages": "Langues",
+    "map": "Ouvrir sur une carte",
+    "emergencyByPhone": "urgences par téléphone"
   },
   "cookies": {
     "title": "Cookies",
-    "text": "We use essential cookies to run the site and your booking. With your OK, we also count visits anonymously to improve the site.",
-    "accept": "Allow visit counting",
-    "reject": "Essential only",
-    "settings": "Settings",
-    "save": "Save choice",
-    "essential": "Essential",
-    "essentialHint": "Language, theme and booking. Always on.",
-    "analytics": "Visit counting",
-    "analyticsHint": "Anonymous page counts. Off unless you allow it.",
-    "policy": "Read the cookie policy"
+    "text": "Nous utilisons des cookies essentiels pour faire fonctionner le site et votre réservation. Avec votre accord, nous comptons aussi les visites de façon anonyme pour améliorer le site.",
+    "accept": "Autoriser le comptage des visites",
+    "reject": "Essentiels uniquement",
+    "settings": "Réglages",
+    "save": "Enregistrer",
+    "essential": "Essentiels",
+    "essentialHint": "Langue, thème et réservation. Toujours actifs.",
+    "analytics": "Comptage des visites",
+    "analyticsHint": "Comptage anonyme des pages. Désactivé sauf si vous l'autorisez.",
+    "policy": "Lire la politique cookies"
   },
   "intro": {
-    "skip": "Skip intro"
+    "skip": "Passer l'intro"
   },
   "stickyBar": {
-    "label": "Quick actions"
+    "label": "Actions rapides"
   },
   "breadcrumbs": {
-    "label": "Breadcrumb"
+    "label": "Fil d'Ariane"
   },
   "opening": {
     "openUntil": "Ouvert · jusqu’à {time}",

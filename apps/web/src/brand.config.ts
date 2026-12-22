@@ -29,6 +29,12 @@ export const brand: Brand = {
     country: "MA",
     geo: { lat: 35.7799, lng: -5.8093 },
     mapUrl: "https://www.openstreetmap.org/?mlat=35.7799&mlon=-5.8093#map=17/35.7799/-5.8093",
+    /** District and city as shown to visitors in each language. */
+    names: {
+      en: { district: "Central Tangier", city: "Tangier" },
+      fr: { district: "Centre de Tanger", city: "Tanger" },
+      ar: { district: "وسط طنجة", city: "طنجة" },
+    },
   },
   openedYear: 2019,
   languagesSpoken: ["darija", "fr", "ar", "en", "es"],

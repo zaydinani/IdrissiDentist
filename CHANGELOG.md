@@ -7,6 +7,10 @@ versions follow semantic versioning.
 
 ### Added
 
+- Full French and Arabic website: every page, the interface strings, the demo data (treatments,
+  team, holidays, testimonials) and photo descriptions now have native FR and AR text, with
+  Arabic plurals. District and city names are localized (`brand.address.names`). The strict
+  translation check (`build:release`) now passes.
 - Clinic map: `npm run map` builds a warm-toned static map of the clinic street from
   OpenStreetMap, with a clay pin and the OpenStreetMap credit. Shown on Clinic and Contact.
 

@@ -225,10 +225,10 @@ test.describe("book in Arabic", () => {
   test("the flow renders right to left without serious axe issues", async ({ page }) => {
     await page.goto("/ar/book");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await page.getByLabel(/Check-up/).check();
-    await page.getByRole("button", { name: "Continue" }).click();
-    await page.getByLabel(/First available/).check();
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByLabel(/فحص/).check();
+    await page.getByRole("button", { name: "متابعة" }).click();
+    await page.getByLabel(/أول طبيب متاح/).check();
+    await page.getByRole("button", { name: "متابعة" }).click();
     // Any day: late in a month the suite's own bookings can fill the few days left.
     await expect(page.locator('[role="grid"] button[data-date]').first()).toBeVisible();
     expect(await seriousAxe(page)).toEqual([]);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, CalendarPlus, MapPin } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
+import { localAddress } from "@/lib/brand/address";
 import { getRepository } from "@/lib/data";
 import { getContent } from "@/lib/data/content";
 import { bookHref } from "@/lib/data/page-data";
@@ -87,7 +88,7 @@ export default async function ConfirmedPage({
           status={{ kind: a.status, label: tStatus(a.status) }}
           where={{
             label: c.where,
-            lines: [`${brand.address.street}, ${home.visit.floor}`, brand.address.district],
+            lines: [`${brand.address.street}, ${home.visit.floor}`, localAddress(locale).district],
           }}
           reference={{ label: c.reference, value: a.reference }}
         >

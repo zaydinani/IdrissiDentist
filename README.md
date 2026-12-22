@@ -113,11 +113,8 @@ packages/shared/          schemas, availability rules and dates used by both app
 
 ## Known gaps
 
-- FR and AR text is still a copy of EN (marked `needsTranslation`). In RTL, English sentences
-  show their full stop on the left until real Arabic replaces them.
 - Photos are demo placeholders (`placeholder: true`). Slots the designs have no place for were
-  left out (Emergencies, team group shot, First visit). The map is a tinted frame with an
-  OpenStreetMap link (D-23).
+  left out (Emergencies, team group shot, First visit). The map is a static OpenStreetMap picture (D-34).
 - Lighthouse mobile: every key page meets the targets (`docs/project-status.md` §4).
 - Dashboard: checked at 1280 and 1024 only. Backend LATER list: `docs/finalBE.md`.
 - `[Bracketed]` placeholders (address, registration numbers, CNDP number, retention periods)

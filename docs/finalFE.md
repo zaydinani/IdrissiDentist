@@ -145,8 +145,8 @@ Status column: `todo` · `doing` · `done`
 | ----------------------------------------------------------- | ------ | ---- | ------ |
 | FR/AR keys present, marked `needsTranslation`               | MUST   | S    | done   |
 | RTL pass on every page (icons, sliders, time bar, calendar) | MUST   | M    | done   |
-| Native FR copy                                              | SHOULD | M    | todo   |
-| Native AR copy                                              | SHOULD | M    | todo   |
+| Native FR copy                                              | SHOULD | M    | done   |
+| Native AR copy                                              | SHOULD | M    | done   |
 
 ## 10. Images
 
@@ -193,7 +193,7 @@ Found in the step 8 review: every page at 360 / 768 / 1440, light + dark, LTR + 
 | Legal "Legal notice" labels are small clay capitals; design shows plain grey text                                                                 | SHOULD | S    | todo   |
 | Clinic hours: today's row shows times, not "Open until 19:00"; Contact hours card has no "Today" row                                              | SHOULD | S    | todo   |
 | 500 card has no hours line (kept data-free on purpose)                                                                                            | SHOULD | S    | todo   |
-| RTL with English copy: sentence punctuation sits on the left until real Arabic text replaces it                                                   | MUST   | M    | todo   |
+| RTL with English copy: sentence punctuation sits on the left until real Arabic text replaces it                                                   | MUST   | M    | done   |
 | 404 / 500 arrive as an empty error shell the browser fills in (Next 16, `[locale]` root layout): blank without JS. Option: `global-not-found.tsx` | SHOULD | M    | todo   |
 | Contact form needs JS to send (the 3-second check uses a start time set in the browser)                                                           | SHOULD | S    | todo   |
 | Calendar file times use the machine's tz data (Casablanca shows UTC+0 in late December)                                                           | SHOULD | S    | todo   |

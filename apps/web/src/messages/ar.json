@@ -1,47 +1,47 @@
 {
   "_meta": {
     "locale": "ar",
-    "needsTranslation": true
+    "needsTranslation": false
   },
   "common": {
-    "skipToContent": "Skip to content",
-    "bookVisit": "Book a visit",
-    "callClinic": "Call the clinic",
-    "call": "Call",
-    "whatsapp": "WhatsApp",
-    "close": "Close",
-    "open": "Open",
-    "menu": "Menu",
-    "back": "Back",
-    "next": "Next",
-    "loading": "Loading",
-    "learnMore": "Learn more",
-    "placeholderImage": "Placeholder photo",
-    "bookTime": "Book {when}",
-    "today": "Today",
+    "skipToContent": "انتقل إلى المحتوى",
+    "bookVisit": "احجز زيارة",
+    "callClinic": "اتصل بالعيادة",
+    "call": "اتصل",
+    "whatsapp": "واتساب",
+    "close": "إغلاق",
+    "open": "مفتوح",
+    "menu": "القائمة",
+    "back": "رجوع",
+    "next": "التالي",
+    "loading": "جارٍ التحميل",
+    "learnMore": "اعرف المزيد",
+    "placeholderImage": "صورة مؤقتة",
+    "bookTime": "احجز {when}",
+    "today": "اليوم",
     "backToTop": "العودة إلى الأعلى",
     "drag": "اسحب",
     "mapCredit": "© مساهمو OpenStreetMap"
   },
   "nav": {
-    "label": "Main",
-    "home": "Home",
-    "care": "Care",
-    "team": "Team",
-    "firstVisit": "First visit",
-    "clinic": "Clinic",
-    "faq": "FAQ",
-    "contact": "Contact",
-    "legal": "Legal",
-    "privacy": "Privacy"
+    "label": "الرئيسية",
+    "home": "الرئيسية",
+    "care": "العلاجات",
+    "team": "الفريق",
+    "firstVisit": "الزيارة الأولى",
+    "clinic": "العيادة",
+    "faq": "الأسئلة",
+    "contact": "اتصل بنا",
+    "legal": "الإشعار القانوني",
+    "privacy": "الخصوصية"
   },
   "theme": {
-    "toggle": "Switch theme",
-    "toLight": "Switch to light theme",
-    "toDark": "Switch to dark theme"
+    "toggle": "تغيير المظهر",
+    "toLight": "التبديل إلى المظهر الفاتح",
+    "toDark": "التبديل إلى المظهر الداكن"
   },
   "language": {
-    "label": "Language",
+    "label": "اللغة",
     "en": "English",
     "fr": "Français",
     "ar": "العربية",
@@ -52,31 +52,31 @@
     }
   },
   "form": {
-    "required": "Required",
-    "optional": "optional",
-    "errorSummary": "Please check the fields marked below.",
-    "charsLeft": "{count, plural, one {# character left} other {# characters left}}",
-    "invalidPhone": "Enter a phone number we can call, for example 06 12 34 56 78.",
-    "invalidEmail": "Enter an email like name@domain.ma, or leave it empty.",
-    "tooLong": "Keep it under {max} characters.",
-    "tooFast": "That was quick. Please check your message and send it again.",
-    "rateLimited": "Too many messages from this connection. Please call us, or try again in a few minutes.",
-    "failed": "We couldn't send your message. Please try again or call us."
+    "required": "إلزامي",
+    "optional": "اختياري",
+    "errorSummary": "يرجى التحقق من الخانات المشار إليها أدناه.",
+    "charsLeft": "{count, plural, zero {لم يتبقَّ أي حرف} one {تبقّى حرف واحد} two {تبقّى حرفان} few {تبقّت # أحرف} many {تبقّى # حرفًا} other {تبقّى # حرف}}",
+    "invalidPhone": "أدخل رقم هاتف يمكننا الاتصال به، مثلًا 06 12 34 56 78.",
+    "invalidEmail": "أدخل بريدًا إلكترونيًا مثل name@domain.ma، أو اتركه فارغًا.",
+    "tooLong": "يجب ألا يتجاوز {max} حرف.",
+    "tooFast": "كان ذلك سريعًا. تحقق من رسالتك وأرسلها مرة أخرى.",
+    "rateLimited": "رسائل كثيرة من هذا الاتصال. اتصل بنا، أو حاول مرة أخرى بعد بضع دقائق.",
+    "failed": "تعذّر إرسال رسالتك. حاول مرة أخرى أو اتصل بنا."
   },
   "toast": {
-    "success": "Done",
-    "error": "Something went wrong. Please try again or call us."
+    "success": "تمّ",
+    "error": "حدث خطأ ما. حاول مرة أخرى أو اتصل بنا."
   },
   "status": {
-    "pending": "Waiting confirmation",
-    "confirmed": "Confirmed",
-    "active": "In the chair",
-    "completed": "Done",
-    "cancelled": "Cancelled",
-    "no_show": "Did not come",
-    "free": "Free",
-    "full": "Full",
-    "closed": "Closed"
+    "pending": "في انتظار التأكيد",
+    "confirmed": "مؤكَّد",
+    "active": "على الكرسي",
+    "completed": "منتهٍ",
+    "cancelled": "ملغى",
+    "no_show": "لم يحضر",
+    "free": "متاح",
+    "full": "ممتلئ",
+    "closed": "مغلق"
   },
   "kit": {
     "title": "Component kit",
@@ -187,87 +187,87 @@
     "adminNote": "شاشات لوحة التحكم (اليوم، الأجندة، المواعيد، أوقات العمل، العلاجات، الرسائل، طلبات البيانات، الفريق، الإعدادات، سجل النشاط) تتطلب تسجيل الدخول: افتح ‎/admin بحساب تجريبي من ملف README."
   },
   "notFound": {
-    "title": "This page has gone <accent>missing.</accent>",
-    "body": "Like a lost filling, it happens. The link may be old, or the address mistyped. Here's where most people were heading:",
-    "home": "Home",
-    "care": "Our care",
-    "contact": "Contact",
-    "toothache": "Toothache?",
-    "call": "Call {phone}"
+    "title": "هذه الصفحة <accent>مفقودة.</accent>",
+    "body": "مثل حشوة سقطت، يحدث ذلك. ربما الرابط قديم، أو أن العنوان كُتب بشكل خاطئ. إليك الصفحات التي يقصدها أغلب الناس:",
+    "home": "الرئيسية",
+    "care": "علاجاتنا",
+    "contact": "اتصل بنا",
+    "toothache": "ألم في الأسنان؟",
+    "call": "اتصل بالرقم {phone}"
   },
   "error": {
-    "eyebrow": "Error 500",
-    "title": "Something broke <accent>on our side.</accent>",
-    "body": "Sorry about that. It isn't anything you did. Please try again in a few minutes.",
-    "retry": "Try again",
-    "home": "Back to home",
-    "cardEyebrow": "Need us now?",
-    "cardText": "You can still book, change a visit or ask a question by phone or WhatsApp.",
-    "call": "Call {phone}",
-    "whatsapp": "WhatsApp us"
+    "eyebrow": "خطأ 500",
+    "title": "حدث عطل <accent>من جهتنا.</accent>",
+    "body": "نعتذر عن ذلك. لم يكن بسبب أي شيء فعلته. حاول مرة أخرى بعد بضع دقائق.",
+    "retry": "حاول مرة أخرى",
+    "home": "العودة إلى الرئيسية",
+    "cardEyebrow": "تحتاجنا الآن؟",
+    "cardText": "ما زال بإمكانك الحجز، أو تغيير زيارة، أو طرح سؤال عبر الهاتف أو واتساب.",
+    "call": "اتصل بالرقم {phone}",
+    "whatsapp": "راسلنا على واتساب"
   },
   "home": {
-    "timesLeft": "{count, plural, one {# time left} other {# times left}}"
+    "timesLeft": "{count, plural, zero {لا وقت متبقٍّ} one {وقت واحد متبقٍّ} two {وقتان متبقيان} few {# أوقات متبقية} many {# وقتًا متبقيًا} other {# وقت متبقٍّ}}"
   },
   "emergency": {
-    "label": "Emergencies",
-    "toothache": "Toothache?",
-    "callNow": "Call now",
-    "openUntil": "open today until {time}",
-    "opensToday": "closed now, opens today at {time}",
-    "opensTomorrow": "closed now, opens tomorrow at {time}",
-    "opensOn": "closed now, opens {day} at {time}",
-    "openNow": "Open now",
-    "closedNow": "Closed now",
-    "until": "until {time}"
+    "label": "الحالات المستعجلة",
+    "toothache": "ألم في الأسنان؟",
+    "callNow": "اتصل الآن",
+    "openUntil": "مفتوح اليوم حتى {time}",
+    "opensToday": "مغلق الآن، يفتح اليوم على {time}",
+    "opensTomorrow": "مغلق الآن، يفتح غدًا على {time}",
+    "opensOn": "مغلق الآن، يفتح يوم {day} على {time}",
+    "openNow": "مفتوح الآن",
+    "closedNow": "مغلق الآن",
+    "until": "حتى {time}"
   },
   "header": {
-    "home": "{name}, home",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "menuTitle": "Menu"
+    "home": "{name}، الرئيسية",
+    "openMenu": "افتح القائمة",
+    "closeMenu": "أغلق القائمة",
+    "menuTitle": "القائمة"
   },
   "footer": {
-    "about": "{name}. Calm, clear dental care in central {city} since {year}.",
-    "visit": "Visit",
-    "contact": "Contact",
-    "clinic": "Clinic",
-    "hours": "Opening hours",
-    "closed": "Closed",
-    "payment": "Payment at the clinic: {methods}",
+    "about": "{name}. علاج أسنان هادئ وواضح في وسط {city} منذ {year}.",
+    "visit": "الزيارة",
+    "contact": "الاتصال",
+    "clinic": "العيادة",
+    "hours": "أوقات العمل",
+    "closed": "مغلق",
+    "payment": "الأداء في العيادة: {methods}",
     "methods": {
-      "cash": "cash",
-      "card": "card",
-      "cheque": "cheque"
+      "cash": "نقدًا",
+      "card": "بالبطاقة",
+      "cheque": "بالشيك"
     },
-    "legal": "Legal notice & terms",
-    "privacy": "Privacy & cookies",
-    "cookieSettings": "Cookie settings",
-    "languages": "Languages",
-    "map": "Open in a map",
-    "emergencyByPhone": "emergencies by phone"
+    "legal": "الإشعار القانوني والشروط",
+    "privacy": "الخصوصية وملفات تعريف الارتباط",
+    "cookieSettings": "إعدادات ملفات تعريف الارتباط",
+    "languages": "اللغات",
+    "map": "افتح على الخريطة",
+    "emergencyByPhone": "الحالات المستعجلة عبر الهاتف"
   },
   "cookies": {
-    "title": "Cookies",
-    "text": "We use essential cookies to run the site and your booking. With your OK, we also count visits anonymously to improve the site.",
-    "accept": "Allow visit counting",
-    "reject": "Essential only",
-    "settings": "Settings",
-    "save": "Save choice",
-    "essential": "Essential",
-    "essentialHint": "Language, theme and booking. Always on.",
-    "analytics": "Visit counting",
-    "analyticsHint": "Anonymous page counts. Off unless you allow it.",
-    "policy": "Read the cookie policy"
+    "title": "ملفات تعريف الارتباط",
+    "text": "نستعمل ملفات تعريف ارتباط أساسية لتشغيل الموقع وحجزك. وبموافقتك، نحسب الزيارات أيضًا بشكل مجهول لتحسين الموقع.",
+    "accept": "السماح بحساب الزيارات",
+    "reject": "الأساسية فقط",
+    "settings": "الإعدادات",
+    "save": "حفظ الاختيار",
+    "essential": "أساسية",
+    "essentialHint": "اللغة والمظهر والحجز. مفعّلة دائمًا.",
+    "analytics": "حساب الزيارات",
+    "analyticsHint": "حساب مجهول للصفحات. معطّل إلا إذا سمحت به.",
+    "policy": "اقرأ سياسة ملفات تعريف الارتباط"
   },
   "intro": {
-    "skip": "Skip intro"
+    "skip": "تخطَّ المقدمة"
   },
   "stickyBar": {
-    "label": "Quick actions"
+    "label": "إجراءات سريعة"
   },
   "breadcrumbs": {
-    "label": "Breadcrumb"
+    "label": "مسار التنقل"
   },
   "opening": {
     "openUntil": "مفتوح الآن · حتى {time}",

@@ -10,7 +10,7 @@ import type {
 } from "../repository";
 import type { Closure, Practitioner, Service, WeeklyHours } from "../schemas";
 import { openStateAt } from "../opening";
-import { pick } from "../demo/localize";
+import { pick, pickMedia } from "../demo/localize";
 import { seedBeforeAfter, seedPeople, seedServices, seedTestimonials } from "../demo/seed";
 
 /** What GET /public/site returns (apps/api/src/routes/public.ts). */
@@ -100,7 +100,7 @@ export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Re
       languages: copy.languages,
       workDays: p.workDays as Practitioner["workDays"],
       bookable: p.bookable,
-      photo: copy.photo,
+      photo: pickMedia(copy.photo, locale),
       placeholder: copy.placeholder,
     };
   };
@@ -112,7 +112,12 @@ export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Re
       const live = s.practitioners.find((p) => p.id === copy.id);
       return live
         ? toPerson(live, locale)!
-        : { ...copy, role: pick(copy.role, locale), bio: pick(copy.bio, locale) };
+        : {
+            ...copy,
+            role: pick(copy.role, locale),
+            bio: pick(copy.bio, locale),
+            photo: pickMedia(copy.photo, locale),
+          };
     });
   };
 
@@ -244,8 +249,8 @@ export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Re
         id: c.id,
         treatment: pick(c.treatment, locale),
         visits: pick(c.visits, locale),
-        before: c.before,
-        after: c.after,
+        before: pickMedia(c.before, locale),
+        after: pickMedia(c.after, locale),
         placeholder: c.placeholder,
       }));
     },

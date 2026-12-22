@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
+import { localAddress } from "@/lib/brand/address";
 import { getContent } from "@/lib/data/content";
 import { getRepository } from "@/lib/data";
 import { clinicClosures } from "@/lib/data/opening";
@@ -97,7 +98,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             <address className={styles.contactChannelValue}>
               {brand.address.street}
               <br />
-              {brand.address.city}
+              {localAddress(locale).city}
             </address>
             <p className={styles.contactChannelText}>
               {c.channels.visit.text} ·{" "}
