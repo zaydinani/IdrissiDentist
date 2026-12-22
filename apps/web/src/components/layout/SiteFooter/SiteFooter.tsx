@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
+import { localAddress } from "@/lib/brand/address";
 import { getRepository } from "@/lib/data";
 import { groupWeeklyHours } from "@/lib/data/opening";
 import { formatDayRange } from "@/lib/utils/people";
@@ -26,7 +27,8 @@ export async function SiteFooter({ locale }: SiteFooterProps) {
   const hours = groupWeeklyHours(await getRepository().getOpeningHours());
   const methods = brand.payment.methods.map((m) => t(`methods.${m}`)).join(", ");
   const year = new Date().getFullYear();
-  const { address, contact } = brand;
+  const { contact } = brand;
+  const address = localAddress(locale);
 
   return (
     <footer className={styles.siteFooter} data-scheme="ink">

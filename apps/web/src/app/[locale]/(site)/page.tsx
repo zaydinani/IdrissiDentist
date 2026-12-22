@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
+import { localAddress } from "@/lib/brand/address";
 import { getContent } from "@/lib/data/content";
 import { getRepository } from "@/lib/data";
 import { clinicClosures } from "@/lib/data/opening";
@@ -184,7 +185,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <Container className={styles.homeVisitGrid}>
           <VisitCard
             content={home.visit}
-            address={{ street: brand.address.street, district: brand.address.district }}
+            address={{ street: brand.address.street, district: localAddress(locale).district }}
             hours={hoursRows}
             mapUrl={brand.address.mapUrl}
           />

@@ -157,23 +157,20 @@ Notes on the measurement:
 
 ## 5. What is not done yet
 
-| Item                   | Notes                                                                                                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| French and Arabic text | Still copies of the English, flagged `needsTranslation`. Some Arabic headlines show their words in the wrong order until real Arabic replaces them              |
-| Real clinic details    | The demo uses invented but believable Tangier details (D-33). A buyer replaces them in `brand.config.ts`, the Legal and Privacy copy and the dashboard Settings |
-| Real photos            | All demo photos are `placeholder: true`; a buyer replaces them                                                                                                  |
-| Map                    | A tinted frame with an OpenStreetMap link (no map script before cookie consent)                                                                                 |
-| SEO extras             | Sitemap, robots, social preview images, `Person` JSON-LD                                                                                                        |
-| Hosting and email      | The API runs locally; real email (Resend) and WhatsApp sending, hosting and backups are in `docs/finalBE.md`                                                    |
-| Dashboard on phones    | Built and tested at 1024 and up; a phone layout is on the LATER list                                                                                            |
-| Housekeeping           | Stray screenshot folders in `C:\screenshots\` from earlier runs can be deleted                                                                                  |
+| Item                | Notes                                                                                                                                                           |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Real clinic details | The demo uses invented but believable Tangier details (D-33). A buyer replaces them in `brand.config.ts`, the Legal and Privacy copy and the dashboard Settings |
+| Real photos         | All demo photos are `placeholder: true`; a buyer replaces them                                                                                                  |
+| SEO extras          | Sitemap, robots, social preview images, `Person` JSON-LD                                                                                                        |
+| Hosting and email   | The API runs locally; real email (Resend) and WhatsApp sending, hosting and backups are in `docs/finalBE.md`                                                    |
+| Dashboard on phones | Built and tested at 1024 and up; a phone layout is on the LATER list                                                                                            |
+| Housekeeping        | Stray screenshot folders in `C:\screenshots\` from earlier runs can be deleted                                                                                  |
 
 ## 6. What comes next
 
 1. Owner review of the dashboard and back end.
 2. SEO extras (sitemap, robots, social images, `Person` JSON-LD).
-3. French and Arabic translations of the website copy (the dashboard is already translated).
-4. Hosting, real email and the LATER list in `docs/finalBE.md`.
+3. Hosting, real email and the LATER list in `docs/finalBE.md`.
 
 ## 7. Where to find things
 

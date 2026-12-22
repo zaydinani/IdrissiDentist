@@ -112,7 +112,8 @@ test.describe("error pages", () => {
 
     await page.goto("/ar/this-does-not-exist");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await expect(page.getByRole("link", { name: "Our care" })).toHaveAttribute("href", "/ar/care");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("مفقودة");
+    await expect(page.getByRole("link", { name: "علاجاتنا" })).toHaveAttribute("href", "/ar/care");
   });
 
   test("404 and 500 keep the saved dark theme", async ({ page, context }) => {

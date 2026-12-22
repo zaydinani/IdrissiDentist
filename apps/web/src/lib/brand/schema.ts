@@ -27,6 +27,11 @@ export const brandSchema = z.object({
     country: z.string().length(2),
     geo: z.object({ lat: z.number(), lng: z.number() }),
     mapUrl: z.string(),
+    names: z.object({
+      en: z.object({ district: z.string(), city: z.string() }),
+      fr: z.object({ district: z.string(), city: z.string() }),
+      ar: z.object({ district: z.string(), city: z.string() }),
+    }),
   }),
   openedYear: z.number().int(),
   languagesSpoken: z.array(z.enum(["darija", "fr", "ar", "en", "es"])),

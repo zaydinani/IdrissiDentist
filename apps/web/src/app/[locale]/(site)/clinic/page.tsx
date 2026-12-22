@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MapPin, MessageCircle } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { brand, type Locale } from "@/brand.config";
+import { localAddress } from "@/lib/brand/address";
 import { getContent } from "@/lib/data/content";
 import { getRepository } from "@/lib/data";
 import { bookHref, buildDailyHoursRows } from "@/lib/data/page-data";
@@ -53,7 +54,7 @@ export default async function ClinicPage({ params }: PageProps<"/[locale]/clinic
   const clinicClosures = closures.filter((x) => !x.practitionerId && !x.range);
   const next = clinicClosures[0];
   const address = `${brand.address.street}, ${c.floor}`;
-  const fullAddress = `${brand.address.street}, ${brand.address.city}`;
+  const fullAddress = `${brand.address.street}, ${localAddress(locale).city}`;
 
   return (
     <>
@@ -69,7 +70,7 @@ export default async function ClinicPage({ params }: PageProps<"/[locale]/clinic
             <span className={styles.clinicAddress}>
               {address}
               <br />
-              {brand.address.district}
+              {localAddress(locale).district}
             </span>
             <OpeningStatus hours={hours} closures={clinicClosures} />
           </address>

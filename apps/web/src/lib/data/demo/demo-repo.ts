@@ -29,7 +29,7 @@ import type {
 } from "../repository";
 import type { Appointment, Closure, Practitioner, Service, ServiceId } from "../schemas";
 import { openStateAt } from "../opening";
-import { pick } from "./localize";
+import { pick, pickMedia } from "./localize";
 import {
   seedBeforeAfter,
   seedFixedHolidays,
@@ -112,7 +112,7 @@ export function createDemoRepo(options: DemoRepoOptions = {}): Repository {
     languages: p.languages,
     workDays: p.workDays,
     bookable: p.bookable,
-    photo: p.photo,
+    photo: pickMedia(p.photo, locale),
     placeholder: p.placeholder,
   });
 
@@ -396,8 +396,8 @@ export function createDemoRepo(options: DemoRepoOptions = {}): Repository {
         id: c.id,
         treatment: pick(c.treatment, locale),
         visits: pick(c.visits, locale),
-        before: c.before,
-        after: c.after,
+        before: pickMedia(c.before, locale),
+        after: pickMedia(c.after, locale),
         placeholder: c.placeholder,
       }));
     },
