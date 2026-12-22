@@ -110,13 +110,48 @@ test.describe("motion", () => {
     await expect(page.locator("main svg[preserveAspectRatio='none']").first()).toBeAttached();
   });
 
-  test("scroll-to-top arch goes back to the start", async ({ page }) => {
+  test("scroll-to-top arch stays at the bottom of the screen and goes back up", async ({
+    page,
+  }) => {
     await page.goto("/en/faq");
     const top = page.getByRole("link", { name: "Back to top" });
-    await top.scrollIntoViewIfNeeded();
+    await expect(top).toBeHidden();
+    await page.mouse.wheel(0, 1600);
+    await expect(top).toBeVisible();
+    const box = await top.boundingBox();
+    const viewport = page.viewportSize();
+    expect(box && viewport && box.y + box.height).toBeLessThanOrEqual(viewport?.height ?? 0);
     await top.click();
     await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 4000 }).toBeLessThan(5);
   });
+});
+
+test("contact button opens Call and WhatsApp", async ({ page }) => {
+  await page.goto("/en/clinic");
+  const button = page.getByRole("button", { name: "Contact us" });
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("link", { name: "WhatsApp" }).last()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Call the clinic" }).last()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+});
+
+test("team list: the marker moves to the chosen name and the photo changes", async ({ page }) => {
+  await page.goto("/en");
+  const khadija = page.getByRole("button", { name: /Khadija/ });
+  await khadija.scrollIntoViewIfNeeded();
+  await khadija.click();
+  await expect(khadija).toHaveAttribute("aria-pressed", "true");
+  const marker = page.locator("[class*='teamSwitcherMarker']");
+  await expect
+    .poll(async () => {
+      const [m, row] = await Promise.all([marker.boundingBox(), khadija.boundingBox()]);
+      return m && row ? Math.abs(m.y - row.y) : 999;
+    })
+    .toBeLessThan(3);
+  await expect(page.locator("#team-detail")).toContainText("Khadija");
 });
 
 test.describe("reduced motion", () => {

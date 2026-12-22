@@ -1,0 +1,170 @@
+@use "abstracts" as *;
+
+// Bottom corner, above the phone bar on small screens.
+.floatingActions {
+  @include flex(column, flex-end, flex-end, space(3));
+  position: fixed;
+  z-index: z(sticky);
+  inset-inline-end: space(4);
+  inset-block-end: calc(#{rem(88)} + env(safe-area-inset-bottom));
+  pointer-events: none;
+
+  @include mq(lg) {
+    inset-inline-end: space(8);
+    inset-block-end: space(8);
+  }
+}
+
+.floatingTop,
+.floatingContactButton {
+  @include flex(row, center, center);
+  inline-size: rem(52);
+  block-size: rem(60);
+  border: 0;
+  border-radius: radius(pill) radius(pill) radius(sm) radius(sm);
+  box-shadow: shadow(lift);
+  cursor: pointer;
+  pointer-events: auto;
+
+  @include focus-ring;
+}
+
+.floatingTop {
+  background-color: color(surface);
+  color: color(accent);
+  opacity: 0;
+  transform: translateY(space(6)) scale(0.8);
+  pointer-events: none;
+
+  @include motion-ok {
+    transition:
+      transform duration(slow) ease(out),
+      opacity duration(base) ease(out);
+  }
+}
+
+.floatingTopIsVisible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.floatingTopIcon {
+  @include motion-ok {
+    transition: transform duration(base) ease(out);
+  }
+}
+
+.floatingTop:hover .floatingTopIcon {
+  transform: translateY(rem(-3));
+}
+
+.floatingContact {
+  position: relative;
+  pointer-events: auto;
+}
+
+.floatingContactButton {
+  background-color: color(accent);
+  color: color(onAccent);
+
+  @include on-hover {
+    background-color: color(accentHover);
+  }
+}
+
+// The chat bubble and the cross swap places with a turn.
+.floatingContactIcons {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.floatingIconChat,
+.floatingIconClose {
+  grid-area: 1 / 1;
+
+  @include motion-ok {
+    transition:
+      transform duration(base) ease(out),
+      opacity duration(fast) ease(out);
+  }
+}
+
+.floatingIconClose {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.floatingContactIsOpen .floatingIconChat {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+.floatingContactIsOpen .floatingIconClose {
+  opacity: 1;
+  transform: none;
+}
+
+// Call and WhatsApp slide out beside the button, one after the other.
+.floatingMenu {
+  @include flex(column, flex-end, flex-end, space(2));
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: calc(100% + #{space(3)});
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.floatingMenuItem {
+  opacity: 0;
+  transform: translateX(space(4)) scale(0.9);
+
+  &:dir(rtl) {
+    transform: translateX(calc(-1 * #{space(4)})) scale(0.9);
+  }
+
+  @include motion-ok {
+    transition:
+      transform duration(base) ease(out),
+      opacity duration(base) ease(out);
+  }
+
+  &:nth-child(2) {
+    transition-delay: duration(instant);
+  }
+}
+
+.floatingContactIsOpen .floatingMenuItem {
+  opacity: 1;
+  transform: none;
+}
+
+.floatingOptionWhatsapp,
+.floatingOptionCall {
+  @include flex(row, center, flex-start, space(2));
+  min-block-size: rem(44);
+  padding-inline: space(4);
+  border-radius: radius(pill);
+  box-shadow: shadow(lift);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+
+  @include focus-ring;
+}
+
+.floatingOptionWhatsapp {
+  background-color: color(sageDeep);
+  color: color(onAccent);
+}
+
+.floatingOptionCall {
+  background-color: color(surface);
+  color: color(text);
+}
+
+.floatingLabelHidden {
+  @include visually-hidden;
+}

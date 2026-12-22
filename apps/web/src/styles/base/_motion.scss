@@ -96,19 +96,27 @@ html:not([data-js]) [data-reveal] {
 // Individual transform properties (translate, rotate, scale) let a reveal, the scroll lean
 // and a hover lift stack on one element without overwriting each other.
 
-// Soft rubber arch: rises, overshoots once, settles.
+// Soft rubber arch: rises, swings past upright twice, settles.
 @keyframes arch-wiggle {
   0% {
     opacity: 0;
-    rotate: -3deg;
-    scale: 0.9;
-    translate: 0 space(4);
+    rotate: -7deg;
+    scale: 0.82;
+    translate: 0 space(6);
   }
-  55% {
+  40% {
     opacity: 1;
-    rotate: 2deg;
-    scale: 1.03;
+    rotate: 5deg;
+    scale: 1.06 0.96;
     translate: 0 0;
+  }
+  65% {
+    rotate: -2.5deg;
+    scale: 0.98 1.03;
+  }
+  85% {
+    rotate: 1deg;
+    scale: 1.01 0.99;
   }
   100% {
     opacity: 1;
@@ -207,7 +215,7 @@ html:not([data-js]) [data-reveal] {
   [data-reveal="wiggle"]:is([data-inview="true"], [data-reveal-now] *) {
     opacity: 1;
     animation-name: arch-wiggle;
-    animation-duration: 700ms;
+    animation-duration: 1000ms;
     animation-timing-function: ease(out);
     // backwards: once settled, the scroll lean (rotate) takes over.
     animation-fill-mode: backwards;
@@ -228,9 +236,11 @@ html:not([data-js]) [data-reveal] {
     animation-delay: calc(var(--line, 0) * 90ms);
   }
 
-  // Arches lean a touch with the scroll and straighten when it stops (ScrollLean writes --lean).
+  // Arches lean with the scroll and wobble back like soft rubber when it stops, and wobble
+  // when hovered or tapped. MotionRoot's spring writes --lean (degrees) and --squash.
   [data-arch] {
     rotate: calc(var(--lean, 0) * 1deg);
+    scale: calc(1 + var(--squash, 0)) calc(1 - var(--squash, 0));
   }
 
   [dir="rtl"] [data-arch] {

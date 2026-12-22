@@ -1,10 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import type { HomeContent } from "@/lib/data/content-schema";
 import { Container } from "@/components/layout/Container/Container";
-import { Accordion } from "@/components/ui/Accordion/Accordion";
 import { Button } from "@/components/ui/Button/Button";
 import { Heading } from "@/components/ui/Heading/Heading";
 import { Icon } from "@/components/ui/Icon/Icon";
+import { FaqList } from "../FaqList/FaqList";
 import styles from "./FaqPreview.module.scss";
 
 export interface FaqPreviewProps {
@@ -28,10 +28,10 @@ export function FaqPreview({ content }: FaqPreviewProps) {
             {content.allLink}
           </Button>
         </div>
-        <Accordion
+        <FaqList
           className={styles.faqPreviewList}
-          name="home-faq"
-          openFirst
+          idPrefix="home-faq-"
+          defaultOpen={content.items[0]?.id}
           items={content.items.map((item) => ({
             id: item.id,
             question: item.question,

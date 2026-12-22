@@ -15,15 +15,63 @@
   inline-size: min(100%, rem(460));
 }
 
-.teamSwitcherImage {
-  @include motion-ok {
-    animation: teamSwitcherIn duration(base) ease(out) both;
+// Photos stack inside the arch; the new one slides in over the old one.
+.teamSwitcherLayer,
+.teamSwitcherLayerIn,
+.teamSwitcherLayerOut {
+  position: absolute;
+  inset: 0;
+}
+
+.teamSwitcherLayerOut {
+  z-index: z(base);
+}
+
+.teamSwitcherLayerIn {
+  z-index: z(raised);
+}
+
+@include motion-ok {
+  .teamSwitcherLayerIn {
+    animation: teamPhotoIn duration(slow) ease(out) both;
+  }
+
+  .teamSwitcherLayerIn[data-direction="-1"] {
+    animation-name: teamPhotoInDown;
+  }
+
+  .teamSwitcherLayerOut {
+    animation: teamPhotoOut duration(slow) ease(out) both;
+  }
+
+  .teamSwitcherLayerOut[data-direction="-1"] {
+    animation-name: teamPhotoOutDown;
   }
 }
 
-@keyframes teamSwitcherIn {
+@keyframes teamPhotoIn {
   from {
-    opacity: 0;
+    transform: translateY(100%) scale(1.12);
+  }
+}
+
+@keyframes teamPhotoInDown {
+  from {
+    transform: translateY(-100%) scale(1.12);
+  }
+}
+
+@keyframes teamPhotoOut {
+  to {
+    opacity: 0.4;
+    transform: translateY(-24%) scale(0.96);
+  }
+}
+
+@keyframes teamPhotoOutDown {
+  to {
+    opacity: 0.4;
+    transform: translateY(24%) scale(0.96);
   }
 }
 
@@ -31,7 +79,38 @@
   @include flex(column, stretch, flex-start, space(8));
 }
 
+.teamSwitcherListWrap {
+  position: relative;
+}
+
+// One clay marker and a soft band behind the chosen name, slid there with transform only.
+.teamSwitcherMarker {
+  position: absolute;
+  z-index: z(base);
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: rem(64);
+  border-inline-start: rem(3) solid color(accent);
+  background-color: color(surfaceSoft);
+  opacity: 0;
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.teamSwitcherListWrap[data-ready] .teamSwitcherMarker {
+  opacity: 0.7;
+}
+
+@include motion-ok {
+  .teamSwitcherListWrap[data-ready] .teamSwitcherMarker {
+    transition:
+      transform duration(slow) ease(out),
+      opacity duration(base) ease(out);
+  }
+}
+
 .teamSwitcherList {
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -61,6 +140,10 @@
 
 .teamSwitcherItemIsActive {
   color: color(text);
+}
+
+// Without JS (no marker yet) the chosen row keeps a plain clay edge.
+.teamSwitcherListWrap:not([data-ready]) .teamSwitcherItemIsActive {
   box-shadow: inset rem(3) 0 0 color(accent);
 
   &:dir(rtl) {
@@ -69,17 +152,43 @@
 }
 
 .teamSwitcherName {
+  display: inline-block;
   font-family: font(display);
   font-size: fluid(22, 30);
   font-weight: 500;
+}
+
+.teamSwitcherItemIsActive .teamSwitcherName {
+  transform: translateX(space(3));
+
+  &:dir(rtl) {
+    transform: translateX(calc(-1 * #{space(3)}));
+  }
+}
+
+@include motion-ok {
+  .teamSwitcherName {
+    transition: transform duration(slow) ease(out);
+  }
 }
 
 .teamSwitcherRole {
   @include text(small);
 }
 
-.teamSwitcherDetail {
+.teamSwitcherDetailInner {
   @include flex(column, flex-start, flex-start, space(5));
+
+  @include motion-ok {
+    animation: teamDetailIn duration(slow) ease(out) both;
+  }
+}
+
+@keyframes teamDetailIn {
+  from {
+    opacity: 0;
+    transform: translateY(space(4));
+  }
 }
 
 .teamSwitcherBio {

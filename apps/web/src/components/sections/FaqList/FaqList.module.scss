@@ -56,15 +56,23 @@
   border-radius: 50%;
 
   @include motion-ok {
-    transition: transform duration(base) ease(soft);
+    transition: transform duration(slow) ease(spring);
   }
+}
+
+.faqListButton:hover .faqListIcon {
+  transform: rotate(90deg);
 }
 
 .faqListItemIsOpen .faqListIcon {
   border-color: color(accent);
   background-color: color(accent);
   color: color(onAccent);
-  transform: rotate(45deg);
+  transform: rotate(135deg);
+}
+
+.faqListItemIsOpen .faqListButton:hover .faqListIcon {
+  transform: rotate(225deg);
 }
 
 .faqListAnswer {
@@ -77,9 +85,4 @@
   color: color(textMuted);
 }
 
-// The answer slides down softly as it opens; the "+" turns into a "×" (45°) above.
-@include motion-ok {
-  .faqListItemIsOpen .faqListAnswer {
-    animation: open-down duration(base) ease(out) both;
-  }
-}
+// The answer's slide-down and the questions gliding below it are run by FaqList (FLIP).

@@ -1,0 +1,160 @@
+// Icons are alive: each kind moves its own way when its link or button is hovered or
+// focused, and icons inside a block pop in once when the block scrolls into view.
+// Individual transform properties (translate, rotate, scale) leave the RTL flip (transform)
+// alone. Two layered animations: --icon-in (reveal, plays once) and --icon-hover; the reveal
+// keeps its slot, so leaving a hover never replays it.
+@use "../abstracts" as *;
+
+@keyframes icon-in {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -20deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.15;
+    rotate: 6deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes icon-ring {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  15% {
+    rotate: -16deg;
+  }
+  30% {
+    rotate: 14deg;
+  }
+  45% {
+    rotate: -10deg;
+  }
+  60% {
+    rotate: 7deg;
+  }
+  75% {
+    rotate: -3deg;
+  }
+}
+
+@keyframes icon-pop {
+  0%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  40% {
+    scale: 1.22;
+    rotate: -8deg;
+  }
+  70% {
+    scale: 0.95;
+    rotate: 3deg;
+  }
+}
+
+@keyframes icon-bounce {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 -5px;
+  }
+  55% {
+    translate: 0 0;
+  }
+  75% {
+    translate: 0 -2px;
+  }
+}
+
+@keyframes icon-tick {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  35% {
+    rotate: 22deg;
+  }
+  65% {
+    rotate: -10deg;
+  }
+}
+
+@keyframes icon-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes icon-nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 4px 0;
+  }
+}
+
+@keyframes icon-nudge-rtl {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: -4px 0;
+  }
+}
+
+@include motion-ok {
+  [data-icon] {
+    animation: var(--icon-in, none), var(--icon-hover, none);
+  }
+
+  [data-inview="true"] [data-icon]:not([data-icon="still"]) {
+    --icon-in: icon-in #{duration(slow)} #{ease(out)} 200ms both;
+  }
+
+  $hovered: ":is(a, button, summary, label, [role='button']):is(:hover, :focus-visible)";
+
+  #{$hovered} [data-icon="ring"] {
+    --icon-hover: icon-ring 750ms #{ease(out)};
+  }
+
+  #{$hovered} [data-icon="pop"] {
+    --icon-hover: icon-pop 550ms #{ease(out)};
+  }
+
+  #{$hovered} [data-icon="bounce"] {
+    --icon-hover: icon-bounce 700ms #{ease(out)};
+  }
+
+  #{$hovered} [data-icon="tick"] {
+    --icon-hover: icon-tick 650ms #{ease(spring)};
+  }
+
+  #{$hovered} [data-icon="spin"] {
+    --icon-hover: icon-spin #{duration(slow)} #{ease(spring)};
+  }
+
+  #{$hovered} [data-icon="nudge"] {
+    --icon-hover: icon-nudge 900ms #{ease(inOut)} infinite;
+  }
+
+  [dir="rtl"] #{$hovered} [data-icon="nudge"] {
+    --icon-hover: icon-nudge-rtl 900ms #{ease(inOut)} infinite;
+  }
+}
