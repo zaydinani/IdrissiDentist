@@ -13,7 +13,7 @@ export default async function AgendaPage({
   return (
     <AgendaBoard
       initial={{
-        view: one(q.view) === "day" ? "day" : "week",
+        view: one(q.view) === "day" ? "day" : one(q.view) === "week" ? "week" : null,
         date: date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null,
         who: one(q.who) ?? "both",
       }}

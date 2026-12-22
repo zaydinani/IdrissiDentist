@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import clsx from "clsx";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -42,8 +42,16 @@ export type View = "week" | "day";
 /** Agenda: week (Mon–Sat) or day, per dentist. State lives in the URL so back/refresh keep it. */
 export interface AgendaBoardProps {
   /** From the URL on the server, so the first render matches (no hydration mismatch). */
-  initial: { view: View; date: string | null; who: string };
+  initial: { view: View | null; date: string | null; who: string };
 }
+
+const PHONE = "(max-width: 767px)";
+function subscribePhone(onChange: () => void) {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+const readPhone = () => window.matchMedia(PHONE).matches;
 
 export function AgendaBoard({ initial }: AgendaBoardProps) {
   const t = useTranslations("admin.agenda");
@@ -61,8 +69,13 @@ export function AgendaBoard({ initial }: AgendaBoardProps) {
     target?: { date: string; time: string };
   } | null>(null);
 
-  const from = state.view === "week" ? weekStart(state.date) : state.date;
-  const to = state.view === "week" ? addDays(from, 5) : state.date;
+  // Phones open on one day: a week of six columns is unreadable at 390px. Only when the
+  // address doesn't ask for a view; the server (no screen) renders the week.
+  const isPhone = useSyncExternalStore(subscribePhone, readPhone, () => false);
+  const view: View = state.view ?? (isPhone ? "day" : "week");
+
+  const from = view === "week" ? weekStart(state.date) : state.date;
+  const to = view === "week" ? addDays(from, 5) : state.date;
   // Practitioners only ever see their own column; the API enforces the same.
   const own = user.role === "practitioner" ? (user.practitionerId ?? null) : null;
   const who = own ?? state.who;
@@ -72,13 +85,17 @@ export function AgendaBoard({ initial }: AgendaBoardProps) {
   const d = agenda.data;
 
   function update(next: Partial<typeof state>) {
-    const merged = { ...state, ...next };
+    const merged = { ...state, view, ...next };
     setState(merged);
-    const q = new URLSearchParams({ view: merged.view, date: merged.date, who: merged.who });
+    const q = new URLSearchParams({
+      view: merged.view ?? view,
+      date: merged.date,
+      who: merged.who,
+    });
     window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
   }
 
-  const step = state.view === "week" ? 7 : 1;
+  const step = view === "week" ? 7 : 1;
   const today = toClinicDate(new Date());
   const now = new Date();
   const nowMinutes = minutesOf(clinicTime(now.toISOString()));
@@ -93,7 +110,7 @@ export function AgendaBoard({ initial }: AgendaBoardProps) {
   const bounds = d ? gridBounds(d.hours, days) : { start: 540, end: 1140 };
   const current = selected ? (d?.appointments.find((a) => a.id === selected.id) ?? selected) : null;
   const eyebrow =
-    state.view === "week"
+    view === "week"
       ? t("weekOf", { from: Number(from.slice(8)), to: dayLabel(to, locale, "full") })
       : dayLabel(state.date, locale, "long");
 
@@ -110,7 +127,7 @@ export function AgendaBoard({ initial }: AgendaBoardProps) {
                 type="button"
                 className={styles.agendaBoardRound}
                 onClick={() => update({ date: addDays(state.date, -step) })}
-                aria-label={state.view === "week" ? t("prevWeek") : t("prevDay")}
+                aria-label={view === "week" ? t("prevWeek") : t("prevDay")}
               >
                 <Icon icon={ChevronLeft} size="sm" className={styles.agendaBoardChevron} />
               </button>
@@ -125,7 +142,7 @@ export function AgendaBoard({ initial }: AgendaBoardProps) {
                 type="button"
                 className={styles.agendaBoardRound}
                 onClick={() => update({ date: addDays(state.date, step) })}
-                aria-label={state.view === "week" ? t("nextWeek") : t("nextDay")}
+                aria-label={view === "week" ? t("nextWeek") : t("nextDay")}
               >
                 <Icon icon={ChevronRight} size="sm" className={styles.agendaBoardChevron} />
               </button>
@@ -135,10 +152,10 @@ export function AgendaBoard({ initial }: AgendaBoardProps) {
                 <button
                   key={v}
                   type="button"
-                  aria-pressed={state.view === v}
+                  aria-pressed={view === v}
                   className={clsx(
                     styles.agendaBoardOption,
-                    state.view === v && styles.agendaBoardOptionIsOn,
+                    view === v && styles.agendaBoardOptionIsOn,
                   )}
                   onClick={() => update({ view: v })}
                 >
@@ -198,7 +215,7 @@ export function AgendaBoard({ initial }: AgendaBoardProps) {
                 bounds={bounds}
                 today={today}
                 nowMinutes={nowMinutes}
-                dayView={state.view === "day"}
+                dayView={view === "day"}
                 selectedId={current?.id ?? null}
                 onSelect={setSelected}
                 onFreeClick={(slot) => openBooking(slot)}
@@ -285,7 +302,7 @@ export function AgendaBoard({ initial }: AgendaBoardProps) {
               aria-labelledby="agenda-stats"
             >
               <h2 id="agenda-stats" className={styles.agendaBoardStatsTitle}>
-                {state.view === "week" ? t("thisWeek") : t("thisDay")}
+                {view === "week" ? t("thisWeek") : t("thisDay")}
               </h2>
               <dl className={styles.agendaBoardStatsList}>
                 <div className={styles.agendaBoardStatsRow}>

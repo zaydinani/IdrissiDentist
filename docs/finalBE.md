@@ -32,6 +32,5 @@ What the backend round leaves for later. Size: **S** under half a day, **M** one
 | ------------------------- | ---- | ------------------------------------------------------------------------------------------------------------ |
 | Real-time Today           | M    | Server-sent events instead of the one-minute refresh.                                                        |
 | Duplicate patients        | M    | Patients are matched by phone and name; a merge tool for the same person spelled two ways.                   |
-| Dashboard on phones       | M    | The screens were designed and checked at 1280 and 1024 only.                                                 |
 | Password reset by email   | S    | Today the owner resets a teammate's two-step login; a self-service password link (template already written). |
 | Move to `modules/` layout | M    | Only if the API grows: see decision B-01.                                                                    |

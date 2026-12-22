@@ -15,6 +15,7 @@ import { ScreenHeader } from "../ScreenHeader/ScreenHeader";
 import { StaffAvatar } from "../StaffAvatar/StaffAvatar";
 import { InviteDialog } from "./InviteDialog";
 import styles from "./TeamBoard.module.scss";
+import people from "./TeamPeople.module.scss";
 
 interface Member {
   id: string;
@@ -156,8 +157,8 @@ export function TeamBoard() {
         ) : !list.data ? (
           <EmptyState title={tC("errorTitle")} text={tC("errorBody")} />
         ) : (
-          <table className={styles.teamTable}>
-            <thead>
+          <table className={people.people}>
+            <thead className={people.peopleHead}>
               <tr>
                 {(["person", "role", "twoStep", "lastSeen"] as const).map((c) => (
                   <th key={c} scope="col" className={styles.teamTh}>
@@ -171,8 +172,8 @@ export function TeamBoard() {
             </thead>
             <tbody>
               {list.data.users.map((m) => (
-                <tr key={m.id} className={clsx(!m.active && styles.teamRowIsOff)}>
-                  <td className={styles.teamTd}>
+                <tr key={m.id} className={clsx(people.peopleRow, !m.active && styles.teamRowIsOff)}>
+                  <td className={clsx(people.peopleCell, people.peopleWide)}>
                     <span className={styles.teamPerson}>
                       <StaffAvatar id={m.id} name={m.name} />
                       <span>
@@ -188,14 +189,21 @@ export function TeamBoard() {
                       </span>
                     </span>
                   </td>
-                  <td className={styles.teamTd}>{m.title || t(`role.${m.role}`)}</td>
-                  <td className={styles.teamTd}>
+                  <td className={people.peopleCell}>
+                    <span className={people.peopleLabel}>{t("col.role")}</span>
+                    {m.title || t(`role.${m.role}`)}
+                  </td>
+                  <td className={people.peopleCell}>
+                    <span className={people.peopleLabel}>{t("col.twoStep")}</span>
                     <span className={clsx(styles.teamChip, !m.totpEnabled && styles.teamChipIsOff)}>
                       {m.totpEnabled ? t("on") : t("notSetUp")}
                     </span>
                   </td>
-                  <td className={clsx(styles.teamTd, styles.teamSeen)}>{seen(m)}</td>
-                  <td className={clsx(styles.teamTd, styles.teamEnd)}>
+                  <td className={clsx(people.peopleCell, styles.teamSeen)}>
+                    <span className={people.peopleLabel}>{t("col.lastSeen")}</span>
+                    {seen(m)}
+                  </td>
+                  <td className={clsx(people.peopleCell, styles.teamEnd, people.peopleWide)}>
                     {actions(m, list.data!.me)}
                   </td>
                 </tr>
@@ -205,7 +213,8 @@ export function TeamBoard() {
         )}
       </div>
       <div className={styles.teamLower}>
-        <div className={styles.teamCard}>
+        {/* Scrolls sideways on phones, so it takes keyboard focus and has a name. */}
+        <div className={styles.teamCard} role="region" aria-label={t("rolesTitle")} tabIndex={0}>
           <table className={clsx(styles.teamTable, styles.teamRoles)}>
             <thead>
               <tr>

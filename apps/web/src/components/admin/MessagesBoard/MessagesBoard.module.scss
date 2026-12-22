@@ -35,6 +35,7 @@
 
 .messagesPanel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-block-size: rem(560);
   overflow: hidden;
   background: color(surface);

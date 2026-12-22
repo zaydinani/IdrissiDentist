@@ -13,6 +13,7 @@
 
 .scheduleGrid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: space(5);
   align-items: start;
 
@@ -67,9 +68,22 @@
   }
 }
 
+// Phones: day name and switch on one line, the times underneath. From md: one line.
 .scheduleDay {
-  grid-template-columns: rem(88) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   column-gap: space(3);
+
+  > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  @include mq(md) {
+    grid-template-columns: rem(88) auto minmax(0, 1fr);
+
+    > :nth-child(3) {
+      grid-column: auto;
+    }
+  }
 }
 
 .scheduleDayName,
