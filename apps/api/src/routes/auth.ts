@@ -32,7 +32,7 @@ import {
 import { getSettings } from "../domain/clinic";
 import { env } from "../env";
 import { audit } from "../lib/audit";
-import { HttpError, db, decrypt, now, sha256 } from "../lib/core";
+import { AppError, db, decrypt, now, sha256 } from "../lib/core";
 
 export const MAX_FAILED_SIGNINS = 5;
 export const LOCK_MINUTES = 15;
@@ -56,10 +56,10 @@ export function authRouter() {
 
     if (!user || !user.active || !user.passwordHash) {
       await burnPasswordCheck(input.password);
-      throw new HttpError(401, "wrongCredentials");
+      throw new AppError(401, "wrongCredentials");
     }
     if (user.lockedUntil && user.lockedUntil > now()) {
-      throw new HttpError(423, "locked", { until: user.lockedUntil.toISOString() });
+      throw new AppError(423, "locked", { until: user.lockedUntil.toISOString() });
     }
     if (!(await verifyPassword(user.passwordHash, input.password))) {
       const failed = user.failedAttempts + 1;
@@ -76,12 +76,12 @@ export function authRouter() {
           attempts: failed,
           minutes: LOCK_MINUTES,
         });
-        throw new HttpError(423, "locked", {
+        throw new AppError(423, "locked", {
           until: new Date(now().getTime() + LOCK_MINUTES * 60_000).toISOString(),
         });
       }
       await audit(actor, "signin.failed", "signin", user.email, { attempts: failed });
-      throw new HttpError(401, "wrongCredentials", { attemptsLeft: MAX_FAILED_SIGNINS - failed });
+      throw new AppError(401, "wrongCredentials", { attemptsLeft: MAX_FAILED_SIGNINS - failed });
     }
 
     await db().user.update({
@@ -147,10 +147,10 @@ export function authRouter() {
           attempts: failed,
           minutes: LOCK_MINUTES,
         });
-        throw new HttpError(423, "locked");
+        throw new AppError(423, "locked");
       }
       await audit(actor, "signin.badCode", "signin", user.email, {});
-      throw new HttpError(401, "wrongCode");
+      throw new AppError(401, "wrongCode");
     }
     await db().user.update({ where: { id: user.id }, data: { failedAttempts: 0 } });
     await startSession(req, res, user, "full", { persistent: req.cookies?.idr_remember !== "0" });
@@ -175,7 +175,7 @@ export function authRouter() {
       where: { inviteTokenHash: sha256(String(req.params.token)) },
     });
     if (!user || !user.inviteExpiresAt || user.inviteExpiresAt < now() || !user.active) {
-      throw new HttpError(410, "inviteExpired");
+      throw new AppError(410, "inviteExpired");
     }
     const owner = await db().user.findFirst({
       where: { role: "owner" },
@@ -188,13 +188,13 @@ export function authRouter() {
     const input = parse(firstLoginPasswordSchema, req.body);
     const user = await db().user.findUnique({ where: { inviteTokenHash: sha256(input.token) } });
     if (!user || !user.inviteExpiresAt || user.inviteExpiresAt < now() || !user.active) {
-      throw new HttpError(410, "inviteExpired");
+      throw new AppError(410, "inviteExpired");
     }
     const settings = await getSettings();
     if (
       !isAcceptablePassword(input.password, { email: user.email, clinicName: settings.clinic.name })
     ) {
-      throw new HttpError(400, "invalid", { fields: { password: "weakPassword" } });
+      throw new AppError(400, "invalid", { fields: { password: "weakPassword" } });
     }
     const updated = await db().user.update({
       where: { id: user.id },
@@ -236,7 +236,7 @@ export function authRouter() {
   r.post("/2fa/setup/confirm", requireStage("setup"), async (req, res) => {
     const input = parse(totpSetupConfirmSchema, req.body);
     const user = await db().user.findUniqueOrThrow({ where: { id: req.auth!.user.id } });
-    if (!checkTotp(user.totpSecretEnc, input.code)) throw new HttpError(401, "wrongCode");
+    if (!checkTotp(user.totpSecretEnc, input.code)) throw new AppError(401, "wrongCode");
     const codes = newBackupCodes();
     await db().$transaction([
       db().backupCode.deleteMany({ where: { userId: user.id } }),

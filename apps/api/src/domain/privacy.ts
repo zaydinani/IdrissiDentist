@@ -3,7 +3,7 @@ import { DATA_REQUEST_STEPS } from "@template-dental/shared/schemas/admin";
 import type { DataRequestInput } from "@template-dental/shared/schemas/forms";
 import { formatInClinic } from "@template-dental/shared/dates";
 import { audit, type Actor } from "../lib/audit";
-import { HttpError, db, now } from "../lib/core";
+import { AppError, db, now } from "../lib/core";
 
 /** Law 09-08: an answer within 30 days of the request. */
 export const DATA_REQUEST_DAYS = 30;
@@ -53,7 +53,7 @@ export async function createDataRequest(
 /** Ticking a checklist step sets the status: none → new, some → in progress, all → done. */
 export async function setStep(id: string, step: keyof Steps, done: boolean, actor: Actor) {
   const request = await db().dataRequest.findUnique({ where: { id } });
-  if (!request) throw new HttpError(404, "notFound");
+  if (!request) throw new AppError(404, "notFound");
   const steps = { ...NO_STEPS, ...(request.steps as Partial<Steps>), [step]: done };
   const count = Object.values(steps).filter(Boolean).length;
   const status = count === 0 ? "new" : count === DATA_REQUEST_STEPS.length ? "done" : "in_progress";
@@ -166,7 +166,7 @@ td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #E6DCCF;vertical-a
  */
 export async function deleteBookingData(id: string, actor: Actor) {
   const request = await db().dataRequest.findUnique({ where: { id } });
-  if (!request) throw new HttpError(404, "notFound");
+  if (!request) throw new AppError(404, "notFound");
   const phone = request.phone.replace(/[^\d+]/g, "");
   const result = await db().$transaction(async (tx: Prisma.TransactionClient) => {
     const patients = await tx.patient.findMany({

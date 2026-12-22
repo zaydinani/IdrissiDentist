@@ -5,7 +5,7 @@ import { TODAY, addDays, instant, publicApi, resetDb, setNow, signIn } from "./h
 
 async function phoneBooking(time = "10:00", date = TODAY) {
   const desk = await signIn("reception");
-  const res = await desk.post("/admin/appointments", {
+  const res = await desk.post("/api/v1/admin/appointments", {
     serviceId: "check-ups",
     practitionerId: "salma-idrissi",
     startsAt: instant(date, time),
@@ -23,20 +23,21 @@ describe("status changes", () => {
   it("follows confirmed → active → completed and writes history and Activity each time", async () => {
     const { desk, id } = await phoneBooking();
     expect(
-      (await desk.post(`/admin/appointments/${id}/status`, { status: "completed" })).status,
+      (await desk.post(`/api/v1/admin/appointments/${id}/status`, { status: "completed" })).status,
     ).toBe(409);
     expect(
-      (await desk.post(`/admin/appointments/${id}/status`, { status: "active" })).body.visit.status,
+      (await desk.post(`/api/v1/admin/appointments/${id}/status`, { status: "active" })).body.visit
+        .status,
     ).toBe("active");
     expect(
-      (await desk.post(`/admin/appointments/${id}/status`, { status: "no_show" })).status,
+      (await desk.post(`/api/v1/admin/appointments/${id}/status`, { status: "no_show" })).status,
     ).toBe(409);
     expect(
-      (await desk.post(`/admin/appointments/${id}/status`, { status: "completed" })).body.visit
-        .status,
+      (await desk.post(`/api/v1/admin/appointments/${id}/status`, { status: "completed" })).body
+        .visit.status,
     ).toBe("completed");
     expect(
-      (await desk.post(`/admin/appointments/${id}/status`, { status: "confirmed" })).status,
+      (await desk.post(`/api/v1/admin/appointments/${id}/status`, { status: "confirmed" })).status,
     ).toBe(409);
     const kinds = (
       await db().appointmentEvent.findMany({ where: { appointmentId: id }, orderBy: { at: "asc" } })
@@ -52,7 +53,7 @@ describe("status changes", () => {
 
   it("pending → confirmed, confirmed → no-show, and cancel needs a reason", async () => {
     await resetDb();
-    const res = await publicApi.post("/public/bookings", {
+    const res = await publicApi.post("/api/v1/public/bookings", {
       serviceId: "check-ups",
       practitionerId: "salma-idrissi",
       startsAt: instant(addDays(TODAY, 1), "09:00"),
@@ -66,23 +67,27 @@ describe("status changes", () => {
     const id = res.body.appointment.appointment.id;
     const desk = await signIn("reception");
     expect(
-      (await desk.post(`/admin/appointments/${id}/status`, { status: "confirmed" })).body.visit
-        .status,
+      (await desk.post(`/api/v1/admin/appointments/${id}/status`, { status: "confirmed" })).body
+        .visit.status,
     ).toBe("confirmed");
-    expect((await desk.post(`/admin/appointments/${id}/cancel`, { reason: "" })).status).toBe(400);
     expect(
-      (await desk.post(`/admin/appointments/${id}/status`, { status: "no_show" })).body.visit
+      (await desk.post(`/api/v1/admin/appointments/${id}/cancel`, { reason: "" })).status,
+    ).toBe(400);
+    expect(
+      (await desk.post(`/api/v1/admin/appointments/${id}/status`, { status: "no_show" })).body.visit
         .status,
     ).toBe("no_show");
     expect(
-      (await desk.post(`/admin/appointments/${id}/cancel`, { reason: "Too late" })).status,
+      (await desk.post(`/api/v1/admin/appointments/${id}/cancel`, { reason: "Too late" })).status,
     ).toBe(409);
   });
 
   it("cancelling frees the time for someone else", async () => {
     const { desk, id } = await phoneBooking("11:00");
-    await desk.post(`/admin/appointments/${id}/cancel`, { reason: "Patient asked by phone" });
-    const again = await desk.post("/admin/appointments", {
+    await desk.post(`/api/v1/admin/appointments/${id}/cancel`, {
+      reason: "Patient asked by phone",
+    });
+    const again = await desk.post("/api/v1/admin/appointments", {
       serviceId: "check-ups",
       practitionerId: "salma-idrissi",
       startsAt: instant(TODAY, "11:00"),
@@ -102,11 +107,11 @@ describe("activity log", () => {
 
   it("has no route to change or delete a line, even for the owner", async () => {
     const owner = await signIn("owner");
-    const list = await owner.get("/admin/activity");
+    const list = await owner.get("/api/v1/admin/activity");
     const id = list.body.items[0].id;
-    expect((await owner.put(`/admin/activity/${id}`, { action: "x" })).status).toBe(404);
-    expect((await owner.patch(`/admin/activity/${id}`, { action: "x" })).status).toBe(404);
-    expect((await owner.del(`/admin/activity/${id}`)).status).toBe(404);
+    expect((await owner.put(`/api/v1/admin/activity/${id}`, { action: "x" })).status).toBe(404);
+    expect((await owner.patch(`/api/v1/admin/activity/${id}`, { action: "x" })).status).toBe(404);
+    expect((await owner.del(`/api/v1/admin/activity/${id}`)).status).toBe(404);
   });
 
   it("the database refuses UPDATE and DELETE", async () => {
@@ -118,7 +123,7 @@ describe("activity log", () => {
 
   it("records who, what, when, device and a truncated IP", async () => {
     const owner = await signIn("owner");
-    const line = (await owner.get("/admin/activity")).body.items.find(
+    const line = (await owner.get("/api/v1/admin/activity")).body.items.find(
       (i: { action: string }) => i.action === "signin.ok",
     );
     expect(line.actor).toBe("Dr. Salma Idrissi");
@@ -130,7 +135,7 @@ describe("data requests", () => {
   beforeEach(resetDb);
 
   const send = (kind: string) =>
-    publicApi.post("/public/data-requests", {
+    publicApi.post("/api/v1/public/data-requests", {
       kind,
       fullName: "Houda Rami",
       phone: "0681642309",
@@ -146,11 +151,15 @@ describe("data requests", () => {
     expect(stored.dueAt.getTime() - stored.receivedAt.getTime()).toBe(30 * 86_400_000);
     const owner = await signIn("owner");
     expect(
-      (await owner.post(`/admin/data-requests/${stored.id}/step`, { step: "identity", done: true }))
-        .body.status,
+      (
+        await owner.post(`/api/v1/admin/data-requests/${stored.id}/step`, {
+          step: "identity",
+          done: true,
+        })
+      ).body.status,
     ).toBe("in_progress");
     for (const step of ["find", "act", "reply"])
-      await owner.post(`/admin/data-requests/${stored.id}/step`, { step, done: true });
+      await owner.post(`/api/v1/admin/data-requests/${stored.id}/step`, { step, done: true });
     const done = await db().dataRequest.findFirstOrThrow();
     expect(done.status).toBe("done");
     expect(done.closedAt).not.toBeNull();
@@ -158,7 +167,7 @@ describe("data requests", () => {
 
   it("exports JSON and a readable page, and deletes booking data only after the typed confirmation", async () => {
     const desk = await signIn("reception");
-    await desk.post("/admin/appointments", {
+    await desk.post("/api/v1/admin/appointments", {
       serviceId: "check-ups",
       practitionerId: "salma-idrissi",
       startsAt: instant(TODAY, "15:00"),
@@ -171,14 +180,15 @@ describe("data requests", () => {
     await send("deletion");
     const owner = await signIn("owner");
     const req = await db().dataRequest.findFirstOrThrow();
-    const json = await owner.get(`/admin/data-requests/${req.id}/export.json`);
+    const json = await owner.get(`/api/v1/admin/data-requests/${req.id}/export.json`);
     expect(json.body.patients[0].visits).toHaveLength(1);
-    const html = await owner.get(`/admin/data-requests/${req.id}/export.html`);
+    const html = await owner.get(`/api/v1/admin/data-requests/${req.id}/export.html`);
     expect(html.text).toContain("Houda Rami");
     expect(
-      (await owner.post(`/admin/data-requests/${req.id}/delete-data`, { confirm: "yes" })).status,
+      (await owner.post(`/api/v1/admin/data-requests/${req.id}/delete-data`, { confirm: "yes" }))
+        .status,
     ).toBe(400);
-    const del = await owner.post(`/admin/data-requests/${req.id}/delete-data`, {
+    const del = await owner.post(`/api/v1/admin/data-requests/${req.id}/delete-data`, {
       confirm: req.reference,
     });
     expect(del.body.patients).toBe(1);
@@ -265,7 +275,7 @@ describe("jobs", () => {
 
   it("builds the reminder queue and sends what is due", async () => {
     const desk = await signIn("reception");
-    await desk.post("/admin/appointments", {
+    await desk.post("/api/v1/admin/appointments", {
       serviceId: "check-ups",
       practitionerId: "salma-idrissi",
       startsAt: instant(addDays(TODAY, 1), "10:00"),

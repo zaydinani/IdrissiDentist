@@ -21,7 +21,7 @@ import { getClosures, getSettings, getWeeklyHours, saveSettings } from "../domai
 import { collectPatientData, deleteBookingData, exportHtml, setStep } from "../domain/privacy";
 import { env } from "../env";
 import { audit } from "../lib/audit";
-import { HttpError, db, now, randomToken, sha256 } from "../lib/core";
+import { AppError, db, now, randomToken, sha256 } from "../lib/core";
 import { email } from "../lib/notify";
 import { ROW_INCLUDE, dayBounds, toRow } from "./admin-visits";
 
@@ -97,7 +97,7 @@ export function clinicRouter() {
     for (const [day, ranges] of Object.entries(hours)) {
       const sorted = [...ranges].sort((a, b) => a.start.localeCompare(b.start));
       if (sorted.some((x, i) => x.start >= x.end || (i > 0 && x.start < sorted[i - 1]!.end))) {
-        throw new HttpError(400, "invalid", { fields: { [`hours.${day}`]: "invalidRange" } });
+        throw new AppError(400, "invalid", { fields: { [`hours.${day}`]: "invalidRange" } });
       }
     }
     await db().$transaction(
@@ -116,7 +116,7 @@ export function clinicRouter() {
   r.put("/practitioners/:id/days", owner, async (req, res) => {
     const { workDays } = parse(workDaysInputSchema, req.body);
     const p = await db().practitioner.findUnique({ where: { id: idParam(req) } });
-    if (!p) throw new HttpError(404, "notFound");
+    if (!p) throw new AppError(404, "notFound");
     await db().practitioner.update({
       where: { id: p.id },
       data: { workDays: [...new Set(workDays)].sort() },
@@ -165,7 +165,7 @@ export function clinicRouter() {
       return t < range.end && e > range.start;
     });
     if (clash.length > 0 && !input.force) {
-      throw new HttpError(409, "visitsBooked", {
+      throw new AppError(409, "visitsBooked", {
         visits: clash.map((a) => toRow(a, localeOf(req))),
       });
     }
@@ -193,7 +193,7 @@ export function clinicRouter() {
 
   r.delete("/closures/:id", owner, async (req, res) => {
     const c = await db().closure.findUnique({ where: { id: idParam(req) } });
-    if (!c) throw new HttpError(404, "notFound");
+    if (!c) throw new AppError(404, "notFound");
     await db().closure.delete({ where: { id: c.id } });
     await audit(actorOf(req), "schedule.unblocked", "settings", null, {
       date: c.startDate,
@@ -223,8 +223,8 @@ export function clinicRouter() {
   r.patch("/services/:id", owner, async (req, res) => {
     const input = parse(serviceUpdateSchema, req.body);
     const s = await db().service.findUnique({ where: { id: idParam(req) } });
-    if (!s) throw new HttpError(404, "notFound");
-    if (s.emergency && input.bookableOnline) throw new HttpError(400, "emergencyNeverOnline");
+    if (!s) throw new AppError(404, "notFound");
+    if (s.emergency && input.bookableOnline) throw new AppError(400, "emergencyNeverOnline");
     await db().service.update({
       where: { id: s.id },
       data: {
@@ -305,7 +305,7 @@ export function clinicRouter() {
   r.post("/team/invite", owner, async (req, res) => {
     const input = parse(inviteInputSchema, req.body);
     if (await db().user.findUnique({ where: { email: input.email } }))
-      throw new HttpError(409, "emailTaken");
+      throw new AppError(409, "emailTaken");
     const token = randomToken(32);
     const user = await db().user.create({
       data: {
@@ -338,9 +338,9 @@ export function clinicRouter() {
 
   async function teammate(req: Request) {
     const user = await db().user.findUnique({ where: { id: idParam(req) } });
-    if (!user) throw new HttpError(404, "notFound");
-    if (user.id === req.auth!.user.id) throw new HttpError(400, "notYourself");
-    if (user.role === "owner") throw new HttpError(400, "ownerProtected");
+    if (!user) throw new AppError(404, "notFound");
+    if (user.id === req.auth!.user.id) throw new AppError(400, "notYourself");
+    if (user.role === "owner") throw new AppError(400, "ownerProtected");
     return user;
   }
 
@@ -417,7 +417,7 @@ export function clinicRouter() {
   r.post("/messages/:id/status", desk, async (req, res) => {
     const { status } = parse(z.object({ status: messageStatusSchema }), req.body);
     const m = await db().message.findUnique({ where: { id: idParam(req) } });
-    if (!m) throw new HttpError(404, "notFound");
+    if (!m) throw new AppError(404, "notFound");
     if (m.status === status || (status === "read" && m.status === "done"))
       return res.json({ ok: true });
     await db().message.update({
@@ -473,9 +473,9 @@ export function clinicRouter() {
 
   r.get("/data-requests/:id/export.:format", owner, async (req, res) => {
     const format = String(req.params.format);
-    if (format !== "json" && format !== "html") throw new HttpError(404, "notFound");
+    if (format !== "json" && format !== "html") throw new AppError(404, "notFound");
     const request = await db().dataRequest.findUnique({ where: { id: idParam(req) } });
-    if (!request) throw new HttpError(404, "notFound");
+    if (!request) throw new AppError(404, "notFound");
     const data = await collectPatientData(request);
     await audit(actorOf(req), "privacy.exported", "privacy", request.reference, {
       from: request.fullName,
@@ -503,9 +503,9 @@ export function clinicRouter() {
     // Double confirm: the dashboard asks twice and sends the reference typed by the owner.
     const { confirm } = parse(z.object({ confirm: z.string() }), req.body);
     const request = await db().dataRequest.findUnique({ where: { id: idParam(req) } });
-    if (!request) throw new HttpError(404, "notFound");
+    if (!request) throw new AppError(404, "notFound");
     if (confirm.trim().toUpperCase() !== request.reference)
-      throw new HttpError(400, "confirmMismatch");
+      throw new AppError(400, "confirmMismatch");
     res.json(await deleteBookingData(request.id, actorOf(req)));
   });
 

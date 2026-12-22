@@ -11,7 +11,7 @@ import { addDays, toClinicDate } from "@template-dental/shared/dates";
 import { blocksTime, canTransition } from "@template-dental/shared/status";
 import type { Actor } from "../lib/audit";
 import { audit } from "../lib/audit";
-import { HttpError, db, now, randomToken, sha256 } from "../lib/core";
+import { AppError, db, now, randomToken, sha256 } from "../lib/core";
 import { availabilityContext, getServiceRow, getSettings, ruleService, type Db } from "./clinic";
 
 type Tx = Prisma.TransactionClient;
@@ -251,12 +251,12 @@ export async function changeStatus(
   return db().$transaction(async (tx) => {
     const appt = await tx.appointment.findUnique({ where: { id }, include: { patient: true } });
     if (!appt || (opts.scopePractitionerId && appt.practitionerId !== opts.scopePractitionerId)) {
-      throw new HttpError(404, "notFound");
+      throw new AppError(404, "notFound");
     }
     if (!canTransition(appt.status, to)) {
-      throw new HttpError(409, "badTransition", { from: appt.status, to });
+      throw new AppError(409, "badTransition", { from: appt.status, to });
     }
-    if (to === "cancelled" && !opts.reason) throw new HttpError(400, "reasonRequired");
+    if (to === "cancelled" && !opts.reason) throw new AppError(400, "reasonRequired");
     const updated = await tx.appointment.update({
       where: { id },
       data: { status: to, ...(to === "cancelled" ? { cancelReason: opts.reason ?? null } : {}) },

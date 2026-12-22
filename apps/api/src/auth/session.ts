@@ -4,7 +4,7 @@ import type { Role, StaffUser } from "@template-dental/shared/schemas/admin";
 import { env } from "../env";
 import type { Actor } from "../lib/audit";
 import {
-  HttpError,
+  AppError,
   db,
   deviceLabel,
   forbidden,
@@ -132,9 +132,9 @@ export async function loadSession(req: Request, res: Response, next: NextFunctio
 
 export function requireStage(...stages: Stage[]) {
   return (req: Request, _res: Response, next: NextFunction) => {
-    if (!req.auth) return next(new HttpError(401, "signedOut"));
+    if (!req.auth) return next(new AppError(401, "signedOut"));
     if (!stages.includes(req.auth.session.stage as Stage))
-      return next(new HttpError(401, "stepMissing"));
+      return next(new AppError(401, "stepMissing"));
     next();
   };
 }
@@ -143,8 +143,7 @@ export const requireStaff = requireStage("full");
 
 export function requireRole(...roles: Role[]) {
   return (req: Request, _res: Response, next: NextFunction) => {
-    if (!req.auth || req.auth.session.stage !== "full")
-      return next(new HttpError(401, "signedOut"));
+    if (!req.auth || req.auth.session.stage !== "full") return next(new AppError(401, "signedOut"));
     if (!roles.includes(req.auth.user.role)) return next(forbidden());
     next();
   };
@@ -157,11 +156,11 @@ export function requireRole(...roles: Role[]) {
 export function csrfGuard(req: Request, _res: Response, next: NextFunction) {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
   const origin = req.get("origin");
-  if (!origin || !env().WEB_ORIGIN.includes(origin)) return next(new HttpError(403, "badOrigin"));
+  if (!origin || !env().WEB_ORIGIN.includes(origin)) return next(new AppError(403, "badOrigin"));
   if (req.auth) {
     const header = req.get("x-csrf-token") ?? "";
     if (!header || !safeEqual(sha256(header), req.auth.session.csrfHash)) {
-      return next(new HttpError(403, "badCsrf"));
+      return next(new AppError(403, "badCsrf"));
     }
   }
   next();

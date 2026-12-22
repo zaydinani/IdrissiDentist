@@ -97,8 +97,28 @@ export function deviceLabel(userAgent: string | undefined): string {
 
 // ---- Errors -----------------------------------------------------------------------------------
 
-/** An error with a stable code the dashboard translates. Never carries a stack to the client. */
-export class HttpError extends Error {
+/** Safe, generic English for each code; screens translate the code, never this text. */
+const MESSAGES: Record<string, string> = {
+  invalid: "Some fields need attention.",
+  notFound: "Not found.",
+  forbidden: "You don't have access to this.",
+  notSignedIn: "Please sign in.",
+  badOrigin: "Request refused.",
+  badCsrf: "Request refused.",
+  tooManyRequests: "Too many attempts. Please wait and try again.",
+  wrongCredentials: "The email or password is not right.",
+  locked: "Too many attempts. The account is locked for a while.",
+  slotTaken: "This time was just taken.",
+  insideCutoff: "Too close to the visit to change it online. Please call.",
+  badTransition: "This status change is not allowed.",
+  serverError: "Something went wrong.",
+};
+
+/**
+ * The one error type: a stable code the screens translate, the HTTP status, a safe message
+ * and optional details (field errors, next free times…). Never carries a stack to the client.
+ */
+export class AppError extends Error {
   constructor(
     readonly status: number,
     readonly code: string,
@@ -106,6 +126,15 @@ export class HttpError extends Error {
   ) {
     super(code);
   }
+
+  get safeMessage(): string {
+    return MESSAGES[this.code] ?? "The request could not be completed.";
+  }
 }
-export const notFound = () => new HttpError(404, "notFound");
-export const forbidden = () => new HttpError(403, "forbidden");
+
+/** Response body for every error: { error: { code, message, fields?, ...details } }. */
+export function errorBody(code: string, message: string, details?: Record<string, unknown>) {
+  return { error: { code, message, ...(details ?? {}) } };
+}
+export const notFound = () => new AppError(404, "notFound");
+export const forbidden = () => new AppError(403, "forbidden");

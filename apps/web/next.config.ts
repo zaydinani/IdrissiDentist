@@ -27,8 +27,8 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      { source: "/api/auth/:path*", destination: `${apiUrl}/auth/:path*` },
-      { source: "/api/admin/:path*", destination: `${apiUrl}/admin/:path*` },
+      { source: "/api/auth/:path*", destination: `${apiUrl}/api/v1/auth/:path*` },
+      { source: "/api/admin/:path*", destination: `${apiUrl}/api/v1/admin/:path*` },
     ];
   },
   async headers() {

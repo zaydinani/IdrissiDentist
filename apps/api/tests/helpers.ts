@@ -159,12 +159,12 @@ export function csrfOf(agent: Agent): string {
 export async function signIn(role: keyof typeof DEMO_USERS) {
   const agent = request.agent(app);
   const login = await agent
-    .post("/auth/login")
+    .post("/api/v1/auth/login")
     .set("Origin", ORIGIN)
     .send({ email: DEMO_USERS[role], password: DEMO_PASSWORD });
   if (login.status !== 200) throw new Error(`login ${login.status} ${JSON.stringify(login.body)}`);
   const code = await agent
-    .post("/auth/2fa")
+    .post("/api/v1/auth/2fa")
     .set("Origin", ORIGIN)
     .set("x-csrf-token", csrfOf(agent))
     .send({ code: currentTotp(DEMO_TOTP_SECRET) });

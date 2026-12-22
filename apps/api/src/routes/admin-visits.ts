@@ -18,7 +18,7 @@ import { actorOf, ownPractitionerScope, requireRole } from "../auth/session";
 import { bookByPhone, changeStatus, moveAppointment } from "../domain/bookings";
 import { availabilityContext, getClosures, getWeeklyHours, serviceName } from "../domain/clinic";
 import { audit } from "../lib/audit";
-import { HttpError, db, now } from "../lib/core";
+import { AppError, db, now } from "../lib/core";
 
 export const PAGE_SIZE = 12;
 
@@ -72,7 +72,7 @@ function scopeWhere(req: Request): Prisma.AppointmentWhereInput {
 async function mustSee(req: Request, id: string) {
   const a = await db().appointment.findUnique({ where: { id }, include: ROW_INCLUDE });
   const own = ownPractitionerScope(req);
-  if (!a || (own && a.practitionerId !== own)) throw new HttpError(404, "notFound");
+  if (!a || (own && a.practitionerId !== own)) throw new AppError(404, "notFound");
   return a;
 }
 
@@ -197,7 +197,7 @@ export function visitsRouter() {
       z.object({ from: isoDateSchema, to: isoDateSchema, practitionerId: z.string().optional() }),
       req.query,
     );
-    if (q.to < q.from || addDays(q.from, 13) < q.to) throw new HttpError(400, "invalid");
+    if (q.to < q.from || addDays(q.from, 13) < q.to) throw new AppError(400, "invalid");
     const locale = localeOf(req);
     const own = ownPractitionerScope(req);
     const practitionerId =
@@ -431,7 +431,7 @@ export function visitsRouter() {
       req.body,
     );
     const own = ownPractitionerScope(req);
-    if (own && input.practitionerId !== own) throw new HttpError(403, "forbidden");
+    if (own && input.practitionerId !== own) throw new AppError(403, "forbidden");
     const result = await bookByPhone(
       {
         serviceId: input.serviceId,
@@ -448,7 +448,7 @@ export function visitsRouter() {
       },
       actorOf(req),
     );
-    if (!result.ok) throw new HttpError(409, result.reason);
+    if (!result.ok) throw new AppError(409, result.reason);
     if (input.messageId && req.auth!.user.role !== "practitioner") {
       await db().message.updateMany({
         where: { id: input.messageId, status: { not: "done" } },
@@ -500,12 +500,12 @@ export function visitsRouter() {
     await mustSee(req, String(req.params.id));
     const own = ownPractitionerScope(req);
     if (own && input.practitionerId && input.practitionerId !== own)
-      throw new HttpError(403, "forbidden");
+      throw new AppError(403, "forbidden");
     const moved = await moveAppointment(String(req.params.id), input.startsAt, actorOf(req), {
       practitionerId: input.practitionerId,
       scopePractitionerId: own,
     });
-    if (!moved.ok) throw new HttpError(moved.reason === "notFound" ? 404 : 409, moved.reason);
+    if (!moved.ok) throw new AppError(moved.reason === "notFound" ? 404 : 409, moved.reason);
     const full = await db().appointment.findUniqueOrThrow({
       where: { id: moved.appointment.id },
       include: ROW_INCLUDE,
