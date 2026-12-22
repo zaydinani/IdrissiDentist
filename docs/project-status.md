@@ -163,7 +163,6 @@ Notes on the measurement:
 | Real photos         | All demo photos are `placeholder: true`; a buyer replaces them                                                                                                  |
 | SEO extras          | Sitemap, robots, social preview images, `Person` JSON-LD                                                                                                        |
 | Hosting and email   | The API runs locally; real email (Resend) and WhatsApp sending, hosting and backups are in `docs/finalBE.md`                                                    |
-| Dashboard on phones | Built and tested at 1024 and up; a phone layout is on the LATER list                                                                                            |
 | Housekeeping        | Stray screenshot folders in `C:\screenshots\` from earlier runs can be deleted                                                                                  |
 
 ## 6. What comes next

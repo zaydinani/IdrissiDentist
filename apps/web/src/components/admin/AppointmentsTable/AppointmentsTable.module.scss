@@ -27,7 +27,7 @@
 .appointmentsHead {
   display: none;
 
-  @include mq(md) {
+  @include mq(lg) {
     display: table-row;
   }
 }
@@ -51,7 +51,7 @@
   padding: space(4) space(5);
   border-block-start: rem(1) solid color(border);
 
-  @include mq(md) {
+  @include mq(lg) {
     display: table-row;
   }
 
@@ -65,7 +65,7 @@
   @include flex(column, flex-start, center);
   @include text(body);
 
-  @include mq(md) {
+  @include mq(lg) {
     display: table-cell;
     padding: space(4);
     vertical-align: middle;

@@ -2,6 +2,8 @@
 
 .adminShell {
   display: grid;
+  // One column that can shrink: without it, a wide table stretches the whole page on phones.
+  grid-template-columns: minmax(0, 1fr);
   min-block-size: 100dvh;
   background: color(page);
 

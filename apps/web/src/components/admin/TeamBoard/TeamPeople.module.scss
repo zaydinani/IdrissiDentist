@@ -1,0 +1,76 @@
+@use "abstracts" as *;
+
+// The people list: one card per person on phones, a table row from md up.
+
+.people {
+  display: block;
+  inline-size: 100%;
+  border-collapse: collapse;
+
+  @include mq(md) {
+    display: table;
+  }
+}
+
+.peopleHead {
+  @include visually-hidden;
+
+  @include mq(md) {
+    position: static;
+    display: table-header-group;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+.peopleRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: space(3);
+  padding: space(4) space(5);
+  border-block-end: rem(1) solid color(border);
+
+  @include mq(md) {
+    display: table-row;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.peopleCell {
+  font-weight: 400;
+  text-align: start;
+  vertical-align: middle;
+
+  @include mq(md) {
+    padding: space(4) space(3);
+    border-block-end: rem(1) solid color(border);
+
+    &:first-child {
+      padding-inline-start: space(5);
+    }
+
+    &:last-child {
+      padding-inline-end: space(5);
+    }
+  }
+}
+
+.peopleWide {
+  grid-column: 1 / -1;
+}
+
+.peopleLabel {
+  @include text(eyebrow);
+  display: block;
+  margin-block-end: space(1);
+  color: color(textMuted);
+
+  @include mq(md) {
+    display: none;
+  }
+}

@@ -15,7 +15,10 @@
 
 .teamSeen {
   color: color(textMuted);
-  white-space: nowrap;
+
+  @include mq(md) {
+    white-space: nowrap;
+  }
 }
 
 .teamHidden {
@@ -36,6 +39,7 @@
 }
 
 .teamCard {
+  @include focus-ring(2);
   overflow-x: auto;
   background: color(surface);
   border-radius: radius(lg);
@@ -112,11 +116,19 @@
 }
 
 .teamEnd {
-  text-align: end;
+  text-align: start;
+
+  @include mq(md) {
+    text-align: end;
+  }
 }
 
 .teamActions {
-  @include flex(row, center, flex-end, space(2), wrap);
+  @include flex(row, center, flex-start, space(2), wrap);
+
+  @include mq(md) {
+    justify-content: flex-end;
+  }
 }
 
 .teamAsk {
@@ -143,6 +155,7 @@
 
 .teamLower {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: space(6);
   align-items: start;
 
@@ -151,7 +164,9 @@
   }
 }
 
+// Phones scroll this table sideways inside its card rather than squeeze each word onto a line.
 .teamRoles {
+  min-inline-size: rem(520);
   margin-block: space(2);
 }
 

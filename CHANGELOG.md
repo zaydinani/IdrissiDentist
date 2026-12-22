@@ -7,6 +7,10 @@ versions follow semantic versioning.
 
 ### Added
 
+- The staff dashboard works on phones and small tablets: every screen fits 390px with no sideways
+  scrolling (EN and AR), Team shows one card per person, Schedule puts the times under each day,
+  the Agenda opens on one day on a phone, and Appointments shows cards up to 1024px. Tested at
+  390 and 768 with axe.
 - Real backend round: the API now serves REST under `/api/v1` with one error shape
   (`{ error: { code, message, fields? } }`, refusals as 409), new public endpoints
   (`/status`, `/services`, `/practitioners`, `/settings`, `/availability/days|times`,
