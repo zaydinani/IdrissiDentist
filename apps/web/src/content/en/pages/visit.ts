@@ -116,7 +116,7 @@ export const emergencies: PagesContent["emergencies"] = {
     text: "We keep time free every day for emergencies. Call first so we can get ready for you.",
     night: {
       label: "At night or on Sunday",
-      text: "Call the clinic number: the message gives you [the on-call dentist / what to do]. For severe swelling, trouble breathing or a serious injury, call 141 or go to the hospital.",
+      text: "Call the clinic number: the message gives you the name and number of the dentist on call that night. For severe swelling, trouble breathing or a serious injury, call 141 or go to the hospital.",
     },
   },
 };
@@ -134,8 +134,8 @@ export const team: PagesContent["team"] = {
     "salma-idrissi": {
       eyebrow: "General dentist · Founder",
       quote: "I'd rather take five more minutes to explain than have someone leave worried.",
-      bio: "Dr. Idrissi opened the clinic in 2019 after [X] years in practice. She looks after check-ups, fillings, root canals, crowns and children's first visits, and is known for her patience with nervous patients.",
-      trainedAt: "[Faculty of Dental Medicine]",
+      bio: "Dr. Idrissi opened the clinic in 2019 after 12 years in practice. She looks after check-ups, fillings, root canals, crowns and children's first visits, and is known for her patience with nervous patients.",
+      trainedAt: "Faculty of Dental Medicine, Rabat",
       photo: photoSlot(
         "/images/team/salma-idrissi-explaining",
         "Dr. Idrissi in the treatment room",
@@ -147,7 +147,7 @@ export const team: PagesContent["team"] = {
       quote:
         "Straightening teeth is a long road. I make sure every check is short and every step makes sense.",
       bio: "Dr. Bennani plans braces and clear aligners for children, teens and adults. He shows each patient their plan on screen and keeps parents in the loop at every visit.",
-      trainedAt: "[Faculty, specialty in orthodontics]",
+      trainedAt: "Faculty of Dental Medicine, Casablanca, specialty in orthodontics",
       photo: photoSlot(
         "/images/team/youssef-bennani-plan",
         "Dr. Bennani reading a patient file by the chair",
@@ -332,15 +332,18 @@ export const clinic: PagesContent["clinic"] = {
   gettingHere: {
     headline: { before: "Getting ", accent: "here", after: "" },
     rows: [
-      { label: "By taxi", text: "Ask for [landmark]. Petit taxis stop right at the door." },
-      { label: "By bus", text: "Lines [X] and [Y], stop [name], 3 minutes on foot." },
+      {
+        label: "By taxi",
+        text: "Ask for Boulevard Pasteur, near Place de France. Petit taxis stop right at the door.",
+      },
+      { label: "By bus", text: "Lines 2 and 13, stop Place de France, 3 minutes on foot." },
       {
         label: "By car",
-        text: "Paid parking [name], 2 minutes away. Street parking is rare at midday.",
+        text: "Paid parking at Place de France, 2 minutes away. Street parking is rare at midday.",
       },
       {
         label: "Access",
-        text: "First floor, [lift / stairs only]. Call us before you come and we'll help.",
+        text: "First floor, with a lift. Call us before you come and we'll help.",
       },
     ],
     openMap: "Open in Maps",

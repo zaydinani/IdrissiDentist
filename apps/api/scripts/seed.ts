@@ -357,7 +357,7 @@ async function seed(opts: { reset: boolean }) {
     endDate: addDays(conf, 2),
     practitionerId: "youssef-bennani",
     kind: "away",
-    reason: "Conference [placeholder]",
+    reason: "Dental conference in Rabat",
   });
   await prisma.closure.createMany({ data: closures });
   const closedDays = new Set(
@@ -885,7 +885,7 @@ async function seed(opts: { reset: boolean }) {
       {
         fullName: "Salma Tazi",
         phone: "+212633187405",
-        email: "salma.t@[email]",
+        email: "salma.t@mail.test",
         topic: "children",
         locale: "en",
         createdAt: ago(40),
@@ -910,7 +910,7 @@ async function seed(opts: { reset: boolean }) {
       {
         fullName: "Marc Dubois",
         phone: "+33612345678",
-        email: "marc.d@[email]",
+        email: "marc.d@mail.test",
         topic: "question",
         locale: "fr",
         status: "read",

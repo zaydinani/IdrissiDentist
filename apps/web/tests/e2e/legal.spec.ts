@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { brand } from "../../src/brand.config";
 
 let ipCounter = 0;
 
@@ -34,9 +35,15 @@ async function seriousAxe(page: Page) {
 }
 
 test.describe("legal", () => {
-  test("shows the template notice and a working table of contents", async ({ page }) => {
+  test("follows the template-notice switch and has a working table of contents", async ({
+    page,
+  }) => {
     await page.goto("/en/legal");
-    await expect(page.getByRole("note")).toContainText("Template text.");
+    if (brand.features.showTemplateNotices) {
+      await expect(page.getByRole("note")).toContainText("Template text.");
+    } else {
+      await expect(page.getByText("Template text.")).toHaveCount(0);
+    }
     const toc = page.getByRole("navigation", { name: "On this page" });
     await expect(toc.getByRole("listitem")).toHaveCount(4);
     await toc.getByRole("link", { name: /Booking terms/ }).click();
@@ -51,7 +58,12 @@ test.describe("legal", () => {
 test.describe("privacy", () => {
   test("statistics are off by default and switch with the banner's cookie", async ({ page }) => {
     await page.goto("/en/privacy");
-    await expect(page.getByRole("note")).toContainText("CNDP");
+    // The template notice (it names the CNDP declaration) follows the brand switch.
+    if (brand.features.showTemplateNotices) {
+      await expect(page.getByRole("note")).toContainText("CNDP");
+    } else {
+      await expect(page.getByText("Template text.")).toHaveCount(0);
+    }
     const stats = page.getByRole("switch", { name: "Statistics" });
     await expect(stats).not.toBeChecked();
     await expect(page.getByRole("switch", { name: "Essential" })).toBeChecked();

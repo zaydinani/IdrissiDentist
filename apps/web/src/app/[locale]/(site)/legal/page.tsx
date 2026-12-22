@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/brand.config";
+import { brand, type Locale } from "@/brand.config";
 import { getContent } from "@/lib/data/content";
 import { Link } from "@/lib/i18n/navigation";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -62,11 +62,13 @@ export default async function LegalPage({ params }: PageProps<"/[locale]/legal">
         size="displayXl"
         aside={<p className={styles.legalUpdated}>{c.updated}</p>}
       />
-      <Section spacing="none">
-        <TemplateNotice label={c.notice.label} className={styles.legalNotice}>
-          {c.notice.text}
-        </TemplateNotice>
-      </Section>
+      {brand.features.showTemplateNotices && (
+        <Section spacing="none">
+          <TemplateNotice label={c.notice.label} className={styles.legalNotice}>
+            {c.notice.text}
+          </TemplateNotice>
+        </Section>
+      )}
 
       <Section spacing="none" className={styles.legalBody}>
         <div className={styles.legalGrid}>
