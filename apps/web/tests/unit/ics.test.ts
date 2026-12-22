@@ -7,7 +7,7 @@ describe("buildIcs", () => {
     startsAt: "2026-12-21T10:30:00.000Z",
     endsAt: "2026-12-21T11:00:00.000Z",
     title: "Check-up, Dr. Idrissi",
-    location: "[Street address]; first floor",
+    location: "48, Boulevard Pasteur; first floor",
     stamp: new Date("2026-12-18T09:00:00Z"),
   });
 
@@ -20,7 +20,7 @@ describe("buildIcs", () => {
 
   it("escapes text values", () => {
     expect(ics).toContain("SUMMARY:Check-up\\, Dr. Idrissi");
-    expect(ics).toContain("LOCATION:[Street address]\\; first floor");
+    expect(ics).toContain("LOCATION:48\\, Boulevard Pasteur\\; first floor");
     expect(escapeIcsText("a\nb")).toBe("a\\nb");
   });
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/brand.config";
+import { brand, type Locale } from "@/brand.config";
 import { getContent } from "@/lib/data/content";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Section } from "@/components/layout/Section/Section";
@@ -42,11 +42,13 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
         size="displayXl"
         aside={<p className={styles.privacySide}>{c.side}</p>}
       />
-      <Section spacing="none">
-        <TemplateNotice label={c.notice.label} className={styles.privacyNotice}>
-          {c.notice.text}
-        </TemplateNotice>
-      </Section>
+      {brand.features.showTemplateNotices && (
+        <Section spacing="none">
+          <TemplateNotice label={c.notice.label} className={styles.privacyNotice}>
+            {c.notice.text}
+          </TemplateNotice>
+        </Section>
+      )}
 
       <Section spacing="none" className={styles.privacyCards}>
         <FactGrid items={c.cards} columns={3} tone="split" italicTitles headingLevel={2} />

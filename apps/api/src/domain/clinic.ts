@@ -14,11 +14,11 @@ export type Db = PrismaClient | Prisma.TransactionClient;
 export const DEFAULT_SETTINGS: ClinicSettings = {
   clinic: {
     name: "Cabinet Dentaire Dr. Idrissi",
-    address: "[Street address], first floor, Tangier",
-    phone: "+212 5 39 00 00 00",
-    whatsapp: "+212 6 00 00 00 00",
-    email: "hello@[domain]",
-    instagram: "instagram.com/[account]",
+    address: "48, Boulevard Pasteur, 1st floor, 90000 Tangier",
+    phone: "+212 5 39 94 27 18",
+    whatsapp: "+212 6 61 48 30 25",
+    email: "contact@cabinet-idrissi.ma",
+    instagram: "",
   },
   showBeforeAfter: true,
   showTestimonials: true,

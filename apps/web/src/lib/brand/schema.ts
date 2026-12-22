@@ -45,6 +45,7 @@ export const brandSchema = z.object({
     showBeforeAfter: z.boolean(),
     showTestimonials: z.boolean(),
     introLoader: z.boolean(),
+    showTemplateNotices: z.boolean(),
   }),
   social: z.object({
     facebook: z.string().nullable(),

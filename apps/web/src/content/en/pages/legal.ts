@@ -7,38 +7,44 @@ export const legal: PagesContent["legal"] = {
       "Legal notice, terms of use, booking terms and accessibility statement for the website of Cabinet Dentaire Dr. Idrissi, Tangier.",
   },
   headline: { before: "Legal notice\n& ", accent: "terms", after: "" },
-  updated: "Last updated: [date]",
+  updated: "Last updated: 1 December 2026",
   notice: {
     label: "Template text.",
-    text: "Everything in [brackets] must be completed, and the whole page reviewed by a lawyer in Morocco before the site goes live.",
+    text: "Every clinic detail on this page must be checked, and the whole page reviewed by a lawyer in Morocco before the site goes live.",
   },
   tocLabel: "On this page",
   privacyLink: "Privacy & cookies",
   notice01: {
     title: "Legal notice",
     rows: [
-      { label: "Practice", text: "Cabinet Dentaire Dr. [Full name]" },
-      { label: "Address", text: "[Street address], [postcode] Tangier, Morocco" },
+      { label: "Practice", text: "Cabinet Dentaire Dr. Salma Idrissi" },
+      { label: "Address", text: "48, Boulevard Pasteur, 1st floor, 90000 Tangier, Morocco" },
       {
         label: "Professional registration",
-        text: "Ordre National des Médecins Dentistes, no. [number]",
+        text: "Ordre National des Médecins Dentistes, no. 2147",
       },
-      { label: "Business identifiers", text: "ICE [number] · IF [number] · Patente [number]" },
-      { label: "Publication director", text: "Dr. [Full name]" },
-      { label: "Contact", text: "+212 [phone] · hello@[domain]" },
-      { label: "Hosting", text: "[Host name, address]" },
+      {
+        label: "Business identifiers",
+        text: "ICE 002847315000062 · IF 40215837 · Patente 50417286",
+      },
+      { label: "Publication director", text: "Dr. Salma Idrissi" },
+      { label: "Contact", text: "+212 5 39 94 27 18 · contact@cabinet-idrissi.ma" },
+      {
+        label: "Hosting",
+        text: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States",
+      },
     ],
     note: "This website gives general information about the practice and lets patients book appointments. In line with the dentists' code of ethics, it contains no advertising and no prices.",
   },
   terms: {
     title: "Terms of use",
-    intro: "By using this website, you accept these terms. [Adapt to your practice.]",
+    intro: "By using this website, you accept these terms.",
     items: [
       "The information on this site is general. It is not a diagnosis and does not replace a consultation.",
-      "Texts, photos and the logo belong to [owner]. Please don't copy them without permission.",
+      "Texts, photos and the logo belong to Cabinet Dentaire Dr. Salma Idrissi. Please don't copy them without permission.",
       "We try to keep the site accurate and available, but can't guarantee it is always error-free.",
       "Links to other websites are given for convenience. We are not responsible for their content.",
-      "These terms follow Moroccan law. [Competent court: Tangier.]",
+      "These terms follow Moroccan law. The courts of Tangier are competent.",
     ],
   },
   booking: {
@@ -54,16 +60,16 @@ export const legal: PagesContent["legal"] = {
         text: "You pay at the clinic, after the cost has been explained.",
       },
       {
-        value: "[15] min",
-        text: "If you're more than [15] minutes late, we may need to move your visit.",
+        value: "15 min",
+        text: "If you're more than 15 minutes late, we may need to move your visit.",
       },
     ],
-    note: "Missed appointments without notice: [your rule, for example “after two missed visits, we may ask you to book by phone”]. Emergencies are handled by phone, not through online booking.",
+    note: "Missed appointments without notice: after two missed visits, we may ask you to book by phone. Emergencies are handled by phone, not through online booking.",
   },
   accessibility: {
     title: "Accessibility",
     text: "We want everyone to be able to use this site. It is built to follow the WCAG 2.1 AA guidelines: readable contrast, keyboard navigation, text alternatives for images, and right-to-left Arabic.",
-    note: "At the clinic: [first floor, lift / stairs only]. If something on the site or at the clinic is hard for you to use, tell us at hello@[domain] or +212 [phone] and we'll help.",
+    note: "At the clinic: first floor, with a lift. If something on the site or at the clinic is hard for you to use, tell us at contact@cabinet-idrissi.ma or +212 5 39 94 27 18 and we'll help.",
   },
 };
 
@@ -74,10 +80,10 @@ export const privacy: PagesContent["privacy"] = {
       "What data the clinic collects, why, for how long and who sees it. Your rights under law 09-08, cookie settings and a data request form.",
   },
   headline: { before: "Your data,\n", accent: "kept close.", after: "" },
-  side: "We collect only what we need to book and care for you. We never sell it. Last updated: [date].",
+  side: "We collect only what we need to book and care for you. We never sell it. Last updated: 1 December 2026.",
   notice: {
     label: "Template text.",
-    text: "Complete the [brackets], declare the processing to the CNDP (law 09-08), and have the page reviewed before going live.",
+    text: "Check every detail, declare the processing to the CNDP (law 09-08), and have the page reviewed before going live.",
   },
   cards: [
     {
@@ -90,11 +96,11 @@ export const privacy: PagesContent["privacy"] = {
     },
     {
       title: "How long",
-      text: "Booking details: [24 months] after your last visit. Dental records: as long as the law requires [period].",
+      text: "Booking details: 24 months after your last visit. Dental records: as long as Moroccan law requires for medical records.",
     },
     {
       title: "Who sees it",
-      text: "Our team only, plus our booking and messaging providers [names], who act on our instructions.",
+      text: "Our team only, plus our hosting provider (Vercel) and our email provider (Resend), who act on our instructions.",
     },
     {
       title: "Your rights",
@@ -102,7 +108,7 @@ export const privacy: PagesContent["privacy"] = {
     },
     {
       title: "Security",
-      text: "Encrypted connections, access limited by role, and regular backups. CNDP declaration no. [number].",
+      text: "Encrypted connections, access limited by role, and regular backups. CNDP declaration no. D-GC-318/2025.",
     },
   ],
   cookies: {
@@ -125,7 +131,7 @@ export const privacy: PagesContent["privacy"] = {
       {
         id: "statistics",
         type: "Statistics",
-        purpose: "Counts visits anonymously so we can improve the site. [Tool name]",
+        purpose: "Counts visits anonymously so we can improve the site (Plausible Analytics).",
         duration: "13 months",
       },
     ],
@@ -135,7 +141,7 @@ export const privacy: PagesContent["privacy"] = {
   request: {
     eyebrow: "Data request",
     headline: { before: "Ask about\n", accent: "your data.", after: "" },
-    text: "We reply within [30] days. We may ask you to confirm who you are at the clinic before sharing a dental record.",
+    text: "We reply within 30 days. We may ask you to confirm who you are at the clinic before sharing a dental record.",
     kindLabel: "What would you like to do?",
     kinds: {
       access: "See my data",
@@ -154,6 +160,6 @@ export const privacy: PagesContent["privacy"] = {
     submit: "Send my request",
     sending: "Sending…",
     successTitle: "Request received",
-    successText: "Your reference is {reference}. We reply within [30] days, by phone or email.",
+    successText: "Your reference is {reference}. We reply within 30 days, by phone or email.",
   },
 };

@@ -5,6 +5,13 @@ versions follow semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- Demo clinic details: every `[bracketed]` placeholder now holds a believable Tangier detail
+  (address, phones, email, registration numbers, CNDP number, transport, retention periods),
+  so the demo reads like a real clinic. The legal and privacy template notices are behind the
+  new `features.showTemplateNotices` switch (off in the demo).
+
 ### Added
 
 - Clinic API (`apps/api`): Express + Prisma + Postgres 16. Staff sign-in with argon2id
