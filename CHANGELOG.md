@@ -7,6 +7,19 @@ versions follow semantic versioning.
 
 ### Added
 
+- Real backend round: the API now serves REST under `/api/v1` with one error shape
+  (`{ error: { code, message, fields? } }`, refusals as 409), new public endpoints
+  (`/status`, `/services`, `/practitioners`, `/settings`, `/availability/days|times`,
+  `/appointments/:token/reschedule` and `/ics`) and `docs/api.md`.
+- Patient emails (booking received, confirmed, moved, cancelled) and invites in EN/FR/AR through
+  an outbox written in the same transaction, sent by `npm run jobs -- outbox` with retries.
+  Visit actions in the dashboard return a pre-filled WhatsApp link in the patient's language.
+- Two-step codes are accepted once; the database refuses overlapping open visits per dentist
+  (exclusion constraint) behind the booking lock.
+- `npm run dev` starts the API and the website together; `api:test`; `apps/api/Dockerfile`.
+- API tests for security headers, CORS, body size, rate limits, log masking, code reuse,
+  10 parallel bookings, the outbox and the public endpoints (97 tests).
+
 - More life in the motion: arches swing with the scroll and wobble back like soft rubber
   (a spring, transform only), and wobble when hovered or tapped; their entrance wiggle is
   bigger. The home team list slides the new photo in over the old one and a clay marker

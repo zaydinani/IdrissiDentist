@@ -6,7 +6,7 @@ import { pinoHttp } from "pino-http";
 import type { z } from "zod";
 import { csrfGuard, loadSession } from "./auth/session";
 import { env } from "./env";
-import { HttpError } from "./lib/core";
+import { AppError, db, errorBody } from "./lib/core";
 import { logger } from "./lib/logger";
 import { adminRouter } from "./routes/admin";
 import { authRouter } from "./routes/auth";
@@ -22,7 +22,7 @@ export function parse<S extends z.ZodType>(schema: S, data: unknown): z.infer<S>
     fields[key] ??=
       issue.message.length < 40 && /^[a-zA-Z]+$/.test(issue.message) ? issue.message : "invalid";
   }
-  throw new HttpError(400, "invalid", { fields });
+  throw new AppError(400, "invalid", { fields });
 }
 
 /** Client IP: the web app's server forwards the visitor's address only on /public calls it signs. */
@@ -30,7 +30,7 @@ export function clientIp(req: Request): string | undefined {
   return req.ip ?? undefined;
 }
 
-export function createApp() {
+export function createApp(opts: { rateLimits?: boolean } = {}) {
   const app = express();
   app.disable("x-powered-by");
   // One proxy hop (the web app or a load balancer) may set X-Forwarded-For.
@@ -69,45 +69,61 @@ export function createApp() {
     }
     next();
   });
-  app.use(express.json({ limit: "64kb" }));
+  app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
 
-  app.get("/health", (_req, res) => {
-    res.json({ ok: true });
-  });
+  // App and database. Used by the Docker health check and uptime monitors.
+  const health: express.RequestHandler = async (_req, res) => {
+    try {
+      await db().$queryRaw`SELECT 1`;
+      res.json({ ok: true, db: "up" });
+    } catch {
+      res.status(503).json({ ok: false, db: "down" });
+    }
+  };
+  app.get("/health", health);
 
   // Only routes that try a password, code or invite count: session checks (/auth/me) happen on
   // every dashboard page and all come from the website's server.
   const authLimiter = rateLimit({
     windowMs: 10 * 60_000,
-    limit: env().NODE_ENV === "test" ? 1000 : env().AUTH_RATE_LIMIT,
+    // Tests hit the same routes hundreds of times; the rate-limit test turns limits back on.
+    limit: env().NODE_ENV === "test" && !opts.rateLimits ? 1000 : env().AUTH_RATE_LIMIT,
     skip: (req) => req.method === "GET" && req.path === "/me",
     standardHeaders: "draft-8",
     legacyHeaders: false,
-    handler: (_req, _res, next) => next(new HttpError(429, "tooManyRequests")),
+    handler: (_req, _res, next) => next(new AppError(429, "tooManyRequests")),
   });
 
-  app.use("/public", publicRouter());
-  app.use("/auth", (req, res, next) =>
+  // Versioned REST API (docs/api.md).
+  const v1 = express.Router();
+  v1.get("/health", health);
+  v1.use("/public", publicRouter({ rateLimits: opts.rateLimits }));
+  v1.use("/auth", (req, res, next) =>
     req.path === "/logout" ? next() : authLimiter(req, res, next),
   );
-  app.use("/auth", loadSession, csrfGuard, authRouter());
-  app.use("/admin", loadSession, csrfGuard, adminRouter());
+  v1.use("/auth", loadSession, csrfGuard, authRouter());
+  v1.use("/admin", loadSession, csrfGuard, adminRouter());
+  app.use("/api/v1", v1);
 
-  app.use((_req, _res, next) => next(new HttpError(404, "notFound")));
+  app.use((_req, _res, next) => next(new AppError(404, "notFound")));
 
   const onError: ErrorRequestHandler = (err, req, res, _next) => {
-    if (err instanceof HttpError) {
-      res.status(err.status).json({ error: err.code, ...(err.details ?? {}) });
+    if (err instanceof AppError) {
+      res.status(err.status).json(errorBody(err.code, err.safeMessage, err.details));
       return;
     }
-    if (err?.type === "entity.parse.failed" || err?.type === "entity.too.large") {
-      res.status(400).json({ error: "invalid" });
+    if (err?.type === "entity.too.large") {
+      res.status(413).json(errorBody("tooLarge", "The request is too large."));
+      return;
+    }
+    if (err?.type === "entity.parse.failed") {
+      res.status(400).json(errorBody("invalid", "The request body is not valid JSON."));
       return;
     }
     req.log?.error({ err }, "Unhandled error");
     // Never a stack trace or an internal message to the client.
-    res.status(500).json({ error: "serverError" });
+    res.status(500).json(errorBody("serverError", "Something went wrong."));
   };
   app.use(onError);
   return app;

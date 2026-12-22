@@ -3,7 +3,7 @@ import { getRepository } from "@/lib/data";
 import { getContent } from "@/lib/data/content";
 import { localeSchema } from "@/lib/data/schemas/common";
 import { tokenSchema } from "@/lib/booking/view";
-import { buildIcs } from "@/lib/utils/ics";
+import { buildIcs } from "@template-dental/shared/ics";
 
 const HEADERS = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
 

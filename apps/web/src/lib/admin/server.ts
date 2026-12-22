@@ -4,7 +4,7 @@ import type { StaffUser } from "@template-dental/shared/schemas/admin";
 import type { Locale } from "@/brand.config";
 
 /** apps/api address for server-side calls (the browser uses the /api rewrites instead). */
-export const apiBase = (process.env.API_URL ?? "http://127.0.0.1:4000").replace(/\/$/, "");
+export const apiBase = `${(process.env.API_URL ?? "http://127.0.0.1:4000").replace(/\/$/, "")}/api/v1`;
 
 export class ApiUnavailableError extends Error {}
 

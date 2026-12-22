@@ -45,7 +45,7 @@ const SITE_REVALIDATE_SECONDS = 30;
  * web app's content, matched by id, so the site reads the same in both modes.
  */
 export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Repository {
-  const root = `${baseUrl.replace(/\/$/, "")}/public`;
+  const root = `${baseUrl.replace(/\/$/, "")}/api/v1/public`;
 
   async function call<T>(
     path: string,
@@ -65,8 +65,12 @@ export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Re
         : { next: { revalidate: SITE_REVALIDATE_SECONDS } }),
     });
     if (res.status === 404) throw new NotFound();
-    if (!res.ok)
-      throw new Error(`Clinic API ${init.method ?? "GET"} ${path} answered ${res.status}`);
+    if (!res.ok) {
+      const body = (await res.json().catch(() => null)) as {
+        error?: { code?: string; alternatives?: unknown };
+      } | null;
+      throw new ApiError(res.status, body?.error?.code ?? "failed", body?.error ?? {});
+    }
     return (await res.json()) as T;
   }
 
@@ -129,6 +133,9 @@ export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Re
       });
     } catch (e) {
       if (e instanceof NotFound) return { ok: false, reason: "notFound" };
+      // Business refusals (too late to change online, time taken) come back as 409.
+      if (e instanceof ApiError && e.status === 409)
+        return { ok: false, reason: e.code } as ChangeResult;
       throw e;
     }
   };
@@ -191,7 +198,7 @@ export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Re
 
     async getMonthAvailability({ serviceId, practitionerId, month }) {
       const q = new URLSearchParams({ serviceId, practitionerId, month });
-      return call(`/month?${q}`, { fresh: true });
+      return call(`/availability/days?${q}`, { fresh: true });
     },
     async getSlots({ serviceId, practitionerId, date, includeTaken = false }) {
       const q = new URLSearchParams({
@@ -200,15 +207,28 @@ export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Re
         date,
         includeTaken: includeTaken ? "1" : "0",
       });
-      return call(`/slots?${q}`, { fresh: true });
+      return call(`/availability/times?${q}`, { fresh: true });
     },
     async getNextFreeDays({ count, serviceId = "check-ups", practitionerId = "any" }) {
       const q = new URLSearchParams({ count: String(count), serviceId, practitionerId });
-      return call(`/next-free?${q}`);
+      return call(`/availability/next?${q}`);
     },
 
     async createBooking(input, locale) {
-      return call<BookingResult>("/bookings", { method: "POST", body: { ...input, locale } });
+      try {
+        return await call<BookingResult>("/bookings", {
+          method: "POST",
+          body: { ...input, locale },
+        });
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 409)
+          return {
+            ok: false,
+            reason: e.code,
+            alternatives: (e.details.alternatives as never) ?? [],
+          } as BookingResult;
+        throw e;
+      }
     },
     async getAppointmentByToken(token, locale) {
       try {
@@ -228,7 +248,7 @@ export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Re
       );
     },
     async rescheduleByToken(token, startsAt, locale) {
-      return change(`/appointments/${encodeURIComponent(token)}/move`, { startsAt }, locale);
+      return change(`/appointments/${encodeURIComponent(token)}/reschedule`, { startsAt }, locale);
     },
 
     createMessage: (input) => submit("/messages", input),
@@ -258,3 +278,13 @@ export function createApiRepo({ baseUrl, secret, clientIp }: ApiRepoOptions): Re
 }
 
 class NotFound extends Error {}
+
+class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    readonly details: Record<string, unknown>,
+  ) {
+    super(`Clinic API answered ${status} ${code}`);
+  }
+}

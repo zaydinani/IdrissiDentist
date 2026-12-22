@@ -114,7 +114,10 @@ apps/web/tests/{unit,e2e,admin}   apps/web/scripts/   apps/web/public/ (WebP onl
 apps/api/{prisma,src/{routes,domain,auth,lib},scripts,tests}   packages/shared/src/
 ```
 
-Dashboard decisions: `docs/decisions-dashboard.md`. Backend LATER list: `docs/finalBE.md`.
+Dashboard decisions: `docs/decisions-dashboard.md`. Backend decisions: `docs/decisions-backend.md`.
+API reference: `docs/api.md` (REST under `/api/v1`, one error shape `{ error: { code, message } }`).
+Backend MUST/SHOULD/LATER list: `docs/finalBE.md`. Patient messages go through the outbox
+(`apps/api/src/lib/outbox.ts`) in the same transaction as the change, never sent inside a request.
 
 Data rules: components never import JSON, seeds or a DB. They call `getRepository()`
 (`lib/data`), which returns `demoRepo` or `apiRepo` (`DATA_SOURCE=demo|api`). Dashboard

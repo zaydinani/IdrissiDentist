@@ -11,7 +11,9 @@ import { addDays, toClinicDate } from "@template-dental/shared/dates";
 import { blocksTime, canTransition } from "@template-dental/shared/status";
 import type { Actor } from "../lib/audit";
 import { audit } from "../lib/audit";
-import { HttpError, db, now, randomToken, sha256 } from "../lib/core";
+import { AppError, db, now, randomToken, sha256 } from "../lib/core";
+import { notifyVisit } from "../lib/outbox";
+import { env } from "../env";
 import { availabilityContext, getServiceRow, getSettings, ruleService, type Db } from "./clinic";
 
 type Tx = Prisma.TransactionClient;
@@ -22,13 +24,20 @@ type Tx = Prisma.TransactionClient;
  * booking, so two people can't take the same time (tested with parallel requests).
  */
 export async function withBookingLock<T>(fn: (tx: Tx) => Promise<T>): Promise<T> {
-  return db().$transaction(
-    async (tx) => {
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('idrissi-bookings'))`;
-      return fn(tx);
-    },
-    { timeout: 15_000, maxWait: 10_000 },
-  );
+  try {
+    return await db().$transaction(
+      async (tx) => {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('idrissi-bookings'))`;
+        return fn(tx);
+      },
+      { timeout: 15_000, maxWait: 10_000 },
+    );
+  } catch (e) {
+    // The database's own overlap guard (exclusion constraint) behind the lock.
+    if (e instanceof Error && e.message.includes("Appointment_no_overlap"))
+      throw new AppError(409, "slotTaken");
+    throw e;
+  }
 }
 
 async function nextReference(tx: Tx, at: Date): Promise<string> {
@@ -221,6 +230,15 @@ async function insertAppointment(
       actorLabel: b.actor.label,
     },
   });
+  const service = await tx.service.findUniqueOrThrow({ where: { id: b.serviceId } });
+  await notifyVisit(
+    tx,
+    { ...appointment, patient, service },
+    b.source === "online" ? "booking_received" : "confirmed",
+    b.source === "online"
+      ? { manageUrl: `${env().PUBLIC_SITE_URL}/${b.reminderLocale}/appointment/${token}` }
+      : {},
+  );
   await audit(
     b.actor,
     b.source === "online" ? "booking.online" : "booking.phone",
@@ -249,14 +267,17 @@ export async function changeStatus(
   opts: { reason?: string | undefined; scopePractitionerId?: string | undefined; client?: Db } = {},
 ): Promise<Appointment> {
   return db().$transaction(async (tx) => {
-    const appt = await tx.appointment.findUnique({ where: { id }, include: { patient: true } });
+    const appt = await tx.appointment.findUnique({
+      where: { id },
+      include: { patient: true, service: true },
+    });
     if (!appt || (opts.scopePractitionerId && appt.practitionerId !== opts.scopePractitionerId)) {
-      throw new HttpError(404, "notFound");
+      throw new AppError(404, "notFound");
     }
     if (!canTransition(appt.status, to)) {
-      throw new HttpError(409, "badTransition", { from: appt.status, to });
+      throw new AppError(409, "badTransition", { from: appt.status, to });
     }
-    if (to === "cancelled" && !opts.reason) throw new HttpError(400, "reasonRequired");
+    if (to === "cancelled" && !opts.reason) throw new AppError(400, "reasonRequired");
     const updated = await tx.appointment.update({
       where: { id },
       data: { status: to, ...(to === "cancelled" ? { cancelReason: opts.reason ?? null } : {}) },
@@ -283,6 +304,7 @@ export async function changeStatus(
       },
       tx,
     );
+    if (to === "confirmed" || to === "cancelled") await notifyVisit(tx, appt, to);
     return updated;
   });
 }
@@ -352,6 +374,7 @@ export async function moveAppointment(
       { patient: appt.patient.fullName, ...data },
       tx,
     );
+    await notifyVisit(tx, { ...appt, startsAt }, "moved");
     return { ok: true, appointment: updated } as const;
   });
 }

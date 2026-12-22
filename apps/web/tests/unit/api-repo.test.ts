@@ -72,7 +72,7 @@ describe("apiRepo", () => {
     const calls = stub(() => ({ body: site }));
     await repo().getSiteSettings();
     const headers = calls[0]!.init.headers as Record<string, string>;
-    expect(calls[0]!.url).toBe("http://api.test/public/site");
+    expect(calls[0]!.url).toBe("http://api.test/api/v1/public/site");
     expect(headers["x-api-key"]).toBe("s3cret");
     expect(headers["x-client-ip"]).toBe("203.0.113.9");
   });
@@ -115,18 +115,21 @@ describe("apiRepo", () => {
     const calls = stub(() => ({ body: [] }));
     await repo().getSlots({ serviceId: "fillings", practitionerId: "any", date: "2027-01-04" });
     expect(calls[0]!.url).toBe(
-      "http://api.test/public/slots?serviceId=fillings&practitionerId=any&date=2027-01-04&includeTaken=0",
+      "http://api.test/api/v1/public/availability/times?serviceId=fillings&practitionerId=any&date=2027-01-04&includeTaken=0",
     );
     expect(calls[0]!.init.cache).toBe("no-store");
   });
 
   it("posts bookings with the locale and never caches them", async () => {
-    const calls = stub(() => ({ body: { ok: false, reason: "slotTaken", alternatives: [] } }));
+    const calls = stub(() => ({
+      status: 409,
+      body: { error: { code: "slotTaken", message: "Taken", alternatives: [] } },
+    }));
     const result = await repo().createBooking(
       { serviceId: "check-ups" } as Parameters<ReturnType<typeof repo>["createBooking"]>[0],
       "ar",
     );
-    expect(result.ok).toBe(false);
+    expect(result).toEqual({ ok: false, reason: "slotTaken", alternatives: [] });
     expect(calls[0]!.init.method).toBe("POST");
     expect(JSON.parse(String(calls[0]!.init.body))).toMatchObject({
       serviceId: "check-ups",
@@ -135,12 +138,20 @@ describe("apiRepo", () => {
   });
 
   it("turns an unknown token into null and a failed change into notFound", async () => {
-    stub(() => ({ status: 404, body: { error: "notFound" } }));
+    stub(() => ({ status: 404, body: { error: { code: "notFound", message: "Not found" } } }));
     const r = repo();
     expect(await r.getAppointmentByToken("nope", "en")).toBeNull();
     expect(await r.cancelByToken("nope", undefined, "en")).toEqual({
       ok: false,
       reason: "notFound",
+    });
+  });
+
+  it("passes the API's reason through when a manage-link change is refused", async () => {
+    stub(() => ({ status: 409, body: { error: { code: "tooLate", message: "Too late" } } }));
+    expect(await repo().cancelByToken("tok-0123456789abcdef", undefined, "en")).toEqual({
+      ok: false,
+      reason: "tooLate",
     });
   });
 

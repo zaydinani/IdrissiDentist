@@ -15,6 +15,7 @@ booking, in English, French and Arabic (RTL). The clinic is fictional (a case st
 | 6    | Every other public page (care, team, visit, FAQ, contact, booking, manage, legal, privacy, 404, 500) | done  |
 | 6b   | Photos + motion round (photos, live opening status, motion everywhere, extras)                       | done  |
 | 7    | Staff dashboard (`/[locale]/admin`, 14 screens, EN/FR/AR) + clinic API (`apps/api`)                  | done  |
+| 8    | Real backend: REST `/api/v1`, outbox emails EN/FR/AR, single-use 2FA codes, overlap guard, jobs      | done  |
 
 Full status and next steps: `docs/project-status.md`. Decisions: `docs/decisions.md`. Review screenshots: `npm run screenshots -w apps/web` (server on
 port 3100) writes 360/768/1440 × light/dark × LTR/RTL captures to `apps/web/screenshots/`.
@@ -27,7 +28,7 @@ Needs Node 22.12+ (`.nvmrc`).
 
 ```bash
 npm run setup     # first time: npm ci, .env.local, Playwright browser
-npm run dev       # http://localhost:3000 → redirects to /en
+npm run dev:web   # http://localhost:3000 → redirects to /en
 ```
 
 **Website + dashboard + API.** Postgres 16 on port 5433 (Docker if it runs, otherwise the
@@ -35,13 +36,23 @@ embedded copy), then the API on port 4000 and the site in API mode:
 
 ```bash
 cp apps/api/.env.example apps/api/.env     # dev values work as they are
-npm run db:up -w apps/api                  # start Postgres, create the databases
-npm run db:migrate -w apps/api && npm run db:reset-demo -w apps/api
-npm run dev -w apps/api                    # API on http://localhost:4000
+npm run db:up                              # start Postgres, create the databases
+npm run db:migrate && npm run db:reset-demo # schema + demo data around today
 # apps/web/.env.local: DATA_SOURCE=api, API_URL=http://127.0.0.1:4000,
 #                      API_SHARED_SECRET = the same value as in apps/api/.env
-npm run dev                                # site + dashboard on http://localhost:3000/en/admin
+npm run dev                                # API on :4000 + site and dashboard on :3000/en/admin
+npm run jobs                               # optional: send queued emails (outbox), reminders, retention
 ```
+
+API reference: `docs/api.md`. Backend decisions: `docs/decisions-backend.md`. What's left:
+`docs/finalBE.md`. With `DATA_SOURCE=demo` (the default) the website still runs on its in-memory
+data with no API at all.
+
+**Production environment variables.** API (`apps/api/.env.example` lists them all): `NODE_ENV=production`,
+`DATABASE_URL`, `WEB_ORIGIN`, `PUBLIC_SITE_URL`, `SESSION_SECRET` (32+ random characters),
+`TOTP_ENCRYPTION_KEY` (32 bytes, base64), `API_SHARED_SECRET`, `RESEND_API_KEY` + `MAIL_FROM`,
+`COOKIE_SECURE=true`, empty `CLOCK_NOW`. Website: `DATA_SOURCE=api`, `API_URL`, the same
+`API_SHARED_SECRET`, `NEXT_PUBLIC_SITE_URL`. Production refuses weak or default secrets.
 
 Demo logins (local demo data only, never in production):
 
@@ -59,19 +70,21 @@ The component kit is at `/en/kit` in dev (production: only with `ENABLE_KIT=true
 
 ## Scripts (run from the repo root)
 
-| Script                    | Does                                                                                                  |
-| ------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `npm run dev`             | Next dev server (Turbopack)                                                                           |
-| `npm run build` / `start` | Production build / serve                                                                              |
-| `npm run check`           | typegen + `tsc`, ESLint, SCSS rules, i18n parity, unit tests, Prettier. Must pass before every commit |
-| `npm run e2e`             | Playwright + axe tests for every page at 360 / 768 / 1440 (light/dark, EN/AR)                         |
-| `npm run test:api`        | API tests (vitest + supertest) on the real Postgres test database                                     |
-| `npm run e2e:admin`       | Dashboard Playwright + axe tests: API + site in API mode on their own database, pinned to a Tuesday   |
-| `npm run leaks`           | Fails on assistant names, filler text, example domains, template phones                               |
-| `npm run images`          | `apps/web/assets/originals/**` → WebP 640/960/1440/1920 in `public/images`                            |
-| `npm run credits`         | Rebuilds `apps/web/CREDITS` from `assets/credits.json`                                                |
-| `npm run build:release`   | check + leaks + no placeholders + translations complete + build                                       |
-| `npm run package`         | Zips the buyer package into `release/`                                                                |
+| Script                    | Does                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm run dev`             | API + website together (one terminal); `dev:web` for the website alone                                 |
+| `npm run build` / `start` | Production build / serve                                                                               |
+| `npm run check`           | typegen + `tsc`, ESLint, SCSS rules, i18n parity, unit tests, Prettier. Must pass before every commit  |
+| `npm run e2e`             | Playwright + axe tests for every page at 360 / 768 / 1440 (light/dark, EN/AR)                          |
+| `npm run api:test`        | API tests (vitest + supertest) on the real Postgres test database (`test:api` works too)               |
+| `npm run db:up`           | Postgres 16 on port 5433 (Docker, or the embedded copy); then `db:migrate`, `db:seed`, `db:reset-demo` |
+| `npm run jobs`            | Outbox, reminders and retention jobs; `npm run jobs -- outbox` runs one                                |
+| `npm run e2e:admin`       | Dashboard Playwright + axe tests: API + site in API mode on their own database, pinned to a Tuesday    |
+| `npm run leaks`           | Fails on assistant names, filler text, example domains, template phones                                |
+| `npm run images`          | `apps/web/assets/originals/**` → WebP 640/960/1440/1920 in `public/images`                             |
+| `npm run credits`         | Rebuilds `apps/web/CREDITS` from `assets/credits.json`                                                 |
+| `npm run build:release`   | check + leaks + no placeholders + translations complete + build                                        |
+| `npm run package`         | Zips the buyer package into `release/`                                                                 |
 
 ## Where things are
 

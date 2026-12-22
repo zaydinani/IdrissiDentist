@@ -1,11 +1,15 @@
 import { addDays, toClinicDate, zonedToUtc } from "@template-dental/shared/dates";
-import { getSettings, serviceName } from "./domain/clinic";
+import { getSettings } from "./domain/clinic";
 import { SYSTEM, audit } from "./lib/audit";
 import { db, now } from "./lib/core";
-import { whatsapp } from "./lib/notify";
+import { enqueue, sendDueOutbox, visitPayload } from "./lib/outbox";
 
 /**
- * Housekeeping, run once a day (`npm run jobs`, cron or a scheduler):
+ * Three jobs, each safe to run twice (`npm run jobs -- <name>`, cron or a scheduler):
+ * - retention (daily): the deletes and anonymising below;
+ * - reminders (hourly): builds the reminder queue and moves due reminders to the outbox;
+ * - outbox (every minute or two): sends what is due, with retries.
+ * Housekeeping details:
  * - messages are deleted 6 months after they were marked done;
  * - booking details older than the retention period (Settings) are anonymised;
  * - activity lines older than 12 months are purged (the only delete the log allows);
@@ -27,9 +31,26 @@ export interface JobsReport {
   auditLinesPurged: number;
   remindersQueued: number;
   remindersSent: number;
+  outboxSent: number;
+  outboxFailed: number;
 }
 
-export async function runJobs(): Promise<JobsReport> {
+export type JobName = "retention" | "reminders" | "outbox";
+export const JOB_NAMES: JobName[] = ["retention", "reminders", "outbox"];
+
+/** All three, in order (the demo and tests run them together). */
+export async function runJobs(only: JobName[] = JOB_NAMES): Promise<JobsReport> {
+  const retention = only.includes("retention")
+    ? await runRetention()
+    : { messagesRemoved: 0, patientsAnonymised: 0, auditLinesPurged: 0 };
+  const reminders = only.includes("reminders")
+    ? await runReminders()
+    : { remindersQueued: 0, remindersSent: 0 };
+  const outbox = only.includes("outbox") ? await sendDueOutbox() : { sent: 0, failed: 0 };
+  return { ...retention, ...reminders, outboxSent: outbox.sent, outboxFailed: outbox.failed };
+}
+
+export async function runRetention() {
   const settings = await getSettings();
 
   const messages = await db().message.deleteMany({
@@ -77,6 +98,15 @@ export async function runJobs(): Promise<JobsReport> {
   });
   if (purged.count > 0)
     await audit(SYSTEM, "jobs.auditPurged", "settings", null, { count: purged.count });
+  return {
+    messagesRemoved: messages.count,
+    patientsAnonymised: stale.length,
+    auditLinesPurged: purged.count,
+  };
+}
+
+export async function runReminders() {
+  const settings = await getSettings();
 
   // Reminder queue: 10:00 clinic time, one or two days before, per Settings.
   const today = toClinicDate(now());
@@ -101,6 +131,7 @@ export async function runJobs(): Promise<JobsReport> {
     }
   }
 
+  let sent = 0;
   const due = await db().notification.findMany({
     where: {
       sentAt: null,
@@ -111,22 +142,20 @@ export async function runJobs(): Promise<JobsReport> {
   });
   for (const n of due) {
     const a = n.appointment;
-    const when = new Intl.DateTimeFormat(
-      a.reminderLocale === "ar" ? "ar-MA" : a.reminderLocale === "fr" ? "fr-MA" : "en-GB",
-      {
-        timeZone: "Africa/Casablanca",
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        hour: "2-digit",
-        minute: "2-digit",
-      },
-    ).format(a.startsAt);
-    await whatsapp().send({
-      to: a.patient.phone,
-      text: `${settings.clinic.name}: ${serviceName(a.service, a.reminderLocale)}, ${when}.`,
+    // Claim first: a second runner sees sentAt set and skips it, so nothing goes out twice.
+    const claim = await db().notification.updateMany({
+      where: { id: n.id, sentAt: null },
+      data: { sentAt: now() },
     });
-    await db().notification.update({ where: { id: n.id }, data: { sentAt: now() } });
+    if (claim.count === 0) continue;
+    await enqueue(db(), {
+      channel: "whatsapp",
+      to: a.patient.phone,
+      template: "reminder",
+      locale: a.reminderLocale,
+      payload: await visitPayload(a),
+      appointmentId: a.id,
+    });
     await db().appointmentEvent.create({
       data: {
         at: now(),
@@ -136,13 +165,8 @@ export async function runJobs(): Promise<JobsReport> {
         actorLabel: "system",
       },
     });
+    sent++;
   }
 
-  return {
-    messagesRemoved: messages.count,
-    patientsAnonymised: stale.length,
-    auditLinesPurged: purged.count,
-    remindersQueued: queued,
-    remindersSent: due.length,
-  };
+  return { remindersQueued: queued, remindersSent: sent };
 }

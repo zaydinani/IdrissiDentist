@@ -42,12 +42,15 @@ export async function api<T = unknown>(
     const isJson = res.headers.get("content-type")?.includes("json");
     const payload = isJson ? ((await res.json()) as Record<string, unknown>) : null;
     if (res.ok) return { ok: true, status: res.status, data: payload as T, error: null };
+    // Errors: { error: { code, message, fields?, ...details } }. Details (attemptsLeft,
+    // clashing visits…) are handed to the screen as data.
+    const err = (payload?.error ?? null) as Record<string, unknown> | null;
     return {
       ok: false,
       status: res.status,
-      data: payload as T,
-      error: typeof payload?.error === "string" ? payload.error : `http${res.status}`,
-      ...(payload?.fields ? { fields: payload.fields as Record<string, string> } : {}),
+      data: err as T,
+      error: typeof err?.code === "string" ? err.code : `http${res.status}`,
+      ...(err?.fields ? { fields: err.fields as Record<string, string> } : {}),
     };
   } catch {
     return { ok: false, status: 0, data: null, error: "network" };

@@ -14,7 +14,7 @@ beforeAll(async () => {
   const ids: string[] = [];
   for (const date of [TODAY, addDays(TODAY, 1)])
     for (const time of times) {
-      const res = await desk.post("/admin/appointments", {
+      const res = await desk.post("/api/v1/admin/appointments", {
         serviceId: "check-ups",
         practitionerId: "salma-idrissi",
         startsAt: instant(date, time),
@@ -30,15 +30,18 @@ beforeAll(async () => {
   for (const [i, id] of ids.slice(6).entries())
     await db().appointment.update({
       where: { id },
-      data: { startsAt: new Date(instant(addDays(TODAY, -30 + i), "10:00")) },
+      data: {
+        startsAt: new Date(instant(addDays(TODAY, -30 + i), "10:00")),
+        endsAt: new Date(instant(addDays(TODAY, -30 + i), "10:30")),
+      },
     });
 });
 
 describe("appointments list order", () => {
   it("shows today and what's coming first, then the past from the most recent", async () => {
     const owner = await signIn("owner");
-    const p1 = await owner.get("/admin/appointments");
-    const p2 = await owner.get("/admin/appointments?page=2");
+    const p1 = await owner.get("/api/v1/admin/appointments");
+    const p2 = await owner.get("/api/v1/admin/appointments?page=2");
     expect(p1.body.total).toBe(16);
     const rows: Row[] = [...p1.body.items, ...p2.body.items];
     expect(p1.body.items).toHaveLength(PAGE_SIZE);

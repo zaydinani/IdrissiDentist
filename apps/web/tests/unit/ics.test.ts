@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildIcs, escapeIcsText } from "@/lib/utils/ics";
+import { buildIcs, escapeIcsText } from "@template-dental/shared/ics";
 
 describe("buildIcs", () => {
   const ics = buildIcs({
