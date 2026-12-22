@@ -1,5 +1,5 @@
 import type { PagesContent } from "@/lib/data/content-pages";
-import { photoSlot } from "@/lib/data/content-media";
+import { mapImage } from "@/lib/data/content-media";
 
 export const faq: PagesContent["faq"] = {
   meta: {
@@ -201,7 +201,9 @@ export const contact: PagesContent["contact"] = {
     text: "We keep time every day for emergencies.",
   },
   hoursTitle: "Opening hours",
-  map: photoSlot("/images/clinic/map", "Map of the clinic's street in central Tangier", "4:3"),
+  map: mapImage(
+    "Map of central Tangier with the clinic marked at Immeuble Al Andalous, Boulevard Pasteur, near Place de France",
+  ),
 };
 
 export const thankYou: PagesContent["thankYou"] = {

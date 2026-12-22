@@ -5,10 +5,15 @@ versions follow semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Clinic map: `npm run map` builds a warm-toned static map of the clinic street from
+  OpenStreetMap, with a clay pin and the OpenStreetMap credit. Shown on Clinic and Contact.
+
 ### Changed
 
 - Demo clinic details: every `[bracketed]` placeholder now holds a believable Tangier detail
-  (address, phones, email, registration numbers, CNDP number, transport, retention periods),
+  (Immeuble Al Andalous, 48 Boulevard Pasteur; phones, email, registration numbers, CNDP number, transport, retention periods),
   so the demo reads like a real clinic. The legal and privacy template notices are behind the
   new `features.showTemplateNotices` switch (off in the demo).
 

@@ -19,3 +19,20 @@ export function photoSlot(src: string, alt: string, ratio: Media["ratio"]): Medi
   const widths = (MEDIA_WIDTHS[src] ?? []) as Media["widths"];
   return { src, alt, width, height, ratio, placeholder: true, widths: [...widths] };
 }
+
+/**
+ * The static clinic map, built from OpenStreetMap by `npm run map` around `address.geo`.
+ * Not a placeholder: it follows the address in brand.config.ts, so re-running the script
+ * after changing the address is enough.
+ */
+export function mapImage(alt: string): Media {
+  return {
+    src: "/images/clinic/map",
+    alt,
+    width: 1440,
+    height: 1080,
+    ratio: "4:3",
+    placeholder: false,
+    widths: [640, 960, 1440],
+  };
+}

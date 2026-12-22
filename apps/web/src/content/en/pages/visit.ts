@@ -1,5 +1,5 @@
 import type { PagesContent } from "@/lib/data/content-pages";
-import { photoSlot } from "@/lib/data/content-media";
+import { mapImage, photoSlot } from "@/lib/data/content-media";
 
 export const emergencies: PagesContent["emergencies"] = {
   meta: {
@@ -334,7 +334,7 @@ export const clinic: PagesContent["clinic"] = {
     rows: [
       {
         label: "By taxi",
-        text: "Ask for Boulevard Pasteur, near Place de France. Petit taxis stop right at the door.",
+        text: "Ask for Immeuble Al Andalous on Boulevard Pasteur, near Place de France. Petit taxis stop right at the door.",
       },
       { label: "By bus", text: "Lines 2 and 13, stop Place de France, 3 minutes on foot." },
       {
@@ -349,7 +349,9 @@ export const clinic: PagesContent["clinic"] = {
     openMap: "Open in Maps",
     sendAddress: "Send me the address on WhatsApp",
     sendAddressMessage: "Hello, could you send me the clinic's address? ({address})",
-    map: photoSlot("/images/clinic/map", "Map of the clinic's street in central Tangier", "4:3"),
+    map: mapImage(
+      "Map of central Tangier with the clinic marked at Immeuble Al Andalous, Boulevard Pasteur, near Place de France",
+    ),
   },
   hours: {
     eyebrow: "Opening hours",

@@ -18,7 +18,10 @@ export const legal: PagesContent["legal"] = {
     title: "Legal notice",
     rows: [
       { label: "Practice", text: "Cabinet Dentaire Dr. Salma Idrissi" },
-      { label: "Address", text: "48, Boulevard Pasteur, 1st floor, 90000 Tangier, Morocco" },
+      {
+        label: "Address",
+        text: "Immeuble Al Andalous, 48 Boulevard Pasteur, 1st floor, 90000 Tangier, Morocco",
+      },
       {
         label: "Professional registration",
         text: "Ordre National des Médecins Dentistes, no. 2147",

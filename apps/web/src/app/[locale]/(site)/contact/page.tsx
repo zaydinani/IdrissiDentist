@@ -16,7 +16,7 @@ import { CallCard } from "@/components/sections/CallCard/CallCard";
 import { HoursTable } from "@/components/sections/HoursTable/HoursTable";
 import { PageHero } from "@/components/sections/PageHero/PageHero";
 import { Icon } from "@/components/ui/Icon/Icon";
-import { Media } from "@/components/ui/Media/Media";
+import { MapBlock } from "@/components/sections/MapBlock/MapBlock";
 import { sendContactMessage } from "./actions";
 import styles from "./page.module.scss";
 
@@ -132,9 +132,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 todayLabel={tCommon("today")}
                 label={c.hoursTitle}
               />
-              <div className={styles.contactMap}>
-                <Media media={c.map} sizes="(min-width: 1024px) 300px, 90vw" fill />
-              </div>
+              <MapBlock map={c.map} credit={tCommon("mapCredit")} className={styles.contactMap} />
             </div>
           </aside>
         </div>

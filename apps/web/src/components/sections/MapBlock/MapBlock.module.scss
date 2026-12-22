@@ -14,6 +14,25 @@
   background-color: color(surfaceSoft);
 }
 
+.mapBlockCredit {
+  @include text(caption);
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: z(raised);
+  padding-block: space(1);
+  padding-inline: space(2);
+  border-start-start-radius: radius(sm);
+  background-color: color(surface);
+  color: color(textMuted);
+
+  @include on-hover {
+    color: color(text);
+  }
+
+  @include focus-ring;
+}
+
 .mapBlockActions {
   @include flex(row, center, flex-start, space(3), wrap);
 }
