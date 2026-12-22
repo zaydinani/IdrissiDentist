@@ -28,14 +28,19 @@ export function AboutStatement({ content, numbers }: AboutStatementProps) {
               data-arch=""
               data-reveal="wiggle"
             >
-              <svg className={styles.aboutStatementShape} viewBox="0 0 60 36" focusable="false">
-                <path d="M8 36V20a22 22 0 0 1 44 0v16" />
+              <svg className={styles.aboutStatementShape} viewBox="0 0 60 40" focusable="false">
+                <path d="M12 40V24a18 18 0 0 1 36 0v16" />
               </svg>
             </span>
             {content.middle}
             <em className={styles.aboutStatementAccent}>{content.accent}</em>
             {content.afterAccent}
-            <span className={styles.aboutStatementSmile} aria-hidden="true">
+            <span
+              className={styles.aboutStatementSmile}
+              aria-hidden="true"
+              data-arch=""
+              data-reveal="wiggle"
+            >
               <svg
                 className={styles.aboutStatementShape}
                 viewBox={`0 0 ${SMILE_VIEWBOX.width} ${SMILE_VIEWBOX.height}`}

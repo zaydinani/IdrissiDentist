@@ -2,11 +2,12 @@ import { ViewTransition } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { brand } from "@/brand.config";
-import { telHref } from "@/lib/utils/phone";
+import { telHref, whatsappHref } from "@/lib/utils/phone";
 import { CookieBanner } from "@/components/layout/CookieBanner/CookieBanner";
 import { IntroLoader } from "@/components/layout/IntroLoader/IntroLoader";
 import { SiteFooter } from "@/components/layout/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader/SiteHeader";
+import { FloatingActions } from "@/components/layout/FloatingActions/FloatingActions";
 import { StickyPhoneBar } from "@/components/layout/StickyPhoneBar/StickyPhoneBar";
 import { RevealRoot } from "@/components/ui/Reveal/RevealRoot";
 import { MotionRoot } from "@/components/layout/MotionRoot/MotionRoot";
@@ -52,6 +53,10 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
       </main>
       <SiteFooter locale={locale} />
       <StickyPhoneBar phoneHref={telHref(brand.contact.phone)} />
+      <FloatingActions
+        phoneHref={telHref(brand.contact.phone)}
+        whatsappHref={whatsappHref(brand.contact.whatsapp)}
+      />
       <CookieBanner />
       <RevealRoot />
       <MotionRoot />

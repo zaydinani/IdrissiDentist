@@ -7,6 +7,19 @@ versions follow semantic versioning.
 
 ### Added
 
+- More life in the motion: arches swing with the scroll and wobble back like soft rubber
+  (a spring, transform only), and wobble when hovered or tapped; their entrance wiggle is
+  bigger. The home team list slides the new photo in over the old one and a clay marker
+  glides to the chosen name. FAQ answers slide down out of their question while the
+  questions below glide (FLIP, transform/opacity only). Every icon moves its own way on
+  hover (phones ring, pins bounce, clocks tick, arrows nudge) and pops in with its block.
+- Fixed bottom-corner buttons on every public page: back to top (after the first screen)
+  and a clay contact arch that opens Call and WhatsApp on hover or tap. Not on booking pages.
+
+### Fixed
+
+- The small arch in the home "About the clinic" sentence had its round top cut off.
+
 - Full French and Arabic website: every page, the interface strings, the demo data (treatments,
   team, holidays, testimonials) and photo descriptions now have native FR and AR text, with
   Arabic plurals. District and city names are localized (`brand.address.names`). The strict

@@ -109,10 +109,9 @@ test.describe("book", () => {
     await page.goto("/en/book");
     await page.getByLabel(/Toothache or emergency/).check();
     await expect(page.getByText("In pain? Don't wait for an online slot.")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Call the clinic" })).toHaveAttribute(
-      "href",
-      /^tel:/,
-    );
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Call the clinic" }),
+    ).toHaveAttribute("href", /^tel:/);
     await expect(continueButton(page)).toHaveAttribute("aria-disabled", "true");
     // Still focusable and clickable on purpose (aria-disabled); a click must not move on.
     await continueButton(page).click({ force: true });
@@ -198,10 +197,9 @@ test.describe("manage", () => {
     await expect(page.getByRole("heading", { name: "Less than 24 hours to go" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Choose another time" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Cancel my visit" })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Call the clinic" })).toHaveAttribute(
-      "href",
-      /^tel:/,
-    );
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Call the clinic" }),
+    ).toHaveAttribute("href", /^tel:/);
     expect(await seriousAxe(page)).toEqual([]);
   });
 
@@ -210,7 +208,9 @@ test.describe("manage", () => {
     await expect(
       page.getByRole("heading", { name: "This link doesn't work any more" }),
     ).toBeVisible();
-    await expect(page.getByRole("link", { name: "Call the clinic" })).toBeVisible();
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Call the clinic" }),
+    ).toBeVisible();
   });
 
   test("the confirmation page without a booking says so", async ({ page }) => {

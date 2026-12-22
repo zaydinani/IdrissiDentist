@@ -3,24 +3,46 @@
 import { useEffect } from "react";
 import { finePointer, motionReduced } from "@/lib/motion/prefers";
 
-const MAX_LEAN = 2.5;
+const MAX_LEAN = 6;
 const LOOP_PRIORITY: Record<string, number> = { dot: 0, edge: 1, badge: 2 };
 const MAX_LOOPS = 2;
+// Spring: stiffness and damping per frame. Underdamped, so arches swing past upright and
+// settle after two or three small wobbles, like soft rubber.
+const STIFFNESS = 0.07;
+const DAMPING = 0.16;
+
+interface Wobble {
+  lean: number;
+  leanV: number;
+  squash: number;
+  squashV: number;
+  /** Big photo arches swing less than small pills and badges. */
+  amp: number;
+}
 
 /**
- * Arches lean a little in the scroll direction and straighten once scrolling stops.
- * The angle is written only on the arches currently on screen (never on <html>), so each
- * frame restyles a handful of elements instead of the whole page.
+ * Arches lean in the scroll direction and wobble back when scrolling stops; hovering
+ * (or tapping) one gives it a little push of its own. Only arches on screen are written,
+ * and only while something still moves, so an idle page does no work at all.
  */
-function startScrollLean(): () => void {
-  const onScreen = new Set<HTMLElement>();
+function startArchWobble(): () => void {
+  const onScreen = new Map<HTMLElement, Wobble>();
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const el = e.target as HTMLElement;
-      if (e.isIntersecting) onScreen.add(el);
-      else {
+      if (e.isIntersecting) {
+        const h = e.boundingClientRect.height || 100;
+        onScreen.set(el, {
+          lean: 0,
+          leanV: 0,
+          squash: 0,
+          squashV: 0,
+          amp: Math.min(1, Math.max(0.3, 160 / h)),
+        });
+      } else {
         onScreen.delete(el);
         el.style.removeProperty("--lean");
+        el.style.removeProperty("--squash");
       }
     }
   });
@@ -38,25 +60,35 @@ function startScrollLean(): () => void {
   let lastY = window.scrollY;
   let lastT = performance.now();
   let target = 0;
-  let current = 0;
   let frame = 0;
   let idle: number | undefined;
 
-  const write = (value: string | null) =>
-    onScreen.forEach((el) =>
-      value === null ? el.style.removeProperty("--lean") : el.style.setProperty("--lean", value),
-    );
-
   const tick = () => {
-    current += (target - current) * 0.12;
-    if (Math.abs(current) < 0.02 && target === 0) {
-      current = 0;
-      write(null);
-      frame = 0;
-      return;
-    }
-    write(current.toFixed(2));
-    frame = requestAnimationFrame(tick);
+    let moving = target !== 0;
+    onScreen.forEach((w, el) => {
+      w.leanV += STIFFNESS * (target * w.amp - w.lean) - DAMPING * w.leanV;
+      w.lean += w.leanV;
+      w.squashV += STIFFNESS * -w.squash - DAMPING * w.squashV;
+      w.squash += w.squashV;
+      const still =
+        Math.abs(w.lean) < 0.02 &&
+        Math.abs(w.leanV) < 0.02 &&
+        Math.abs(w.squash) < 0.0005 &&
+        Math.abs(w.squashV) < 0.0005;
+      if (still && target === 0) {
+        w.lean = w.leanV = w.squash = w.squashV = 0;
+        el.style.removeProperty("--lean");
+        el.style.removeProperty("--squash");
+        return;
+      }
+      moving = true;
+      el.style.setProperty("--lean", w.lean.toFixed(2));
+      el.style.setProperty("--squash", w.squash.toFixed(4));
+    });
+    frame = moving ? requestAnimationFrame(tick) : 0;
+  };
+  const run = () => {
+    if (!frame) frame = requestAnimationFrame(tick);
   };
 
   const onScroll = () => {
@@ -64,23 +96,48 @@ function startScrollLean(): () => void {
     const velocity = (window.scrollY - lastY) / Math.max(now - lastT, 1);
     lastY = window.scrollY;
     lastT = now;
-    target = Math.max(-MAX_LEAN, Math.min(MAX_LEAN, velocity * 1.6));
+    target = Math.max(-MAX_LEAN, Math.min(MAX_LEAN, velocity * 3));
     window.clearTimeout(idle);
     idle = window.setTimeout(() => {
       target = 0;
-      if (!frame) frame = requestAnimationFrame(tick);
-    }, 150);
-    if (!frame && onScreen.size) frame = requestAnimationFrame(tick);
+      run();
+    }, 120);
+    if (onScreen.size) run();
+  };
+
+  // A push on hover (mouse) or tap (touch): a sideways swing and a little squash.
+  let pushed: Element | null = null;
+  const push = (e: PointerEvent) => {
+    const from = e.target as Element | null;
+    const el =
+      from?.closest<HTMLElement>("[data-arch]") ??
+      from?.closest("a, button")?.querySelector<HTMLElement>("[data-arch]") ??
+      null;
+    if (e.type === "pointerover" && el === pushed) return;
+    pushed = el;
+    const w = el ? onScreen.get(el) : undefined;
+    if (!el || !w) return;
+    const box = el.getBoundingClientRect();
+    const side = e.clientX < box.left + box.width / 2 ? -1 : 1;
+    w.leanV += side * 1.4 * w.amp;
+    w.squashV += 0.012;
+    run();
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  const hoverEvent = finePointer() ? "pointerover" : "pointerdown";
+  document.addEventListener(hoverEvent, push, { passive: true });
   return () => {
     window.removeEventListener("scroll", onScroll);
+    document.removeEventListener(hoverEvent, push);
     cancelAnimationFrame(frame);
     window.clearTimeout(idle);
     io.disconnect();
     mo.disconnect();
-    write(null);
+    onScreen.forEach((_, el) => {
+      el.style.removeProperty("--lean");
+      el.style.removeProperty("--squash");
+    });
   };
 }
 
@@ -218,7 +275,7 @@ export function MotionRoot() {
   useEffect(() => {
     const stopLoops = startLoopGuard();
     if (motionReduced()) return stopLoops;
-    const stops = [stopLoops, startScrollLean(), startCountUp(), startMagnetic()];
+    const stops = [stopLoops, startArchWobble(), startCountUp(), startMagnetic()];
     return () => stops.forEach((stop) => stop());
   }, []);
   return null;

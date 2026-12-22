@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { Plus } from "lucide-react";
+import { motionReduced } from "@/lib/motion/prefers";
 import { Icon } from "@/components/ui/Icon/Icon";
 import styles from "./FaqList.module.scss";
 
@@ -26,6 +27,9 @@ export interface FaqListProps {
   headingLevel?: 2 | 3;
   className?: string;
 }
+
+// Matches ease(out) in the tokens.
+const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 const hashId = () => decodeURIComponent(window.location.hash.slice(1));
 
@@ -66,16 +70,81 @@ export function FaqList({
     return () => window.removeEventListener("hashchange", openFromHash);
   }, [idPrefix]);
 
-  const toggle = (id: string) =>
+  // Opening and closing glide instead of jumping, with transform and opacity only: the
+  // questions below slide from where they were to where they end up (FLIP), and the answer
+  // slides down out of its question. Nothing animates with reduced motion.
+  const listRef = useRef<HTMLDivElement>(null);
+  const before = useRef<Map<Element, number> | null>(null);
+  const justOpened = useRef<string | null>(null);
+
+  const capture = () => {
+    const tops = new Map<Element, number>();
+    listRef.current
+      ?.querySelectorAll(":scope > [data-faq-item]")
+      .forEach((el) => tops.set(el, el.getBoundingClientRect().top));
+    before.current = tops;
+  };
+
+  const flip = (id: string, willOpen: boolean) =>
     setOpen((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      if (willOpen) next.add(id);
+      else next.delete(id);
       return next;
     });
 
+  const toggle = (id: string) => {
+    const willOpen = !open.has(id);
+    if (motionReduced() || !("animate" in Element.prototype)) return flip(id, willOpen);
+    if (!willOpen) {
+      const answer = document.getElementById(`${idPrefix}${id}-answer`);
+      const fade = answer?.animate(
+        [
+          { opacity: 1, transform: "none" },
+          { opacity: 0, transform: "translateY(-8px)" },
+        ],
+        { duration: 160, easing: "ease-in", fill: "forwards" },
+      );
+      if (fade) {
+        fade.onfinish = () => {
+          capture();
+          flip(id, false);
+          fade.cancel();
+        };
+        return;
+      }
+    }
+    capture();
+    if (willOpen) justOpened.current = id;
+    flip(id, willOpen);
+  };
+
+  useLayoutEffect(() => {
+    const tops = before.current;
+    before.current = null;
+    if (!tops) return;
+    tops.forEach((top, el) => {
+      const dy = top - el.getBoundingClientRect().top;
+      if (Math.abs(dy) > 0.5)
+        el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], {
+          duration: 520,
+          easing: EASE_OUT,
+        });
+    });
+    const opened = justOpened.current;
+    justOpened.current = null;
+    if (opened)
+      document.getElementById(`${idPrefix}${opened}-answer`)?.animate(
+        [
+          { opacity: 0, transform: "translateY(-18px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 520, delay: 60, easing: EASE_OUT, fill: "backwards" },
+      );
+  }, [open, idPrefix]);
+
   return (
-    <div className={clsx(styles.faqList, serif && styles.faqListSerif, className)}>
+    <div ref={listRef} className={clsx(styles.faqList, serif && styles.faqListSerif, className)}>
       {items.map((item) => {
         const id = `${idPrefix}${item.id}`;
         const isOpen = open.has(item.id);
@@ -83,6 +152,7 @@ export function FaqList({
           <div
             key={item.id}
             id={id}
+            data-faq-item=""
             className={isOpen ? styles.faqListItemIsOpen : styles.faqListItem}
           >
             <QuestionHeading className={styles.faqListHeading}>
