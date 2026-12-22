@@ -190,5 +190,13 @@
     "source": "Pexels",
     "url": "https://www.pexels.com/photo/close-up-of-a-smiling-mouth-showing-teeth-39842791/",
     "licence": "Pexels License"
+  },
+  {
+    "file": "images/clinic/map",
+    "title": "Map of central Tangier",
+    "author": "OpenStreetMap contributors",
+    "source": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/copyright",
+    "licence": "Open Database License (ODbL), map tiles CC BY-SA 2.0"
   }
 ]

@@ -6,9 +6,13 @@ import { Icon } from "@/components/ui/Icon/Icon";
 import { Media } from "@/components/ui/Media/Media";
 import styles from "./MapBlock.module.scss";
 
+const OSM_COPYRIGHT = "https://www.openstreetmap.org/copyright";
+
 export interface MapBlockProps {
-  /** Static map image (placeholder until the owner supplies one: D-23). */
+  /** Static map image, built by `npm run map` (D-34). */
   map: MediaData;
+  /** Map data credit, shown over the map: OpenStreetMap's licence (ODbL) requires it. */
+  credit?: string;
   /** Links shown under the map; omit both to show the map alone. */
   open?: { href: string; label: string };
   whatsapp?: { href: string; label: string };
@@ -16,11 +20,16 @@ export interface MapBlockProps {
 }
 
 /** A static map picture and plain links. No map script, so nothing loads before cookie consent. */
-export function MapBlock({ map, open, whatsapp, className }: MapBlockProps) {
+export function MapBlock({ map, credit, open, whatsapp, className }: MapBlockProps) {
   return (
     <div className={clsx(styles.mapBlock, className)}>
       <div className={styles.mapBlockFrame}>
         <Media media={map} sizes="(min-width: 1024px) 45vw, 95vw" fill />
+        {credit ? (
+          <a className={styles.mapBlockCredit} href={OSM_COPYRIGHT} rel="noopener noreferrer">
+            {credit}
+          </a>
+        ) : null}
       </div>
       {open || whatsapp ? (
         <div className={styles.mapBlockActions}>

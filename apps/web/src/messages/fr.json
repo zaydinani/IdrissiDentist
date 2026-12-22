@@ -20,7 +20,8 @@
     "bookTime": "Book {when}",
     "today": "Today",
     "backToTop": "Haut de page",
-    "drag": "Glisser"
+    "drag": "Glisser",
+    "mapCredit": "© les contributeurs d’OpenStreetMap"
   },
   "nav": {
     "label": "Main",

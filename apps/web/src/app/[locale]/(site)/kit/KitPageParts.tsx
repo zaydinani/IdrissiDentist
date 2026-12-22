@@ -242,6 +242,7 @@ export async function KitPageParts({ locale }: { locale: Locale }) {
             />
             <MapBlock
               map={c.clinic.gettingHere.map}
+              credit={tCommon("mapCredit")}
               open={{ href: brand.address.mapUrl, label: c.clinic.gettingHere.openMap }}
               whatsapp={{ href: whatsapp.href, label: c.clinic.gettingHere.sendAddress }}
             />

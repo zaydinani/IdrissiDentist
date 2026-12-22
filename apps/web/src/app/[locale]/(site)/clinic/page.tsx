@@ -121,7 +121,11 @@ export default async function ClinicPage({ params }: PageProps<"/[locale]/clinic
               </Button>
             </div>
           </div>
-          <MapBlock map={c.gettingHere.map} className={styles.clinicMap} />
+          <MapBlock
+            map={c.gettingHere.map}
+            credit={tCommon("mapCredit")}
+            className={styles.clinicMap}
+          />
         </Container>
       </section>
 

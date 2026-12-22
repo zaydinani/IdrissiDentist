@@ -21,6 +21,7 @@
     "leaks": "node scripts/check-leaks.mjs",
     "check": "npm run typecheck && npm run lint && npm run check:scss && npm run check:i18n && npm run test && prettier --check ../.. --ignore-path ../../.gitignore --ignore-path ../../.prettierignore",
     "images": "node scripts/optimize-images.mjs",
+    "map": "node scripts/build-map.mjs",
     "credits": "node scripts/credits.mjs",
     "build:release": "node scripts/build-release.mjs",
     "package": "node scripts/package.mjs",

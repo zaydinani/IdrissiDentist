@@ -20,7 +20,8 @@
     "bookTime": "Book {when}",
     "today": "Today",
     "backToTop": "العودة إلى الأعلى",
-    "drag": "اسحب"
+    "drag": "اسحب",
+    "mapCredit": "© مساهمو OpenStreetMap"
   },
   "nav": {
     "label": "Main",
