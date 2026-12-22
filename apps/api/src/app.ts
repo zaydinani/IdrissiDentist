@@ -30,7 +30,7 @@ export function clientIp(req: Request): string | undefined {
   return req.ip ?? undefined;
 }
 
-export function createApp() {
+export function createApp(opts: { rateLimits?: boolean } = {}) {
   const app = express();
   app.disable("x-powered-by");
   // One proxy hop (the web app or a load balancer) may set X-Forwarded-For.
@@ -87,7 +87,8 @@ export function createApp() {
   // every dashboard page and all come from the website's server.
   const authLimiter = rateLimit({
     windowMs: 10 * 60_000,
-    limit: env().NODE_ENV === "test" ? 1000 : env().AUTH_RATE_LIMIT,
+    // Tests hit the same routes hundreds of times; the rate-limit test turns limits back on.
+    limit: env().NODE_ENV === "test" && !opts.rateLimits ? 1000 : env().AUTH_RATE_LIMIT,
     skip: (req) => req.method === "GET" && req.path === "/me",
     standardHeaders: "draft-8",
     legacyHeaders: false,
@@ -97,7 +98,7 @@ export function createApp() {
   // Versioned REST API (docs/api.md).
   const v1 = express.Router();
   v1.get("/health", health);
-  v1.use("/public", publicRouter());
+  v1.use("/public", publicRouter({ rateLimits: opts.rateLimits }));
   v1.use("/auth", (req, res, next) =>
     req.path === "/logout" ? next() : authLimiter(req, res, next),
   );
@@ -112,7 +113,11 @@ export function createApp() {
       res.status(err.status).json(errorBody(err.code, err.safeMessage, err.details));
       return;
     }
-    if (err?.type === "entity.parse.failed" || err?.type === "entity.too.large") {
+    if (err?.type === "entity.too.large") {
+      res.status(413).json(errorBody("tooLarge", "The request is too large."));
+      return;
+    }
+    if (err?.type === "entity.parse.failed") {
       res.status(400).json(errorBody("invalid", "The request body is not valid JSON."));
       return;
     }

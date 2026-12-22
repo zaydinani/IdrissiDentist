@@ -30,7 +30,10 @@ beforeAll(async () => {
   for (const [i, id] of ids.slice(6).entries())
     await db().appointment.update({
       where: { id },
-      data: { startsAt: new Date(instant(addDays(TODAY, -30 + i), "10:00")) },
+      data: {
+        startsAt: new Date(instant(addDays(TODAY, -30 + i), "10:00")),
+        endsAt: new Date(instant(addDays(TODAY, -30 + i), "10:30")),
+      },
     });
 });
 

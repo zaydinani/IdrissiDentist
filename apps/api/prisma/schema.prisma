@@ -72,6 +72,8 @@ model User {
   /// AES-256-GCM encrypted TOTP secret (base32), never stored in clear.
   totpSecretEnc   String?
   totpEnabled     Boolean         @default(false)
+  /// Last accepted TOTP time step: a code is accepted once, never again (RFC 6238 §5.2).
+  totpLastStep    Int?
   failedAttempts  Int             @default(0)
   lockedUntil     DateTime?
   /// SHA-256 of the first-login link token (the link itself is only in the invite email).
@@ -287,6 +289,28 @@ model DataRequest {
   dueAt       DateTime
   closedAt    DateTime?
   handledById String?
+}
+
+/// Outgoing emails and WhatsApp messages, written in the same transaction as the change that
+/// causes them and sent later by the outbox job, so nothing is lost when sending fails.
+model Outbox {
+  id            String    @id @default(cuid())
+  /// email | whatsapp
+  channel       String
+  to            String
+  /// booking_received, confirmed, moved, cancelled, reminder, invite, password_reset
+  template      String
+  locale        Locale
+  payload       Json      @default("{}")
+  appointmentId String?
+  sendAt        DateTime  @default(now())
+  sentAt        DateTime?
+  attempts      Int       @default(0)
+  lastError     String?
+  createdAt     DateTime  @default(now())
+
+  @@index([sentAt, sendAt])
+  @@index([appointmentId])
 }
 
 /// One row per settings group ("clinic").

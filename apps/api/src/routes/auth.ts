@@ -11,12 +11,12 @@ import { parse } from "../app";
 import {
   backupCodeHash,
   burnPasswordCheck,
-  checkTotp,
   hashPassword,
   newBackupCodes,
   newTotpSecret,
   sealSecret,
   totpEnrollment,
+  useTotp,
   verifyPassword,
 } from "../auth/security";
 import {
@@ -120,7 +120,7 @@ export function authRouter() {
     let ok = false;
     let usedBackup = false;
     if (/^\d{6}$/.test(input.code)) {
-      ok = checkTotp(user.totpSecretEnc, input.code);
+      ok = await useTotp(user, input.code);
     } else {
       const code = await db().backupCode.findFirst({
         where: { userId: user.id, usedAt: null, codeHash: backupCodeHash(input.code) },
@@ -236,7 +236,7 @@ export function authRouter() {
   r.post("/2fa/setup/confirm", requireStage("setup"), async (req, res) => {
     const input = parse(totpSetupConfirmSchema, req.body);
     const user = await db().user.findUniqueOrThrow({ where: { id: req.auth!.user.id } });
-    if (!checkTotp(user.totpSecretEnc, input.code)) throw new AppError(401, "wrongCode");
+    if (!(await useTotp(user, input.code))) throw new AppError(401, "wrongCode");
     const codes = newBackupCodes();
     await db().$transaction([
       db().backupCode.deleteMany({ where: { userId: user.id } }),

@@ -120,13 +120,13 @@ const slotQuery = z.object({
   practitionerId: z.string().min(1).max(40).default("any"),
 });
 
-export function publicRouter() {
+export function publicRouter(opts: { rateLimits?: boolean | undefined } = {}) {
   const r = Router();
   r.use(requireApiKey);
 
   const formLimiter = rateLimit({
     windowMs: 10 * 60_000,
-    limit: env().NODE_ENV === "test" ? 1000 : 10,
+    limit: env().NODE_ENV === "test" && !opts.rateLimits ? 1000 : 10,
     keyGenerator: (req) => visitorIp(req) ?? "unknown",
     standardHeaders: "draft-8",
     legacyHeaders: false,

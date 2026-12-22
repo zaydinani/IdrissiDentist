@@ -19,6 +19,7 @@ import { bookByPhone, changeStatus, moveAppointment } from "../domain/bookings";
 import { availabilityContext, getClosures, getWeeklyHours, serviceName } from "../domain/clinic";
 import { audit } from "../lib/audit";
 import { AppError, db, now } from "../lib/core";
+import { visitWhatsappLink } from "../lib/outbox";
 
 export const PAGE_SIZE = 12;
 
@@ -459,7 +460,10 @@ export function visitsRouter() {
       where: { id: result.appointment.id },
       include: ROW_INCLUDE,
     });
-    res.status(201).json({ visit: toRow(full, localeOf(req)) });
+    res.status(201).json({
+      visit: toRow(full, localeOf(req)),
+      whatsappLink: await visitWhatsappLink(full, "confirmed"),
+    });
   });
 
   r.post("/appointments/:id/status", async (req, res) => {
@@ -478,7 +482,13 @@ export function visitsRouter() {
       where: { id: updated.id },
       include: ROW_INCLUDE,
     });
-    res.json({ visit: toRow(full, localeOf(req)) });
+    // A message to send only for the changes the patient needs to hear about.
+    const template =
+      full.status === "confirmed" ? "confirmed" : full.status === "cancelled" ? "cancelled" : null;
+    res.json({
+      visit: toRow(full, localeOf(req)),
+      whatsappLink: template ? await visitWhatsappLink(full, template) : null,
+    });
   });
 
   r.post("/appointments/:id/cancel", async (req, res) => {
@@ -492,7 +502,10 @@ export function visitsRouter() {
       where: { id: updated.id },
       include: ROW_INCLUDE,
     });
-    res.json({ visit: toRow(full, localeOf(req)) });
+    res.json({
+      visit: toRow(full, localeOf(req)),
+      whatsappLink: await visitWhatsappLink(full, "cancelled"),
+    });
   });
 
   r.post("/appointments/:id/move", async (req, res) => {
@@ -510,7 +523,10 @@ export function visitsRouter() {
       where: { id: moved.appointment.id },
       include: ROW_INCLUDE,
     });
-    res.json({ visit: toRow(full, localeOf(req)) });
+    res.json({
+      visit: toRow(full, localeOf(req)),
+      whatsappLink: await visitWhatsappLink(full, "moved"),
+    });
   });
 
   r.patch("/appointments/:id/note", async (req, res) => {

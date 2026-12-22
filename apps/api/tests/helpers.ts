@@ -55,7 +55,7 @@ export async function resetDb() {
   await db().$transaction([
     db().$executeRawUnsafe(`ALTER TABLE "AuditLog" DISABLE TRIGGER USER`),
     db().$executeRawUnsafe(
-      `TRUNCATE "AuditLog", "Notification", "AppointmentEvent", "Appointment", "Patient", "Message", "DataRequest", "Closure", "BackupCode", "Session", "TrustedDevice", "User", "_PractitionerToService", "Service", "Practitioner", "OpeningHours", "Setting" RESTART IDENTITY CASCADE`,
+      `TRUNCATE "AuditLog", "Notification", "Outbox", "AppointmentEvent", "Appointment", "Patient", "Message", "DataRequest", "Closure", "BackupCode", "Session", "TrustedDevice", "User", "_PractitionerToService", "Service", "Practitioner", "OpeningHours", "Setting" RESTART IDENTITY CASCADE`,
     ),
     db().$executeRawUnsafe(`ALTER TABLE "AuditLog" ENABLE TRIGGER USER`),
   ]);
@@ -163,6 +163,9 @@ export async function signIn(role: keyof typeof DEMO_USERS) {
     .set("Origin", ORIGIN)
     .send({ email: DEMO_USERS[role], password: DEMO_PASSWORD });
   if (login.status !== 200) throw new Error(`login ${login.status} ${JSON.stringify(login.body)}`);
+  // Tests sign the same people in many times within one 30-second step; a code is accepted
+  // once (tested on its own in auth.test.ts), so the helper forgets the last step first.
+  await db().user.update({ where: { email: DEMO_USERS[role] }, data: { totpLastStep: null } });
   const code = await agent
     .post("/api/v1/auth/2fa")
     .set("Origin", ORIGIN)

@@ -23,9 +23,11 @@ export interface Notifier {
 export const consoleNotifier = (channel: Notifier["channel"]): Notifier => ({
   channel,
   async send(message) {
+    // Development and the demo read the text here (invite links); production never logs it.
+    const text = env().NODE_ENV === "production" ? "(text not logged)" : message.text;
     logger().info(
       { channel, to: maskRecipient(message.to), subject: message.subject },
-      `[${channel}] ${message.text}`,
+      `[${channel}] ${text}`,
     );
   },
 });

@@ -12,7 +12,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "npm run dev -w apps/web",
+    "dev": "node scripts/dev-all.mjs",
+    "dev:web": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "start": "npm run start -w apps/web",
     "check": "npm run check:api && npm run check -w apps/web",
@@ -27,6 +28,7 @@
     "dev:api": "npm run dev -w apps/api",
     "check:api": "npm run typecheck -w packages/shared && npm run typecheck -w apps/api",
     "test:api": "npm run test -w apps/api",
+    "api:test": "npm run test -w apps/api",
     "db:up": "npm run db:up -w apps/api",
     "db:down": "npm run db:down -w apps/api",
     "db:migrate": "npm run db:migrate -w apps/api",

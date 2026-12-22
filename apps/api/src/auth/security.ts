@@ -2,7 +2,8 @@ import { hash, verify } from "@node-rs/argon2";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
 import crypto from "node:crypto";
-import { decrypt, encrypt, hmac, randomToken } from "../lib/core";
+import { env } from "../env";
+import { db, decrypt, encrypt, hmac, now, randomToken } from "../lib/core";
 
 // ---- Passwords: argon2id (OWASP parameters) ---------------------------------------------------
 
@@ -44,15 +45,36 @@ export function newTotpSecret(): string {
 
 export const sealSecret = (base32: string) => encrypt(base32);
 
-/** Accepts the current code and one step either side (clock drift). */
-export function checkTotp(sealed: string | null, code: string): boolean {
-  if (!sealed) return false;
-  const delta = totp(decrypt(sealed), "check").validate({ token: code, window: 1 });
-  return delta !== null;
+/**
+ * Accepts the current code and one step either side (clock drift), and each code only once:
+ * the matched time step must be later than the last one accepted for this user. The update is
+ * conditional, so two requests racing with the same code cannot both pass.
+ */
+export async function useTotp(
+  user: { id: string; totpSecretEnc: string | null },
+  code: string,
+): Promise<boolean> {
+  if (!user.totpSecretEnc) return false;
+  const at = now().getTime();
+  const delta = totp(decrypt(user.totpSecretEnc), "check").validate({
+    token: code,
+    window: 1,
+    timestamp: at,
+  });
+  if (delta === null) return false;
+  // A frozen CLOCK_NOW (browser tests and screenshots only; production refuses it) never moves
+  // to the next step, so every sign-in would look like a reuse.
+  if (env().CLOCK_NOW) return true;
+  const step = Math.floor(at / 30_000) + delta;
+  const claimed = await db().user.updateMany({
+    where: { id: user.id, OR: [{ totpLastStep: null }, { totpLastStep: { lt: step } }] },
+    data: { totpLastStep: step },
+  });
+  return claimed.count === 1;
 }
 
-export function currentTotp(base32: string): string {
-  return totp(base32, "code").generate();
+export function currentTotp(base32: string, at: Date = now()): string {
+  return totp(base32, "code").generate({ timestamp: at.getTime() });
 }
 
 export async function totpEnrollment(base32: string, email: string) {

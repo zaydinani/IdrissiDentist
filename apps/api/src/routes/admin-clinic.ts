@@ -22,7 +22,7 @@ import { collectPatientData, deleteBookingData, exportHtml, setStep } from "../d
 import { env } from "../env";
 import { audit } from "../lib/audit";
 import { AppError, db, now, randomToken, sha256 } from "../lib/core";
-import { email } from "../lib/notify";
+import { enqueue } from "../lib/outbox";
 import { ROW_INCLUDE, dayBounds, toRow } from "./admin-visits";
 
 const INVITE_HOURS = 72;
@@ -319,10 +319,13 @@ export function clinicRouter() {
       },
     });
     const link = `${env().PUBLIC_SITE_URL}/en/admin/first-login?token=${token}`;
-    await email().send({
+    const { clinic } = await getSettings();
+    await enqueue(db(), {
+      channel: "email",
       to: user.email,
-      subject: "Your account for the clinic dashboard",
-      text: `${req.auth!.user.name} created your account. Choose your password within ${INVITE_HOURS} hours: ${link}`,
+      template: "invite",
+      locale: "en",
+      payload: { clinic: clinic.name, inviter: req.auth!.user.name, hours: INVITE_HOURS, link },
     });
     await audit(actorOf(req), "team.invited", "settings", user.email, {
       name: user.name,
