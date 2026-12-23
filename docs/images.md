@@ -8,7 +8,7 @@ every image, in `apps/web/assets/credits.json` and `CREDITS`. Every demo photo i
 
 | Person              | Shoot                                    | Used in                                                   |
 | ------------------- | ---------------------------------------- | --------------------------------------------------------- |
-| Dr. Salma Idrissi   | Emily Gaibor (burgundy scrubs)           | Hero cut-out, team portrait, "in the room", dentist cards |
+| Dr. Salma Idrissi   | Owner-supplied photo (white coat)        | Hero cut-out, team portrait, "in the room", dentist cards |
 | Dr. Youssef Bennani | Pavel Danilyuk                           | Team portrait, "with a plan", orthodontics                |
 | Imane               | Cedric Fauntleroy (woman in grey scrubs) | Team portrait, check-ups, fillings, home check-up tile    |
 | Khadija             | Pavel Danilyuk (same shoot as Bennani)   | Team portrait, clinic reception                           |
@@ -41,7 +41,7 @@ grain). The Pavel shots that show the "DEK+" wall logo are cropped so it is out 
 
 | Where                                                     | File (`public/images/…`)          | Ratio       | Source                                                                                               | Author            |
 | --------------------------------------------------------- | --------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------- | ----------------- |
-| Home · hero cut-out                                       | `home/hero-salma-idrissi`         | 4:5 (alpha) | [37458347](https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/)       | Emily Gaibor      |
+| Home · hero cut-out                                       | `home/hero-salma-idrissi`         | 4:5 (alpha) | owner-supplied (cut-out)                                                                             | Site owner        |
 | Home · What we do, check-up                               | `home/check-up`                   | 3:4         | [4269363](https://www.pexels.com/photo/dentist-with-a-patient-4269363/)                              | Cedric Fauntleroy |
 | Home · What we do, orthodontics                           | `home/aligners`                   | 1:1         | [28470229](https://www.pexels.com/photo/person-holding-clear-orthodontic-aligner-28470229/)          | Roberto Junior    |
 | Home · Visit us card                                      | `home/waiting-room`               | 4:5         | [6809636](https://www.pexels.com/photo/6809636/)                                                     | Pavel Danilyuk    |
@@ -50,12 +50,12 @@ grain). The Pavel shots that show the "DEK+" wall logo are cropped so it is out 
 | Care + treatment hero · children                          | `care/children`                   | 3:4         | [7800561](https://www.pexels.com/photo/girl-in-purple-hoodie-sitting-on-blue-chair-7800561/)         | Nadezhda Moryak   |
 | Care + treatment hero · orthodontics                      | `care/orthodontics`               | 3:4         | [6812508](https://www.pexels.com/photo/dentist-sitting-by-desk-and-showing-teeth-on-screen-6812508/) | Pavel Danilyuk    |
 | Care + treatment hero · crowns & implants                 | `care/crowns-implants`            | 3:4         | [6812461](https://www.pexels.com/photo/empty-dentist-office-6812461/)                                | Pavel Danilyuk    |
-| Team portrait, home team list, dentist card · Dr. Idrissi | `team/salma-idrissi`              | 3:4         | [37458350](https://www.pexels.com/photo/37458350/)                                                   | Emily Gaibor      |
-| Team portrait, home team list, dentist card · Dr. Bennani | `team/youssef-bennani`            | 3:4         | [6812449](https://www.pexels.com/photo/6812449/)                                                     | Pavel Danilyuk    |
+| Team portrait, home team list, dentist card · Dr. Idrissi | `team/salma-idrissi`              | 3:4         | owner-supplied (cut-out on sand)                                                                     | Site owner        |
+| Team portrait, home team list, dentist card · Dr. Bennani | `team/youssef-bennani`            | 3:4         | owner-supplied                                                                                       | Site owner        |
 | Team portrait, home team list · Imane                     | `team/imane`                      | 3:4         | [4269271](https://www.pexels.com/photo/a-receptionist-holding-a-tablet-4269271/)                     | Cedric Fauntleroy |
 | Team portrait, home team list · Khadija                   | `team/khadija`                    | 3:4         | [6812426](https://www.pexels.com/photo/6812426/)                                                     | Pavel Danilyuk    |
-| Team · Dr. Idrissi in the room                            | `team/salma-idrissi-explaining`   | 4:5         | [37458130](https://www.pexels.com/photo/confident-female-dentist-in-a-modern-clinic-37458130/)       | Emily Gaibor      |
-| Team · Dr. Bennani with a plan                            | `team/youssef-bennani-plan`       | 4:5         | [6812450](https://www.pexels.com/photo/dentist-holding-a-file-6812450/)                              | Pavel Danilyuk    |
+| Team · Dr. Idrissi in the room                            | `team/salma-idrissi-explaining`   | 4:5         | owner-supplied (cut-out on sage)                                                                     | Site owner        |
+| Team · Dr. Bennani with a plan                            | `team/youssef-bennani-plan`       | 4:5         | owner-supplied                                                                                       | Site owner        |
 | First visit · children card                               | `first-visit/child`               | 3:4         | [7800561](https://www.pexels.com/photo/girl-in-purple-hoodie-sitting-on-blue-chair-7800561/)         | Nadezhda Moryak   |
 | Clinic · waiting room                                     | `clinic/waiting-room`             | 3:4         | [6809636](https://www.pexels.com/photo/6809636/)                                                     | Pavel Danilyuk    |
 | Clinic · treatment room                                   | `clinic/treatment-room`           | 4:3         | [6809642](https://www.pexels.com/photo/dental-clinic-with-white-walls-and-gray-floor-6809642/)       | Pavel Danilyuk    |

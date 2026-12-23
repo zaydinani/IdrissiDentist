@@ -137,7 +137,7 @@ export const team: PagesContent["team"] = {
       trainedAt: "كلية طب الأسنان بالرباط",
       photo: photoSlot(
         "/images/team/salma-idrissi-explaining",
-        "الدكتورة إدريسي في غرفة العلاج",
+        "الدكتورة إدريسي بالوزرة البيضاء، مبتسمة",
         "4:5",
       ),
     },
@@ -146,11 +146,7 @@ export const team: PagesContent["team"] = {
       quote: "تقويم الأسنان طريق طويل. أحرص على أن تكون كل مراقبة قصيرة وأن تكون لكل خطوة معنى.",
       bio: "يخطط الدكتور بناني للتقويم الثابت والقوالب الشفافة للأطفال والمراهقين والكبار. يُري كل مريض خطته على الشاشة ويُطلع الآباء على كل جديد في كل زيارة.",
       trainedAt: "كلية طب الأسنان بالدار البيضاء، تخصص تقويم الأسنان",
-      photo: photoSlot(
-        "/images/team/youssef-bennani-plan",
-        "الدكتور بناني يقرأ ملف مريض قرب الكرسي",
-        "4:5",
-      ),
+      photo: photoSlot("/images/team/youssef-bennani-plan", "الدكتور بناني بالوزرة البيضاء", "4:5"),
     },
   },
   labels: {
