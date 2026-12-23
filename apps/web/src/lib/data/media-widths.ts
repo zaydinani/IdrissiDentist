@@ -20,8 +20,8 @@ export const MEDIA_WIDTHS: Readonly<Record<string, readonly number[]>> = {
   "/images/clinic/treatment-room": [640, 960, 1440, 1920],
   "/images/clinic/reception": [640, 960, 1440, 1920],
   "/images/clinic/entrance": [640, 960, 1440, 1920],
-  "/images/before-after/front-crown-before": [640, 960, 1440, 1920],
-  "/images/before-after/front-crown-after": [640, 960, 1440, 1920],
-  "/images/before-after/aligners-before": [640, 960, 1440],
-  "/images/before-after/aligners-after": [640, 960, 1440, 1920],
+  "/images/before-after/front-crown-before": [640, 960],
+  "/images/before-after/front-crown-after": [640, 960],
+  "/images/before-after/veneers-before": [640, 960],
+  "/images/before-after/veneers-after": [640, 960],
 };

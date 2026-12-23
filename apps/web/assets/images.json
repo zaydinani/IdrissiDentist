@@ -1,5 +1,33 @@
 {
   "sources": {
+    "owner-veneers-before": {
+      "author": "Supplied by the site owner",
+      "url": "",
+      "title": "Stained, uneven teeth before veneers",
+      "site": "Supplied by the owner",
+      "licence": "Owner-supplied, licence to confirm"
+    },
+    "owner-veneers-after": {
+      "author": "Supplied by the site owner",
+      "url": "",
+      "title": "The same smile after veneers",
+      "site": "Supplied by the owner",
+      "licence": "Owner-supplied, licence to confirm"
+    },
+    "owner-crowns-before": {
+      "author": "Supplied by the site owner",
+      "url": "",
+      "title": "Worn, stained teeth before crowns",
+      "site": "Supplied by the owner",
+      "licence": "Owner-supplied, licence to confirm"
+    },
+    "owner-crowns-after": {
+      "author": "Supplied by the site owner",
+      "url": "",
+      "title": "The same smile after crowns",
+      "site": "Supplied by the owner",
+      "licence": "Owner-supplied, licence to confirm"
+    },
     "owner-bennani": {
       "author": "Supplied by the site owner",
       "url": "",
@@ -73,21 +101,6 @@
       "author": "Elmostafa Farouk",
       "url": "https://www.pexels.com/photo/traditional-moroccan-arch-doorway-in-tangier-39482498/",
       "title": "Traditional Moroccan arch doorway in Tangier"
-    },
-    "12474261": {
-      "author": "Towfiqu Barbhuiya",
-      "url": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-s-teeth-12474261/",
-      "title": "A close-up shot of a person's teeth"
-    },
-    "39842791": {
-      "author": "silverkblack",
-      "url": "https://www.pexels.com/photo/close-up-of-a-smiling-mouth-showing-teeth-39842791/",
-      "title": "Close-up of a smiling mouth showing teeth"
-    },
-    "7298650": {
-      "author": "Kindel Media",
-      "url": "https://www.pexels.com/photo/close-up-photo-of-person-s-smile-7298650/",
-      "title": "Close-up photo of a person's smile"
     }
   },
   "retouch": {
@@ -155,27 +168,31 @@
     { "out": "clinic/entrance", "source": "39482498", "ratio": "3:4", "focus": [0.5, 0.55] },
     {
       "out": "before-after/front-crown-before",
-      "source": "12474261",
+      "source": "owner-crowns-before",
       "ratio": "4:3",
-      "focus": [0.5, 0.5]
+      "focus": [0.5, 0.45],
+      "zoom": 0.8
     },
     {
       "out": "before-after/front-crown-after",
-      "source": "39842791",
+      "source": "owner-crowns-after",
       "ratio": "4:3",
-      "focus": [0.5, 0.6]
+      "focus": [0.5, 0.53],
+      "zoom": 0.8
     },
     {
-      "out": "before-after/aligners-before",
-      "source": "7298650",
+      "out": "before-after/veneers-before",
+      "source": "owner-veneers-before",
       "ratio": "4:3",
-      "focus": [0.5, 0.5]
+      "focus": [0.5, 0.48],
+      "zoom": 1
     },
     {
-      "out": "before-after/aligners-after",
-      "source": "39842791",
+      "out": "before-after/veneers-after",
+      "source": "owner-veneers-after",
       "ratio": "4:3",
-      "focus": [0.5, 0.45]
+      "focus": [0.5, 0.47],
+      "zoom": 1
     }
   ]
 }
