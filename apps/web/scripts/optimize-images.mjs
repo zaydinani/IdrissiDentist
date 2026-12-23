@@ -214,9 +214,9 @@ for (const item of manifest.images) {
     file: `images/${item.out}`,
     title: source.title,
     author: source.author,
-    source: "Pexels",
+    source: source.site ?? "Pexels",
     url: source.url,
-    licence: "Pexels License",
+    licence: source.licence ?? "Pexels License",
   });
   if (only && !item.out.includes(only)) continue;
   if (!existsSync(input)) {
@@ -243,6 +243,10 @@ for (const item of manifest.images) {
     const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
     const size = { raw: { width: info.width, height: info.height, channels: 1 } };
     const alpha = await sharp(data, { raw: info }).extractChannel(3).raw().toBuffer();
+    // Green spill from an outdoor background: no green may outweigh both red and blue.
+    if (item.despill)
+      for (let i = 0; i < data.length; i += 4)
+        data[i + 1] = Math.min(data[i + 1], Math.max(data[i], data[i + 2]));
     const rgb = await grade(sharp(data, { raw: info }).removeAlpha())
       .raw()
       .toBuffer();
@@ -250,6 +254,9 @@ for (const item of manifest.images) {
       .joinChannel(alpha, size)
       .png()
       .toBuffer();
+    // A portrait slot needs a plain wall behind the cut-out, not transparency.
+    if (item.backdrop)
+      graded = await sharp(graded).flatten({ background: item.backdrop }).png().toBuffer();
   } else {
     graded = await grade(img).png().toBuffer();
   }
@@ -282,7 +289,9 @@ if (!only) {
   );
   // Keep credits this script does not make (the OpenStreetMap map from build-map.mjs).
   const others = existsSync(creditsFile)
-    ? JSON.parse(readFileSync(creditsFile, "utf8")).filter((e) => e.source !== "Pexels")
+    ? JSON.parse(readFileSync(creditsFile, "utf8")).filter(
+        (e) => !manifest.images.some((item) => e.file === `images/${item.out}`),
+      )
     : [];
   writeFileSync(creditsFile, `${JSON.stringify([...credits, ...others], null, 2)}\n`);
   console.log(`✓ ${rel(widthsFile)} and ${rel(creditsFile)} written`);

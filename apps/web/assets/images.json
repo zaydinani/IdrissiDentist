@@ -1,29 +1,18 @@
 {
   "sources": {
-    "37458347": {
-      "author": "Emily Gaibor",
-      "url": "https://www.pexels.com/photo/confident-woman-in-burgundy-uniform-smiling-37458347/",
-      "title": "Confident woman in burgundy uniform smiling"
+    "owner-bennani": {
+      "author": "Supplied by the site owner",
+      "url": "",
+      "title": "Man in a white coat over a burgundy shirt",
+      "site": "Supplied by the owner",
+      "licence": "Owner-supplied, licence to confirm"
     },
-    "37458350": {
-      "author": "Emily Gaibor",
-      "url": "https://www.pexels.com/photo/37458350/",
-      "title": "Dentist in burgundy scrubs, arms crossed"
-    },
-    "37458130": {
-      "author": "Emily Gaibor",
-      "url": "https://www.pexels.com/photo/confident-female-dentist-in-a-modern-clinic-37458130/",
-      "title": "Confident female dentist in a modern clinic"
-    },
-    "6812449": {
-      "author": "Pavel Danilyuk",
-      "url": "https://www.pexels.com/photo/6812449/",
-      "title": "Male dentist in a modern clinic holding a folder"
-    },
-    "6812450": {
-      "author": "Pavel Danilyuk",
-      "url": "https://www.pexels.com/photo/dentist-holding-a-file-6812450/",
-      "title": "Dentist holding a file"
+    "owner-idrissi": {
+      "author": "Supplied by the site owner",
+      "url": "",
+      "title": "Woman in a white coat, smiling",
+      "site": "Supplied by the owner",
+      "licence": "Owner-supplied, licence to confirm"
     },
     "6812508": {
       "author": "Pavel Danilyuk",
@@ -102,28 +91,18 @@
     }
   },
   "retouch": {
-    "37458347": [
-      [1330, 2005, 265, 190],
-      [755, 2168, 130, 46]
-    ],
-    "37458350": [
-      [1315, 1945, 285, 195],
-      [778, 2118, 95, 46]
-    ],
-    "37458130": [
-      [1030, 1995, 200, 115],
-      [552, 2060, 205, 46]
-    ]
+    "owner-idrissi": [[1622, 1436, 96, 196]]
   },
+
   "images": [
     {
       "out": "home/hero-salma-idrissi",
-      "source": "37458347",
+      "source": "owner-idrissi",
       "ratio": "4:5",
-      "focus": [0.5, 0.52],
+      "focus": [0.485, 0.5],
       "zoom": 1,
-      "flip": true,
-      "cutout": true
+      "cutout": true,
+      "despill": true
     },
     { "out": "home/check-up", "source": "4269363", "ratio": "3:4", "focus": [0.5, 0.5] },
     { "out": "home/aligners", "source": "28470229", "ratio": "1:1", "focus": [0.5, 0.42] },
@@ -135,26 +114,38 @@
     { "out": "care/crowns-implants", "source": "6812461", "ratio": "3:4", "focus": [0.5, 0.55] },
     {
       "out": "team/salma-idrissi",
-      "source": "37458350",
+      "source": "owner-idrissi",
       "ratio": "3:4",
-      "focus": [0.5, 0.42],
-      "zoom": 0.9
+      "focus": [0.485, 0.42],
+      "zoom": 0.78,
+      "cutout": true,
+      "despill": true,
+      "backdrop": "#E9DFD1"
     },
-    { "out": "team/youssef-bennani", "source": "6812449", "ratio": "3:4", "focus": [0.24, 0.5] },
+    {
+      "out": "team/youssef-bennani",
+      "source": "owner-bennani",
+      "ratio": "3:4",
+      "focus": [0.52, 0.3],
+      "zoom": 0.72
+    },
     { "out": "team/imane", "source": "4269271", "ratio": "3:4", "focus": [0.6, 0.5] },
     { "out": "team/khadija", "source": "6812426", "ratio": "3:4", "focus": [0.66, 0.5] },
     {
       "out": "team/salma-idrissi-explaining",
-      "source": "37458130",
+      "source": "owner-idrissi",
       "ratio": "4:5",
-      "focus": [0.5, 0.42],
-      "zoom": 0.85
+      "focus": [0.485, 0.4],
+      "zoom": 0.7,
+      "cutout": true,
+      "despill": true,
+      "backdrop": "#E3E8DD"
     },
     {
       "out": "team/youssef-bennani-plan",
-      "source": "6812450",
+      "source": "owner-bennani",
       "ratio": "4:5",
-      "focus": [0.5, 0.55],
+      "focus": [0.52, 0.35],
       "zoom": 0.85
     },
     { "out": "first-visit/child", "source": "7800561", "ratio": "3:4", "focus": [0.42, 0.5] },

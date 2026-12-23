@@ -141,7 +141,7 @@ export const team: PagesContent["team"] = {
       trainedAt: "Faculté de médecine dentaire de Rabat",
       photo: photoSlot(
         "/images/team/salma-idrissi-explaining",
-        "Le Dr Idrissi dans la salle de soins",
+        "Le Dr Idrissi en blouse blanche, souriante",
         "4:5",
       ),
     },
@@ -153,7 +153,7 @@ export const team: PagesContent["team"] = {
       trainedAt: "Faculté de médecine dentaire de Casablanca, spécialité orthodontie",
       photo: photoSlot(
         "/images/team/youssef-bennani-plan",
-        "Le Dr Bennani lit le dossier d'un patient près du fauteuil",
+        "Le Dr Bennani en blouse blanche",
         "4:5",
       ),
     },

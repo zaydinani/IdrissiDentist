@@ -43,7 +43,7 @@ const content: SiteContent = {
       trust: "AMO · CNOPS · mutuelles · darija, FR, AR, EN, ES",
       portrait: photoSlot(
         "/images/home/hero-salma-idrissi",
-        "Dr Salma Idrissi, souriante, bras croisés",
+        "Dr Salma Idrissi, souriante, en blouse blanche",
         "4:5",
       ),
     },

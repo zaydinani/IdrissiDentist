@@ -138,7 +138,7 @@ export const team: PagesContent["team"] = {
       trainedAt: "Faculty of Dental Medicine, Rabat",
       photo: photoSlot(
         "/images/team/salma-idrissi-explaining",
-        "Dr. Idrissi in the treatment room",
+        "Dr. Idrissi in her white coat, smiling",
         "4:5",
       ),
     },
@@ -148,11 +148,7 @@ export const team: PagesContent["team"] = {
         "Straightening teeth is a long road. I make sure every check is short and every step makes sense.",
       bio: "Dr. Bennani plans braces and clear aligners for children, teens and adults. He shows each patient their plan on screen and keeps parents in the loop at every visit.",
       trainedAt: "Faculty of Dental Medicine, Casablanca, specialty in orthodontics",
-      photo: photoSlot(
-        "/images/team/youssef-bennani-plan",
-        "Dr. Bennani reading a patient file by the chair",
-        "4:5",
-      ),
+      photo: photoSlot("/images/team/youssef-bennani-plan", "Dr. Bennani in his white coat", "4:5"),
     },
   },
   labels: {
